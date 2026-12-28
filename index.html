@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>אורי עירון | אנליסט דאטה ו-BI</title>
-<meta name="description" content="אורי עירון, Business Data Analyst. דשבורדי Power BI בשימוש שוטף, אוטומציה בפייתון, ושחזורים אינטראקטיביים של העבודה עם נתונים סינתטיים.">
-<meta property="og:title" content="אורי עירון | אנליסט דאטה ו-BI">
-<meta property="og:description" content="דוח שלקח 4 שעות בשבוע, ועכשיו מתעדכן לבד. Power BI, פייתון ואוטומציה.">
+<title>אורי עירון | Data &amp; AI Automation Analyst</title>
+<meta name="description" content="אורי עירון, Data &amp; AI Automation Analyst. אוטומציות, סוכני AI, צ'אטבוטים ודשבורדים ב-Power BI.">
+<meta property="og:title" content="אורי עירון | Data &amp; AI Automation Analyst">
+<meta property="og:description" content="דוח שלקח 4 שעות בשבוע, ועכשיו מתעדכן לבד. אוטומציה, סוכני AI ו-Power BI.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0f2621">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f2621'/><rect x='7' y='17' width='4' height='8' fill='%23d6e7de'/><rect x='14' y='11' width='4' height='14' fill='%23f0c14b'/><rect x='21' y='14' width='4' height='11' fill='%23d6e7de'/></svg>">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23101010'/><rect x='7' y='17' width='4' height='8' fill='%23ffffff'/><rect x='14' y='11' width='4' height='14' fill='%23ff4f00'/><rect x='21' y='14' width='4' height='11' fill='%23ffffff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=55">
-<link rel="stylesheet" href="css/redesign.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=56">
+<link rel="stylesheet" href="css/redesign.css?v=8">
 </head>
 <body>
 
@@ -23,8 +23,9 @@
 <header class="topnav">
   <a class="brand" href="#/">אורי עירון</a>
   <nav>
-    <a href="#/projects" data-nav>פרויקטים</a>
-    <a href="#/#experience" data-nav>ניסיון</a>
+    <a href="#/systems" data-nav>פרויקטים</a>
+    <a href="#/projects" data-nav>דשבורדים</a>
+    <a href="#/tools" data-nav>כלים</a>
     <a href="#/about" data-nav>אודות</a>
     <a href="#/#contact" data-nav>צור קשר</a>
     <a class="nav-cv" href="assets/Uri-Iron-CV.pdf" download>קורות חיים</a>
@@ -34,88 +35,97 @@
 <!-- ===================== עמוד הבית ===================== -->
 <div class="page active" id="page-home" role="main">
 
-  <section class="hero2" id="main">
-    <div class="hero2-copy">
-      <span class="hero2-status"><i aria-hidden="true"></i>פתוח לתפקיד הבא · אנליסט BI / דאטה · מרכז</span>
-      <h1>דוח שלקח 4 שעות בשבוע. <b>עכשיו הוא מתעדכן לבד.</b></h1>
-      <p>אני אורי עירון, Business Data Analyst באוניברסיטת אריאל. Power BI, פייתון ואוטומציה: אני לוקח נתונים מפוזרים ממערכות ה-HR ומסדר אותם לתמונה שמנהל מבין במבט אחד.</p>
-      <div class="hero2-cta">
-        <a class="btn primary" href="#/projects">לדשבורדים שבניתי</a>
-        <a class="btn ghost" href="assets/Uri-Iron-CV.pdf" download>קורות חיים (PDF)</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/uri-iron/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <span class="hero2-phase" id="hero-phase" aria-hidden="true">מצב: נתונים גולמיים</span>
-    </div>
-    <div class="hero2-viz" aria-hidden="true">
-      <canvas id="hero-canvas"></canvas>
-      <span class="hero2-cap">1,500 נקודות · גולמי ← דוח</span>
-    </div>
-  </section>
+<section class="in hero">
+  <h1>אוטומציה <span>שיודעת לעצור.</span></h1>
+  <div>
+    <p><b>Data &amp; AI Automation Analyst.</b> אני בונה סוכנים, אוטומציות ודשבורדים, ומחליט בכל אחד מה קוד עושה, מה מודל עושה ומה נשאר לאדם.</p>
+    <div class="cta"><a class="btn" href="#/#stories">לפרויקטים</a><a class="btn line" href="#/#contact">בואו נדבר</a></div>
+  </div>
+</section>
 
-  <section class="facts" aria-label="במספרים">
-    <div class="fact"><strong>5</strong><span>דשבורדי Power BI בשימוש שוטף בארגון</span></div>
-    <div class="fact"><strong>60+</strong><span>מדדי DAX בדשבורד אחד</span></div>
-    <div class="fact"><strong>4 ש׳</strong><span>עבודה ידנית בשבוע שהפכה לאוטומציה בפייתון</span></div>
-    <div class="fact"><strong>&lt;10 שנ׳</strong><span>היעד: מנהל מוצא תשובה בדוח</span></div>
-  </section>
+<section class="machine" aria-label="הדגמה אינטראקטיבית">
+  <div class="in">
+    <h2>תנסו להפיל אותה. ואז תאשרו.</h2>
+    <div class="faults" id="faults" role="group" aria-label="בחירת תרחיש"></div>
+    <div class="track" id="track"></div>
+    <div class="out"><div class="msg" id="msg" aria-live="polite"></div><div class="acts" id="acts"></div></div>
+  </div>
+</section>
 
-  <section class="block" id="projects-teaser">
-    <div class="section-head">
-      <h2>דשבורדים שבניתי, בשחזור אינטראקטיבי</h2>
-      <p>שלושה מתוך חמישה דשבורדים שרצים אצלי בעבודה. המבנה והלוגיקה זהים למקור, הנתונים בדיוניים לגמרי כדי לשמור על פרטיות הארגון. אפשר ללחוץ, לסנן ולפתוח כל אחד.</p>
+<div class="in" id="stories">
+  <h2 class="title">ארבעה סיפורים</h2>
+
+  <article class="story">
+    <div class="big">4 ש׳<small>עבודה ידנית בשבוע שחזרו לצוות</small></div>
+    <div><h3>הדוח שמתעדכן לבד</h3>
+      <dl><dt>הבעיה</dt><dd>כל שבוע מורידים קובץ, מנקים ביד ומעדכנים דוח.</dd>
+      <dt>מה בניתי</dt><dd>סקריפט מתוזמן שקולט את הקובץ מהמייל, מנקה ומעדכן את Power BI.</dd>
+      <dt>ההחלטה</dt><dd>בלי מודל שפה. כשהחוקים ידועים, קוד רגיל אמין יותר.</dd></dl>
+      <p class="who">בעבודה · Python, Task Scheduler, Power BI</p></div>
+  </article>
+
+  <article class="story">
+    <div class="big">78<small>שאלות אמיתיות שעליהן אני בודק כל שינוי</small></div>
+    <div><h3>צ'אטבוט שאומר "לא יודע"</h3>
+      <dl><dt>הבעיה</dt><dd>אותן שאלות על נהלים חוזרות, והתשובה קבורה במסמכים.</dd>
+      <dt>מה בניתי</dt><dd>צ'אטבוט שעונה מתוך הנהלים ומצרף קישור למקור.</dd>
+      <dt>ההחלטה</dt><dd>בניתי גם גרסת סוכן. היא לא הייתה טובה יותר על שאלות שנשמרו בצד, אז נשארתי עם הפשוטה.</dd></dl>
+      <p class="who">בעבודה, בפיילוט · RAG, FastAPI, Gemini</p></div>
+  </article>
+
+  <article class="story">
+    <div class="big">3<small>אנשים בצוות שבנה אותו</small></div>
+    <div><h3>סוכן שמוצא לעובד את הכלי</h3>
+      <dl><dt>הבעיה</dt><dd>יש כלים טובים, ועובדים לא יודעים שהם קיימים.</dd>
+      <dt>מה בנינו</dt><dd>עובד מתאר משימה, והסוכן מציע כלי פנימי או תוסף AI חיצוני.</dd>
+      <dt>ההחלטה</dt><dd>תוסף חיצוני עובר סריקת אבטחה לפני שממליצים עליו.</dd></dl>
+      <p class="who">בעבודה, בצוות · סוכן עם כלים, Cloudflare Workers</p></div>
+  </article>
+
+  <article class="story">
+    <div class="big">0<small>תיקונים שעולים בלי האישור שלי</small></div>
+    <div><h3>אוטומציה שמתקנת את עצמה, כמעט</h3>
+      <dl><dt>הבעיה</dt><dd>אוטומציה שרצה לבד גם נשברת לבד, ומגלים מאוחר.</dd>
+      <dt>מה בניתי</dt><dd>כשמשהו נשבר, סוכן AI מכין תיקון ושולח אותי לאשר.</dd>
+      <dt>ההחלטה</dt><dd>הסוכן לא יכול לגעת בנמענים או בסודות.</dd></dl>
+      <p class="who">אישי, בשימוש · Apps Script, Claude, GitHub</p></div>
+  </article>
+  <p class="more"><a class="btn line" href="#/systems">לכל הפרויקטים והסוכנים</a></p>
+</div>
+
+<section class="dash" id="dash">
+  <div class="in">
+    <h2>5 דשבורדים. תלחצו עליהם.</h2>
+    <p>שחזורים אינטראקטיביים של דשבורדים שבניתי ב-Power BI ורצים בעבודה, עם נתונים בדיוניים לגמרי.</p>
+    <a class="btn" href="#/projects">לפתוח את הדשבורדים</a>
+  </div>
+</section>
+
+<div class="in" id="toys">
+  <h2 class="title">דברים לשחק בהם</h2>
+  <ul class="list">
+    <li><a href="https://uriir0n.github.io/sheetropolis/" target="_blank" rel="noopener"><b>Sheetropolis</b><span>גיליון אקסל שהופך לעיר בתלת־ממד</span></a></li>
+    <li><a href="https://uriir0n.github.io/teal-octopus/#he" target="_blank" rel="noopener"><b>Teal Octopus</b><span>כמה אתם צפויים, לעומת מודל שפה</span></a></li>
+    <li><a href="https://github.com/UriIr0n/expert-framing" target="_blank" rel="noopener"><b>expert-framing</b><span>תוסף ל-Claude Code עם ניסוי עיוור</span></a></li>
+  </ul>
+  <div class="path">
+    <div><b>Data &amp; AI Automation Analyst</b>אוניברסיטת אריאל, מדצמבר 2025</div>
+    <div><b>B.Sc. הנדסת תעשייה וניהול</b>ממוצע 87, ציון 100 בפייתון</div>
+    <div><b>Databricks</b>AI Agent Fundamentals, Generative AI Fundamentals</div>
+  </div>
+</div>
+
+<section class="contact" id="contact">
+  <div class="in">
+    <h2>יש לכם משהו ידני?</h2>
+    <p>אני פתוח לתפקיד הבא, באזור המרכז. uriiron20@gmail.com · 052-624-6347</p>
+    <div class="cta">
+      <a class="btn" href="mailto:uriiron20@gmail.com" data-copy-email>לשלוח מייל</a>
+      <a class="btn" href="https://www.linkedin.com/in/uri-iron/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-    <div class="projects-grid" id="projects-teaser-grid"></div>
-    <div class="teaser-more"><a class="section-more-link" href="#/projects">לכל חמשת הדשבורדים ←</a></div>
-  </section>
-
-  <section class="block" id="experience">
-    <div class="section-head"><h2>ניסיון והשכלה</h2></div>
-    <ol class="timeline">
-      <li>
-        <div class="when">דצמבר 2025 עד היום</div>
-        <div class="what">
-          <h3>Business Data Analyst <span>· אוניברסיטת אריאל</span></h3>
-          <p>מוביל את הדוחות והדשבורדים של הארגון: גיוס ותכנון תקנים, היעדרויות, הרשמת סטודנטים ופילוח עובדים. בניתי pipeline בפייתון שקולט דוחות מהמייל, מנקה ומעדכן את Power BI לבד, וצ'אטבוט RAG לאוניברסיטה מקצה לקצה.</p>
-        </div>
-      </li>
-      <li>
-        <div class="when">2025</div>
-        <div class="what">
-          <h3>עוזר מחקר <span>· המחלקה למדעי הנתונים, אוניברסיטת אריאל</span></h3>
-          <p>פרויקט NLP על נתוני חינוך: עיבוד טקסט, הנדסת פיצ'רים והערכת מודלים.</p>
-        </div>
-      </li>
-      <li>
-        <div class="when">2023 עד 2025</div>
-        <div class="what">
-          <h3>מנהל צוות מכירות <span>· Danny Bowman</span></h3>
-          <p>ניהול צוות ועבודה מול ממשקים, ומשם הרגל לדבר עם אנשים לפני שבונים להם דוח.</p>
-        </div>
-      </li>
-      <li>
-        <div class="when">2022 עד 2026</div>
-        <div class="what">
-          <h3>B.Sc. הנדסת תעשייה וניהול <span>· אוניברסיטת אריאל</span></h3>
-          <p>ממוצע 87. ציון 100 בקורס פייתון. פרס פרויקט מצטיין בקורס ניתוח נתונים, על ניתוח תאונות רכבת בארה"ב.</p>
-        </div>
-      </li>
-    </ol>
-    <div class="teaser-more"><a class="section-more-link" href="#/about">עוד עליי, כלים והסמכות ←</a></div>
-  </section>
-
-  <section class="block contact2" id="contact">
-    <div class="section-head">
-      <h2>מחפשים אנליסט BI או דאטה?</h2>
-      <p>הכי מהיר במייל או בלינקדאין. אני עונה בדרך כלל באותו יום.</p>
-    </div>
-    <div class="contact-actions">
-      <a class="btn primary" href="mailto:uriiron20@gmail.com" data-copy-email>uriiron20@gmail.com</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/uri-iron/" target="_blank" rel="noopener">LinkedIn</a>
-      <button type="button" class="btn ghost" data-copy-phone>052-624-6347</button>
-      <a class="btn ghost" href="assets/Uri-Iron-CV.pdf" download>קורות חיים (PDF)</a>
-    </div>
-  </section>
-
+  </div>
+</section>
+  <div id="visitor-count" hidden></div>
 </div>
 
 <!-- ===================== עמוד אודות ===================== -->
@@ -133,7 +143,7 @@
       <img class="about-photo" src="assets/uri.jpg" alt="אורי עירון" width="132" height="132"
            onerror="this.closest('.about-lead').classList.add('no-photo')">
       <div class="about-text">
-        <p>אני Business Data Analyst באוניברסיטת אריאל. חמישה דשבורדים שלי רצים שם בפרודקשן:
+        <p>אני <bdi>Data &amp; AI Automation Analyst</bdi> באוניברסיטת אריאל. חמישה דשבורדים שלי רצים שם בפרודקשן:
           גיוס ותכנון תקנים, היעדרויות, הרשמת סטודנטים, פילוח סגל בכיר ופילוח עובדים.</p>
         <p>בדשבורד אחד יש מעל 60 מדדי DAX, ויזואל מותאם ושלוש שכבות Bookmarks. דוח ההרשמה
           לקח ארבע שעות עבודה ידנית בשבוע, ובניתי לו pipeline בפייתון שמתוזמן ב-Task Scheduler,
@@ -164,6 +174,23 @@
           <div class="chips">
             <span class="chip main">Python</span><span class="chip">אוטומציה מקצה לקצה: מייל ← Python ← דשבורד</span>
             <span class="chip">Task Scheduler</span><span class="chip">רענון נתונים אוטומטי</span>
+            <span class="chip">GitHub Actions</span><span class="chip">Apps Script</span>
+          </div>
+        </div>
+        <div class="group">
+          <h3>סוכנים ו-LLM</h3>
+          <div class="chips">
+            <span class="chip main">סוכני AI</span><span class="chip main">RAG</span>
+            <span class="chip">הערכת איכות (Evals)</span><span class="chip">אישור אנושי ובקרות</span>
+            <span class="chip">Skills, Hooks ו-Subagents</span><span class="chip">Gemini API</span>
+          </div>
+        </div>
+        <div class="group">
+          <h3>בניית אפליקציות</h3>
+          <div class="chips">
+            <span class="chip">React</span><span class="chip">FastAPI</span>
+            <span class="chip">Supabase</span><span class="chip">Cloudflare Workers</span>
+            <span class="chip">PWA</span>
           </div>
         </div>
         <div class="group">
@@ -198,7 +225,6 @@
     </div>
     <div class="cert-grid">
       <a class="cert-card" href="https://credentials.databricks.com/c5d5041c-4063-4a87-8823-b6a396b6fbdc" target="_blank" rel="noopener">
-        <span class="ic" aria-hidden="true">🎓</span>
         <div class="body">
           <div class="name">Academy Accreditation - AI Agent Fundamentals</div>
           <div class="issuer">Databricks · דצמבר 2026</div>
@@ -253,6 +279,42 @@
   </div>
 </div>
 
+<!-- ===================== עמוד פרויקטים וסוכנים ===================== -->
+<div class="page" id="page-systems">
+  <div class="dash-wrap projects-page">
+    <div class="dash-head">
+      <a class="back-btn" href="#/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> חזרה</a>
+      <div class="title-box">
+        <h1>פרויקטים וסוכנים</h1>
+        <div class="sub">מערכות שבניתי, ברמת הרעיון: בלי נתונים, שמות או פרטים פנימיים</div>
+      </div>
+    </div>
+    <p class="projects-intro">בכל מערכת אני מחליט קודם מה קוד רגיל יכול לעשות לבד, איפה באמת צריך מודל, ואיפה אדם חייב לאשר. את הקוד עצמו אני בונה בעזרת Claude Code.</p>
+    <ul class="flow-legend" aria-label="מקרא"><li class="code">קוד קבוע</li><li class="ai">AI</li><li class="human">אדם</li></ul>
+    <div class="sys-filter" id="systems-filter" role="group" aria-label="סינון לפי סוג"></div>
+    <div class="sys-grid" id="systems-grid"></div>
+    <div class="section-head sub-head"><h2>אפליקציות וכלי עבודה</h2></div>
+    <div class="tool-grid" id="apps-grid"></div>
+  </div>
+</div>
+
+<!-- ===================== עמוד כלים ===================== -->
+<div class="page" id="page-tools">
+  <div class="dash-wrap projects-page">
+    <div class="dash-head">
+      <a class="back-btn" href="#/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> חזרה</a>
+      <div class="title-box">
+        <h1>כלים</h1>
+        <div class="sub">דברים שאפשר לנסות, וכלים שבניתי כדי לעבוד טוב יותר עם AI</div>
+      </div>
+    </div>
+    <div class="section-head"><h2>פתוחים לכולם</h2></div>
+    <div class="tool-grid" id="public-tools"></div>
+    <div class="section-head sub-head"><h2>ארגז הכלים שלי</h2></div>
+    <div class="tool-grid" id="own-tools"></div>
+  </div>
+</div>
+
 <!-- ===================== עמוד פרויקטים ===================== -->
 <div class="page" id="page-projects">
   <div class="dash-wrap projects-page">
@@ -282,11 +344,11 @@
 </div>
 
 <!-- ===================== עמודי דשבורדים ===================== -->
-<div class="page" id="page-recruit" style="--accent:#b98a00"></div>
-<div class="page" id="page-hogwarts" style="--accent:#059eb1"></div>
-<div class="page" id="page-claude" style="--accent:#b66100"></div>
-<div class="page" id="page-nasa" style="--accent:#17a478"></div>
-<div class="page" id="page-olympic" style="--accent:#d15d4d"></div>
+<div class="page" id="page-recruit" style="--accent:#7d5d00"></div>
+<div class="page" id="page-hogwarts" style="--accent:#046f7d"></div>
+<div class="page" id="page-claude" style="--accent:#8f4c00"></div>
+<div class="page" id="page-nasa" style="--accent:#0d7353"></div>
+<div class="page" id="page-olympic" style="--accent:#a83c2d"></div>
 
 <footer>
   <div class="links">
@@ -297,7 +359,7 @@
   <div>נבנה עם <b>Claude Code</b> ב-HTML / CSS / JavaScript ונילה, ללא ספריות וללא Power BI Service. © אורי עירון</div>
 </footer>
 
-<script src="js/charts.js?v=23"></script>
+<script src="js/charts.js?v=24"></script>
 <script src="js/shell.js?v=21"></script>
 <script src="js/data.js?v=18"></script>
 <script src="js/dash-recruit.js?v=20"></script>
@@ -306,8 +368,9 @@
 <script src="js/dash-nasa.js?v=19"></script>
 <script src="js/dash-olympic.js?v=19"></script>
 <script src="js/carousel.js?v=9"></script>
-<script src="js/main.js?v=30"></script>
-<script src="js/hero.js?v=1"></script>
+<script src="js/systems.js?v=3"></script>
+<script src="js/main.js?v=32"></script>
+<script src="js/machine.js?v=1"></script>
 <script src="js/visitors.js?v=33"></script>
 <script src="js/skills-modal.js?v=1"></script>
 </body>

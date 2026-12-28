@@ -5,7 +5,7 @@
 
   const PROJECTS = [
     {
-      id: 'recruit', accent: '#b98a00',
+      id: 'recruit', accent: '#7d5d00',
       theme: 'בעולם של: חברת הייטק NovaTech Inc.',
       title: 'חדר המצב של הגיוס',
       original: 'דשבורד גיוס ארגוני',
@@ -13,7 +13,7 @@
       tags: ['אפיון מול מערכת "אדם"', 'Power Query: איחוד תיקיות', 'Drill-down', 'מגמות שנתיות'],
     },
     {
-      id: 'hogwarts', accent: '#059eb1',
+      id: 'hogwarts', accent: '#046f7d',
       theme: 'בעולם של: הוגוורטס',
       title: 'היעדרויות סגל: פרופיל בית',
       original: 'דשבורד היעדרויות: פרופיל מחלקתי',
@@ -21,7 +21,7 @@
       tags: ['RLS: הרשאות ברמת שורה', 'ערכי סף וחריגים', 'השוואה אשתקד', 'גרף⇄טבלה ב-Bookmarks'],
     },
     {
-      id: 'claude', accent: '#b66100',
+      id: 'claude', accent: '#8f4c00',
       theme: 'בעולם של: Anthropic, מנויי Claude',
       title: 'המרוץ למיליון נרשמים',
       original: 'סטטוס הרשמה: השוואה תקופתית',
@@ -29,7 +29,7 @@
       tags: ['אוטומציה מקצה לקצה', 'איחוד נתוני עבר', 'ציר זמן מנורמל', 'השוואת מחזורים'],
     },
     {
-      id: 'nasa', accent: '#17a478',
+      id: 'nasa', accent: '#0d7353',
       theme: 'בעולם של: נאס"א',
       title: 'הרכב הסוכנות: מסלולים, דרגות ותקנים',
       original: 'פילוח ארגוני: סגל בכיר',
@@ -37,7 +37,7 @@
       tags: ['60+ מדדי DAX', 'Custom Visual', '3 שכבות Bookmarks', 'טבלת גישור'],
     },
     {
-      id: 'olympic', accent: '#d15d4d',
+      id: 'olympic', accent: '#a83c2d',
       theme: 'בעולם של: המשלחת האולימפית',
       title: 'המשלחת האולימפית: דמוגרפיה',
       original: 'פילוח עובדים',
@@ -122,7 +122,7 @@
     const [rawPage, anchor] = h.split('#');
     // תמיכה בקישור עמוק לטאב ספציפי בתוך דשבורד: #/recruit:age
     const [page, tabKey] = rawPage.split(':');
-    const STATIC_PAGES = ['projects', 'about']; // עמודי תוכן סטטיים, לא דשבורדים אינטראקטיביים
+    const STATIC_PAGES = ['projects', 'about', 'systems', 'tools']; // עמודי תוכן סטטיים, לא דשבורדים אינטראקטיביים
     const isDash = !!DASHBOARDS[page];
     const isStatic = STATIC_PAGES.includes(page);
     const target = isDash || isStatic ? page : 'home';

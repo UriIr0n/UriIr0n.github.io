@@ -1,5 +1,7 @@
 # Product
 
+> **עדכון 28.12.2026:** האתר הוא פורטפוליו לחיפוש עבודה, בתואר Data & AI Automation Analyst. אוטומציה, סוכני AI וצ'אטבוטים מוצגים בגלוי, ברמה רעיונית בלבד (בלי שמות לקוחות, נתונים או פרטים פנימיים). זה גובר על ההנחיות מיולי שלמטה.
+
 ## Users
 
 Recruiters and hiring managers for BI / data analyst roles in Israel (central region). They open the link from a CV or LinkedIn, often on a phone, and decide within seconds whether to read further.

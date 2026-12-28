@@ -17,47 +17,47 @@ const DATA = (() => {
   const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
 
   const PAL = { s1: '#b98a00', s2: '#bf5884', s3: '#73a434', s4: '#059eb1', s5: '#d15d4d', s6: '#17a478', s7: '#b66100', s8: '#008e89' };
-  const MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+  const MONTHS = [_t('ינואר', 'January'), _t('פברואר', 'February'), _t('מרץ', 'March'), _t('אפריל', 'April'), _t('מאי', 'May'), _t('יוני', 'June'), _t('יולי', 'July'), _t('אוגוסט', 'August'), _t('ספטמבר', 'September'), _t('אוקטובר', 'October'), _t('נובמבר', 'November'), _t('דצמבר', 'December')];
 
   /* ================= 1) גיוס - NovaTech ================= */
   const recruit = (() => {
     const r = rng(42);
     const depts = [
-      { name: 'פיתוח Backend', group: 'טכנולוגי' }, { name: 'פיתוח Frontend', group: 'טכנולוגי' },
-      { name: 'דאטה ו-AI', group: 'טכנולוגי' }, { name: 'DevOps וענן', group: 'טכנולוגי' },
-      { name: 'אבטחת מידע', group: 'טכנולוגי' }, { name: 'QA ואוטומציה', group: 'טכנולוגי' },
-      { name: 'מוצר ועיצוב', group: 'עסקי' }, { name: 'שיווק', group: 'עסקי' },
-      { name: 'מכירות Enterprise', group: 'עסקי' }, { name: 'הצלחת לקוח', group: 'עסקי' },
-      { name: 'כספים', group: 'עסקי' }, { name: 'משאבי אנוש', group: 'עסקי' },
+      { name: _t('פיתוח Backend', 'Backend Development'), group: _t('טכנולוגי', 'Technology') }, { name: _t('פיתוח Frontend', 'Frontend Development'), group: _t('טכנולוגי', 'Technology') },
+      { name: _t('דאטה ו-AI', 'Data & AI'), group: _t('טכנולוגי', 'Technology') }, { name: _t('DevOps וענן', 'DevOps & Cloud'), group: _t('טכנולוגי', 'Technology') },
+      { name: _t('אבטחת מידע', 'Information Security'), group: _t('טכנולוגי', 'Technology') }, { name: _t('QA ואוטומציה', 'QA & Automation'), group: _t('טכנולוגי', 'Technology') },
+      { name: _t('מוצר ועיצוב', 'Product & Design'), group: _t('עסקי', 'Business') }, { name: _t('שיווק', 'Marketing'), group: _t('עסקי', 'Business') },
+      { name: _t('מכירות Enterprise', 'Enterprise Sales'), group: _t('עסקי', 'Business') }, { name: _t('הצלחת לקוח', 'Customer Success'), group: _t('עסקי', 'Business') },
+      { name: _t('כספים', 'Finance'), group: _t('עסקי', 'Business') }, { name: _t('משאבי אנוש', 'Human Resources'), group: _t('עסקי', 'Business') },
     ];
-    const reasons = ['החלפה עקב עזיבה', 'תקן חדש', 'הרחבת פעילות', 'החלפת חל"ד', 'ניוד פנימי'];
-    const fillTypes = ['גיוס חיצוני', 'ניוד פנימי', 'מיקור חוץ'];
+    const reasons = [_t('החלפה עקב עזיבה', 'Replacing a leaver'), _t('תקן חדש', 'New position'), _t('הרחבת פעילות', 'Business growth'), _t('החלפת חל"ד', 'Parental leave cover'), _t('ניוד פנימי', 'Internal move')];
+    const fillTypes = [_t('גיוס חיצוני', 'External hire'), _t('ניוד פנימי', 'Internal move'), _t('מיקור חוץ', 'Outsourcing')];
     const titles = {
-      'פיתוח Backend': ['מהנדס/ת Backend Senior', 'מפתח/ת Java', 'ראש צוות Backend', 'מפתח/ת Python'],
-      'פיתוח Frontend': ['מפתח/ת React Senior', 'מפתח/ת Frontend', 'מוביל/ה טכני/ת Web'],
-      'דאטה ו-AI': ['Data Scientist', 'מהנדס/ת דאטה', 'אנליסט/ית BI', 'חוקר/ת ML'],
-      'DevOps וענן': ['מהנדס/ת DevOps', 'ארכיטקט/ית ענן', 'SRE'],
-      'אבטחת מידע': ['אנליסט/ית SOC', 'מומחה/ית אבטחת ענן', 'CISO סגן/ית'],
-      'QA ואוטומציה': ['מהנדס/ת אוטומציה', 'בודק/ת QA', 'ראש צוות QA'],
-      'מוצר ועיצוב': ['מנהל/ת מוצר', 'מעצב/ת UX/UI', 'מנהל/ת מוצר בכיר/ה'],
-      'שיווק': ['מנהל/ת שיווק דיגיטלי', 'מנהל/ת קמפיינים', 'כותב/ת תוכן'],
-      'מכירות Enterprise': ['מנהל/ת מכירות שטח', 'Account Executive', 'SDR'],
-      'הצלחת לקוח': ['מנהל/ת הצלחת לקוח', 'מוביל/ת Onboarding'],
-      'כספים': ['חשב/ת שכר', 'אנליסט/ית FP&A', 'רו"ח'],
-      'משאבי אנוש': ['רכז/ת גיוס טכנולוגי', 'HRBP', 'רכז/ת רווחה'],
+      [_t('פיתוח Backend', 'Backend Development')]: [_t('מהנדס/ת Backend Senior', 'Senior Backend Engineer'), _t('מפתח/ת Java', 'Java Developer'), _t('ראש צוות Backend', 'Backend Team Lead'), _t('מפתח/ת Python', 'Python Developer')],
+      [_t('פיתוח Frontend', 'Frontend Development')]: [_t('מפתח/ת React Senior', 'Senior React Developer'), _t('מפתח/ת Frontend', 'Frontend Developer'), _t('מוביל/ה טכני/ת Web', 'Web Tech Lead')],
+      [_t('דאטה ו-AI', 'Data & AI')]: ['Data Scientist', _t('מהנדס/ת דאטה', 'Data Engineer'), _t('אנליסט/ית BI', 'BI Analyst'), _t('חוקר/ת ML', 'ML Researcher')],
+      [_t('DevOps וענן', 'DevOps & Cloud')]: [_t('מהנדס/ת DevOps', 'DevOps Engineer'), _t('ארכיטקט/ית ענן', 'Cloud Architect'), 'SRE'],
+      [_t('אבטחת מידע', 'Information Security')]: [_t('אנליסט/ית SOC', 'SOC Analyst'), _t('מומחה/ית אבטחת ענן', 'Cloud Security Specialist'), _t('CISO סגן/ית', 'Deputy CISO')],
+      [_t('QA ואוטומציה', 'QA & Automation')]: [_t('מהנדס/ת אוטומציה', 'Automation Engineer'), _t('בודק/ת QA', 'QA Tester'), _t('ראש צוות QA', 'QA Team Lead')],
+      [_t('מוצר ועיצוב', 'Product & Design')]: [_t('מנהל/ת מוצר', 'Product Manager'), _t('מעצב/ת UX/UI', 'UX/UI Designer'), _t('מנהל/ת מוצר בכיר/ה', 'Senior Product Manager')],
+      [_t('שיווק', 'Marketing')]: [_t('מנהל/ת שיווק דיגיטלי', 'Digital Marketing Manager'), _t('מנהל/ת קמפיינים', 'Campaign Manager'), _t('כותב/ת תוכן', 'Content Writer')],
+      [_t('מכירות Enterprise', 'Enterprise Sales')]: [_t('מנהל/ת מכירות שטח', 'Field Sales Manager'), 'Account Executive', 'SDR'],
+      [_t('הצלחת לקוח', 'Customer Success')]: [_t('מנהל/ת הצלחת לקוח', 'Customer Success Manager'), _t('מוביל/ת Onboarding', 'Onboarding Lead')],
+      [_t('כספים', 'Finance')]: [_t('חשב/ת שכר', 'Payroll Accountant'), _t('אנליסט/ית FP&A', 'FP&A Analyst'), _t('רו"ח', 'CPA')],
+      [_t('משאבי אנוש', 'Human Resources')]: [_t('רכז/ת גיוס טכנולוגי', 'Tech Recruiter'), 'HRBP', _t('רכז/ת רווחה', 'Employee Welfare Coordinator')],
     };
 
     // משרות פתוחות כרגע
     const positions = [];
     let pid = 3100;
     depts.forEach(d => {
-      const n = d.group === 'טכנולוגי' ? ri(r, 3, 8) : ri(r, 1, 5);
+      const n = d.group === _t('טכנולוגי', 'Technology') ? ri(r, 3, 8) : ri(r, 1, 5);
       for (let i = 0; i < n; i++) {
         const age = Math.round(Math.pow(r(), 1.6) * 170) + 3; // רוב המשרות צעירות, זנב ארוך
         positions.push({
           id: pid++, dept: d.name, group: d.group,
           title: pick(r, titles[d.name]), reason: pick(r, reasons),
-          fillType: r() < 0.72 ? 'גיוס חיצוני' : pick(r, fillTypes), ageDays: age,
+          fillType: r() < 0.72 ? _t('גיוס חיצוני', 'External hire') : pick(r, fillTypes), ageDays: age,
         });
       }
     });
@@ -80,16 +80,16 @@ const DATA = (() => {
     const headcount = 1240; // מצבת החברה
     const quota = {}; // תקן מול חסרים לפי מחלקה
     depts.forEach(d => {
-      const staff = d.group === 'טכנולוגי' ? ri(r, 60, 190) : ri(r, 25, 110);
+      const staff = d.group === _t('טכנולוגי', 'Technology') ? ri(r, 60, 190) : ri(r, 25, 110);
       const missing = positions.filter(p => p.dept === d.name).length;
       quota[d.name] = { quota: staff + missing, missing };
     });
 
     const ageBuckets = [
-      { key: 'a1', label: '0-30 יום', test: d => d <= 30, color: PAL.s2 },
-      { key: 'a2', label: '31-60 יום', test: d => d > 30 && d <= 60, color: PAL.s1 },
-      { key: 'a3', label: '61-99 יום', test: d => d > 60 && d < 100, color: PAL.s3 },
-      { key: 'a4', label: '100+ יום', test: d => d >= 100, color: PAL.s6 },
+      { key: 'a1', label: _t('0-30 יום', '0-30 days'), test: d => d <= 30, color: PAL.s2 },
+      { key: 'a2', label: _t('31-60 יום', '31-60 days'), test: d => d > 30 && d <= 60, color: PAL.s1 },
+      { key: 'a3', label: _t('61-99 יום', '61-99 days'), test: d => d > 60 && d < 100, color: PAL.s3 },
+      { key: 'a4', label: _t('100+ יום', '100+ days'), test: d => d >= 100, color: PAL.s6 },
     ];
 
     return { depts, reasons, fillTypes, positions, monthly, headcount, quota, ageBuckets };
@@ -99,15 +99,15 @@ const DATA = (() => {
   const hogwarts = (() => {
     const r = rng(1991);
     const houses = [
-      { name: 'גריפינדור', color: PAL.s5, head: 'מינרווה מקגונגל' },
-      { name: 'סלית\'רין', color: PAL.s6, head: 'סוורוס סנייפ' },
-      { name: 'רייבנקלו', color: PAL.s4, head: 'פיליוס פליטוויק' },
-      { name: 'הפלפאף', color: PAL.s1, head: 'פומונה ספראוט' },
+      { name: _t('גריפינדור', 'Gryffindor'), color: PAL.s5, head: _t('מינרווה מקגונגל', 'Minerva McGonagall') },
+      { name: _t('סלית\'רין', 'Slytherin'), color: PAL.s6, head: _t('סוורוס סנייפ', 'Severus Snape') },
+      { name: _t('רייבנקלו', 'Ravenclaw'), color: PAL.s4, head: _t('פיליוס פליטוויק', 'Filius Flitwick') },
+      { name: _t('הפלפאף', 'Hufflepuff'), color: PAL.s1, head: _t('פומונה ספראוט', 'Pomona Sprout') },
     ];
     const firstNames = ['אלביה', 'קסנופיליוס', 'ארמינטה', 'ברטי', 'גלינדה', 'דורקאס', 'הוראס', 'ויולטה', 'זכריאס', 'טיבריוס', 'ליבי', 'מירבל', 'נימפדורה', 'סילvanus', 'עמנואלה', 'פיניאס', 'קווינטוס', 'רומילדה', 'שיימוס', 'תיאודורה', 'אורלה', 'בארנבס', 'גווندולין', 'דמיטריוס', 'הסטיה', 'וילהלמינה'];
-    const cleanFirst = ['אלביה', 'קסנופיליוס', 'ארמינטה', 'ברטי', 'גלינדה', 'דורקאס', 'הוראס', 'ויולטה', 'זכריאס', 'טיבריוס', 'ליבי', 'מירבל', 'נימפדורה', 'סילבנוס', 'עמנואלה', 'פיניאס', 'קווינטוס', 'רומילדה', 'שיימוס', 'תיאודורה', 'אורלה', 'ברנבס', 'גוונדולין', 'דמיטריוס', 'הסטיה', 'וילהלמינה'];
-    const lastNames = ['פלמדריק', 'בלישוויק', 'קרואקפורד', 'הופקירק', 'טרימבל', 'ווספורט', 'מקלגן', 'סלוגהורן-לי', 'פיברלי', 'אברקרומבי', 'דירבורן', 'פנוויק', 'גמפ', 'הורנבי', 'ג\'יגר', 'קטלמור', 'לאוקלין', 'מרצ\'בנקס', 'אוגדן', 'פרקינסון-רו', 'קווירק', 'רוזייר-עם', 'סמת\'ווייק', 'טוויקרוס', 'אורקהארט', 'ואבלינג'];
-    const years = ['תשנ"ג', 'תשנ"ד'];
+    const cleanFirst = [_t('אלביה', 'Elvia'), _t('קסנופיליוס', 'Xenophilius'), _t('ארמינטה', 'Araminta'), _t('ברטי', 'Bertie'), _t('גלינדה', 'Glinda'), _t('דורקאס', 'Dorcas'), _t('הוראס', 'Horace'), _t('ויולטה', 'Violetta'), _t('זכריאס', 'Zacharias'), _t('טיבריוס', 'Tiberius'), _t('ליבי', 'Libby'), _t('מירבל', 'Mirabel'), _t('נימפדורה', 'Nymphadora'), _t('סילבנוס', 'Silvanus'), _t('עמנואלה', 'Emanuela'), _t('פיניאס', 'Phineas'), _t('קווינטוס', 'Quintus'), _t('רומילדה', 'Romilda'), _t('שיימוס', 'Seamus'), _t('תיאודורה', 'Theodora'), _t('אורלה', 'Orla'), _t('ברנבס', 'Barnabas'), _t('גוונדולין', 'Gwendolyn'), _t('דמיטריוס', 'Demetrius'), _t('הסטיה', 'Hestia'), _t('וילהלמינה', 'Wilhelmina')];
+    const lastNames = [_t('פלמדריק', 'Flamdric'), _t('בלישוויק', 'Blishwick'), _t('קרואקפורד', 'Croakford'), _t('הופקירק', 'Hopkirk'), _t('טרימבל', 'Trimble'), _t('ווספורט', 'Wosport'), _t('מקלגן', 'McLaggen'), _t('סלוגהורן-לי', 'Slughorn-Lee'), _t('פיברלי', 'Fiberly'), _t('אברקרומבי', 'Abercrombie'), _t('דירבורן', 'Dearborn'), _t('פנוויק', 'Fenwick'), _t('גמפ', 'Gamp'), _t('הורנבי', 'Hornby'), _t('ג\'יגר', 'Jigger'), _t('קטלמור', 'Kettlemore'), _t('לאוקלין', 'Laughlin'), _t('מרצ\'בנקס', 'Marchbanks'), _t('אוגדן', 'Ogden'), _t('פרקינסון-רו', 'Parkinson-Roe'), _t('קווירק', 'Quirke'), _t('רוזייר-עם', 'Rosier-Am'), _t('סמת\'ווייק', 'Smethwyck'), _t('טוויקרוס', 'Twycross'), _t('אורקהארט', 'Urquhart'), _t('ואבלינג', 'Waffling')];
+    const years = [_t('תשנ"ג', '1992-93'), _t('תשנ"ד', '1993-94')];
 
     // עובדים (סגל הבית) עם נתוני ניצול לשנה הנוכחית
     const staff = [];
@@ -132,7 +132,7 @@ const DATA = (() => {
 
     // סדרות חודשיות לשתי שנים (להשוואה אשתקד) - ממוצע אחוז ניצול מצטבר
     const monthlySeries = {}; // house -> year -> {vac:[], sick:[], tot:[]}
-    const acadMonths = ['ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר', 'ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני'];
+    const acadMonths = [_t('ספטמבר', 'September'), _t('אוקטובר', 'October'), _t('נובמבר', 'November'), _t('דצמבר', 'December'), _t('ינואר', 'January'), _t('פברואר', 'February'), _t('מרץ', 'March'), _t('אפריל', 'April'), _t('מאי', 'May'), _t('יוני', 'June')];
     houses.forEach((h, hi) => {
       monthlySeries[h.name] = {};
       years.forEach((y, yi) => {
@@ -158,32 +158,32 @@ const DATA = (() => {
   const claude = (() => {
     const r = rng(777);
     const cycles = [
-      { key: 2026, label: 'השקת Claude 5 (2026)', color: PAL.s1 },
-      { key: 2025, label: 'השקת Claude 4 (2025)', color: PAL.s2 },
-      { key: 2024, label: 'השקת Claude 3 (2024)', color: PAL.s3 },
+      { key: 2026, label: _t('השקת Claude 5 (2026)', 'Claude 5 launch (2026)'), color: PAL.s1 },
+      { key: 2025, label: _t('השקת Claude 4 (2025)', 'Claude 4 launch (2025)'), color: PAL.s2 },
+      { key: 2024, label: _t('השקת Claude 3 (2024)', 'Claude 3 launch (2024)'), color: PAL.s3 },
     ];
-    const blocs = ['אמריקה', 'אירופה והמזרח התיכון', 'אסיה-פסיפיק'];
+    const blocs = [_t('אמריקה', 'Americas'), _t('אירופה והמזרח התיכון', 'Europe & Middle East'), _t('אסיה-פסיפיק', 'Asia-Pacific')];
     const parties = [
-      { name: 'ארה"ב', bloc: 'אמריקה', size: 1.6 },
-      { name: 'בריטניה', bloc: 'אירופה והמזרח התיכון', size: 1.1 },
-      { name: 'הודו', bloc: 'אסיה-פסיפיק', size: 1.05 },
-      { name: 'גרמניה', bloc: 'אירופה והמזרח התיכון', size: 0.95 },
-      { name: 'יפן', bloc: 'אסיה-פסיפיק', size: 0.9 },
-      { name: 'ישראל', bloc: 'אירופה והמזרח התיכון', size: 0.85 },
-      { name: 'קנדה', bloc: 'אמריקה', size: 0.75 },
-      { name: 'ברזיל', bloc: 'אמריקה', size: 0.6 },
+      { name: _t('ארה"ב', 'USA'), bloc: _t('אמריקה', 'Americas'), size: 1.6 },
+      { name: _t('בריטניה', 'UK'), bloc: _t('אירופה והמזרח התיכון', 'Europe & Middle East'), size: 1.1 },
+      { name: _t('הודו', 'India'), bloc: _t('אסיה-פסיפיק', 'Asia-Pacific'), size: 1.05 },
+      { name: _t('גרמניה', 'Germany'), bloc: _t('אירופה והמזרח התיכון', 'Europe & Middle East'), size: 0.95 },
+      { name: _t('יפן', 'Japan'), bloc: _t('אסיה-פסיפיק', 'Asia-Pacific'), size: 0.9 },
+      { name: _t('ישראל', 'Israel'), bloc: _t('אירופה והמזרח התיכון', 'Europe & Middle East'), size: 0.85 },
+      { name: _t('קנדה', 'Canada'), bloc: _t('אמריקה', 'Americas'), size: 0.75 },
+      { name: _t('ברזיל', 'Brazil'), bloc: _t('אמריקה', 'Americas'), size: 0.6 },
     ];
     const tracks = ['Web / Desktop', 'Mobile'];
     const weeks = []; // 16 שבועות של מבצע ההשקה
-    for (let w = 16; w >= 0; w--) weeks.push(w === 0 ? 'סוף המבצע' : `${w}- שב\'`);
+    for (let w = 16; w >= 0; w--) weeks.push(w === 0 ? _t('סוף המבצע', 'End') : _t(`${w}- שב\'`, `-${w} wk`));
     const nW = weeks.length;
 
     // משפך: נרשמו (חינם) ← פעילים שבועיים ← התחילו ניסיון ← הפכו למנויים
     const statuses = [
-      { key: 'reg', label: 'נרשמו (חינם)', desc: 'חשבונות חדשים' },
-      { key: 'act', label: 'פעילים שבועיים', desc: 'משתמשים פעילים' },
-      { key: 'cand', label: 'התחילו ניסיון Pro', desc: 'תקופת ניסיון' },
-      { key: 'appr', label: 'הפכו למנויים בתשלום', desc: 'המרה לתשלום' },
+      { key: 'reg', label: _t('נרשמו (חינם)', 'Signed up (free)'), desc: _t('חשבונות חדשים', 'New accounts') },
+      { key: 'act', label: _t('פעילים שבועיים', 'Weekly active'), desc: _t('משתמשים פעילים', 'Active users') },
+      { key: 'cand', label: _t('התחילו ניסיון Pro', 'Started a Pro trial'), desc: _t('תקופת ניסיון', 'Trial period') },
+      { key: 'appr', label: _t('הפכו למנויים בתשלום', 'Became paying subscribers'), desc: _t('המרה לתשלום', 'Converted to paid') },
     ];
 
     // data[cycle][country][track] = {reg:[..17], act:[], cand:[], appr:[]}
@@ -219,17 +219,17 @@ const DATA = (() => {
   const nasa = (() => {
     const r = rng(66);
     const centers = [
-      { name: 'מרכז ג\'ונסון', divisions: ['חיל האסטרונאוטים', 'בקרת משימה', 'רפואת חלל'] },
-      { name: 'מרכז קנדי', divisions: ['מערכות שיגור', 'מתחם ההמראה'] },
-      { name: 'JPL פסדינה', divisions: ['רובוטיקה פלנטרית', 'ניווט בחלל עמוק'] },
+      { name: _t('מרכז ג\'ונסון', 'Johnson Center'), divisions: [_t('חיל האסטרונאוטים', 'Astronaut Corps'), _t('בקרת משימה', 'Mission Control'), _t('רפואת חלל', 'Space Medicine')] },
+      { name: _t('מרכז קנדי', 'Kennedy Center'), divisions: [_t('מערכות שיגור', 'Launch Systems'), _t('מתחם ההמראה', 'Launch Complex')] },
+      { name: _t('JPL פסדינה', 'JPL Pasadena'), divisions: [_t('רובוטיקה פלנטרית', 'Planetary Robotics'), _t('ניווט בחלל עמוק', 'Deep Space Navigation')] },
     ];
     const tracks = [
-      { key: 'eng', name: 'מהנדסי טיסה', orig: 'מסלול רגיל', color: PAL.s1, ranks: ['מהנדס', 'מהנדס בכיר', 'מהנדס ראשי', 'ראש תחום'] },
-      { key: 'sci', name: 'מדעני מחקר', orig: 'מסלול מומחה', color: PAL.s2, ranks: ['חוקר', 'חוקר בכיר', 'מדען ראשי', 'ראש תחום'] },
-      { key: 'astro', name: 'אסטרונאוטים', orig: 'מסלול קליני', color: PAL.s5, ranks: ['מועמד', 'אסטרונאוט', 'אסטרונאוט בכיר', 'מפקד משימה'] },
-      { key: 'ground', name: 'צוות קרקע', orig: 'מסלול מקביל', color: PAL.s3, ranks: ['טכנאי', 'טכנאי בכיר'] },
+      { key: 'eng', name: _t('מהנדסי טיסה', 'Flight engineers'), orig: _t('מסלול רגיל', 'Regular track'), color: PAL.s1, ranks: [_t('מהנדס', 'Engineer'), _t('מהנדס בכיר', 'Senior engineer'), _t('מהנדס ראשי', 'Chief engineer'), _t('ראש תחום', 'Field lead')] },
+      { key: 'sci', name: _t('מדעני מחקר', 'Research scientists'), orig: _t('מסלול מומחה', 'Expert track'), color: PAL.s2, ranks: [_t('חוקר', 'Researcher'), _t('חוקר בכיר', 'Senior researcher'), _t('מדען ראשי', 'Chief scientist'), _t('ראש תחום', 'Field lead')] },
+      { key: 'astro', name: _t('אסטרונאוטים', 'Astronauts'), orig: _t('מסלול קליני', 'Clinical track'), color: PAL.s5, ranks: [_t('מועמד', 'Candidate'), _t('אסטרונאוט', 'Astronaut'), _t('אסטרונאוט בכיר', 'Senior astronaut'), _t('מפקד משימה', 'Mission commander')] },
+      { key: 'ground', name: _t('צוות קרקע', 'Ground crew'), orig: _t('מסלול מקביל', 'Parallel track'), color: PAL.s3, ranks: [_t('טכנאי', 'Technician'), _t('טכנאי בכיר', 'Senior technician')] },
     ];
-    const guestRanks = ['יועץ ראשי', 'מהנדס קבלן בכיר', 'מהנדס קבלן', 'טכנאי קבלן'];
+    const guestRanks = [_t('יועץ ראשי', 'Chief consultant'), _t('מהנדס קבלן בכיר', 'Senior contract engineer'), _t('מהנדס קבלן', 'Contract engineer'), _t('טכנאי קבלן', 'Contract technician')];
     const years = [2022, 2023, 2024, 2025, 2026];
 
     // לכל מחלקה: התפלגות סגל לפי מסלול+דרגה + נתוני עזר
@@ -284,30 +284,30 @@ const DATA = (() => {
   const olympic = (() => {
     const r = rng(2028); // לוס אנג'לס
     const sports = [
-      { key: 'athletics', label: 'אתלטיקה', color: PAL.s1 },
-      { key: 'swim', label: 'שחייה', color: PAL.s5 },
-      { key: 'judo', label: 'ג\'ודו', color: PAL.s2 },
-      { key: 'gym', label: 'התעמלות', color: PAL.s3 },
-      { key: 'sail', label: 'שיט וגלישה', color: PAL.s7 },
-      { key: 'cycle', label: 'אופניים', color: PAL.s8 },
+      { key: 'athletics', label: _t('אתלטיקה', 'Athletics'), color: PAL.s1 },
+      { key: 'swim', label: _t('שחייה', 'Swimming'), color: PAL.s5 },
+      { key: 'judo', label: _t('ג\'ודו', 'Judo'), color: PAL.s2 },
+      { key: 'gym', label: _t('התעמלות', 'Gymnastics'), color: PAL.s3 },
+      { key: 'sail', label: _t('שיט וגלישה', 'Sailing & surfing'), color: PAL.s7 },
+      { key: 'cycle', label: _t('אופניים', 'Cycling'), color: PAL.s8 },
     ];
-    const centers = ['מכון וינגייט', 'תל אביב', 'ירושלים', 'חיפה', 'אילת'];
-    const genders = [{ key: 'f', label: 'ספורטאיות' }, { key: 'm', label: 'ספורטאים' }];
+    const centers = [_t('מכון וינגייט', 'Wingate Institute'), _t('תל אביב', 'Tel Aviv'), _t('ירושלים', 'Jerusalem'), _t('חיפה', 'Haifa'), _t('אילת', 'Eilat')];
+    const genders = [{ key: 'f', label: _t('ספורטאיות', 'Women') }, { key: 'm', label: _t('ספורטאים', 'Men') }];
     const ageBuckets = [
-      { key: 'b1', label: 'עד 18' }, { key: 'b2', label: '19-22' }, { key: 'b3', label: '23-26' },
+      { key: 'b1', label: _t('עד 18', 'Up to 18') }, { key: 'b2', label: '19-22' }, { key: 'b3', label: '23-26' },
       { key: 'b4', label: '27-30' }, { key: 'b5', label: '31-35' }, { key: 'b6', label: '36+' },
     ];
     const tenureBuckets = [
-      { key: 't1', label: 'עד שנתיים' }, { key: 't2', label: '3-5' }, { key: 't3', label: '6-9' },
+      { key: 't1', label: _t('עד שנתיים', 'Up to 2') }, { key: 't2', label: '3-5' }, { key: 't3', label: '6-9' },
       { key: 't4', label: '10-14' }, { key: 't5', label: '15+' },
     ];
 
     const list = [];
     for (let i = 0; i < 124; i++) {
       const sport = pick(r, sports).key;
-      const center = sport === 'sail' ? pick(r, ['אילת', 'אילת', 'חיפה']) :
-                     sport === 'gym' ? pick(r, ['מכון וינגייט', 'תל אביב']) :
-                     sport === 'judo' ? pick(r, ['מכון וינגייט', 'מכון וינגייט', 'ירושלים']) : pick(r, centers);
+      const center = sport === 'sail' ? pick(r, [_t('אילת', 'Eilat'), _t('אילת', 'Eilat'), _t('חיפה', 'Haifa')]) :
+                     sport === 'gym' ? pick(r, [_t('מכון וינגייט', 'Wingate Institute'), _t('תל אביב', 'Tel Aviv')]) :
+                     sport === 'judo' ? pick(r, [_t('מכון וינגייט', 'Wingate Institute'), _t('מכון וינגייט', 'Wingate Institute'), _t('ירושלים', 'Jerusalem')]) : pick(r, centers);
       const age = sport === 'gym' ? ri(r, 16, 24) : sport === 'sail' ? ri(r, 20, 38) : ri(r, 17, 34);
       const ageB = age <= 18 ? 'b1' : age <= 22 ? 'b2' : age <= 26 ? 'b3' : age <= 30 ? 'b4' : age <= 35 ? 'b5' : 'b6';
       const years = Math.min(Math.max(1, age - 15), Math.round(1 + Math.pow(r(), 1.3) * 16));

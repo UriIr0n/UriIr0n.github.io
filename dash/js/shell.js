@@ -21,22 +21,22 @@ const Shell = (() => {
     root.innerHTML = `
       <div class="dash-wrap">
         <div class="dash-head">
-          <a class="back-btn" href="#/">${ICONS.back} חזרה</a>
+          <a class="back-btn" href="#/">${_t(ICONS.back, ICONS.back.replace('<svg ', '<svg style="transform:scaleX(-1)" '))} ${_t('חזרה', 'Back')}</a>
           <div class="title-box">
             <h1>${cfg.title}</h1>
-            <div class="sub">שחזור של הפרויקט המקורי: <b>${cfg.original}</b></div>
+            <div class="sub">${_t('שחזור של הפרויקט המקורי:', 'A rebuild of the original project:')} <b>${cfg.original}</b></div>
           </div>
-          <span class="badge">${ICONS.lock} נתונים בדיוניים להדגמה</span>
+          <span class="badge">${ICONS.lock} ${_t('נתונים בדיוניים להדגמה', 'Made-up demo data')}</span>
         </div>
 
-        <h2 class="sr-only">תוכן הדשבורד: ${cfg.title}</h2>
+        <h2 class="sr-only">${_t('תוכן הדשבורד:', 'Dashboard content:')} ${cfg.title}</h2>
 
         <details class="about-proj">
-          <summary>${ICONS.spark} <span class="label">על הפרויקט המקורי: מה בניתי ולמה</span> <span class="tw">▾</span></summary>
+          <summary>${ICONS.spark} <span class="label">${_t('על הפרויקט המקורי: מה בניתי ולמה', 'About the original project: what I built and why')}</span> <span class="tw">▾</span></summary>
           <div class="body">
-            <div class="col"><h3>האתגר העסקי</h3><p>${cfg.about.problem}</p></div>
-            <div class="col"><h3>מה בניתי</h3><ul>${cfg.about.built.map(x => `<li>${x}</li>`).join('')}</ul></div>
-            <div class="col"><h3>טכניקות Power BI</h3><ul>${cfg.about.tech.map(x => `<li>${x}</li>`).join('')}</ul></div>
+            <div class="col"><h3>${_t('האתגר העסקי', 'The business problem')}</h3><p>${cfg.about.problem}</p></div>
+            <div class="col"><h3>${_t('מה בניתי', 'What I built')}</h3><ul>${cfg.about.built.map(x => `<li>${x}</li>`).join('')}</ul></div>
+            <div class="col"><h3>${_t('טכניקות Power BI', 'Power BI techniques')}</h3><ul>${cfg.about.tech.map(x => `<li>${x}</li>`).join('')}</ul></div>
             ${cfg.about.impact ? `<div class="impact">${cfg.about.impact}</div>` : ''}
           </div>
         </details>
@@ -47,8 +47,8 @@ const Shell = (() => {
 
         <div class="dash-hint" data-dash-hint hidden>
           
-          <span class="tx">הדשבורד הזה חי: לחצו על עמודה, פלח או שורה בטבלה והכל מסתנן יחד.</span>
-          <button type="button" class="hint-close" data-hint-close aria-label="הבנתי, סגירת ההסבר">✕</button>
+          <span class="tx">${_t('הדשבורד הזה חי: לחצו על עמודה, פלח או שורה בטבלה והכל מסתנן יחד.', 'This dashboard is live: click a column, slice or table row and everything filters together.')}</span>
+          <button type="button" class="hint-close" data-hint-close aria-label="${_t('הבנתי, סגירת ההסבר', 'Got it, close the tip')}">✕</button>
         </div>
 
         <div class="story-card" id="story-${cfg.key}"></div>

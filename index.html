@@ -49,13 +49,14 @@ h1{font-size:clamp(46px,6.4vw,96px)}h2{font-size:clamp(30px,3.6vw,50px)}
 .nav2 .all{background:none;color:#111723;border:1.5px solid #111723}
 .list{display:none;margin-top:12px;max-height:34vh;overflow:auto;border-top:1px solid #c9d0dc}
 .list.open{display:block}
-.list button{display:block;width:100%;text-align:right;background:none;border:0;border-bottom:1px solid #d9dee8;padding:8px 2px;font-size:14px}
+.list button{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid #d9dee8;padding:8px 2px;font-size:14px}
 .list button[aria-current=true]{font-weight:700;color:#c2410c}
 /* דשבורדים: כל השמות גלויים */
 .chips .list{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-height:none;border:0;margin:0 0 14px}
 .chips .list button{border:1px solid #c9d0dc;padding:7px 8px;font-size:12.5px;line-height:1.25}
 .chips .list button[aria-current=true]{background:#111723;color:#fff}
 .chips .all,.chips .nav2{display:none}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px}.card .tags span{border:1px solid #c9d0dc;background:#fff;padding:5px 9px;font-size:13px;line-height:1.3}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .links a{background:#111723;color:#fff;text-decoration:none;padding:11px 18px;font-weight:500;font-size:14px}
 #dots{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:2px;background:#111723e8;padding:5px;max-width:96vw;overflow-x:auto;scrollbar-width:none}
@@ -68,16 +69,19 @@ dialog[open]{display:flex;flex-direction:column;animation:in .35s ease-out}
 dialog button{align-self:flex-start;margin:8px 12px;background:#111723;color:#fff;border:0;padding:10px 20px}
 dialog iframe{flex:1;width:100%;border:0}
 @media(max-width:800px){
-  .box{align-items:flex-end;padding:0 4vw calc(62px + env(safe-area-inset-bottom))}
+  .box{align-items:flex-end;padding:0 4vw calc(68px + env(safe-area-inset-bottom))}
+  #tag{display:none}
+  .card .tags span{padding:4px 8px;font-size:12px}
+  #dots{-webkit-mask:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);mask:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
   .in{width:100%}h1{font-size:46px}h2{font-size:25px}.role{font-size:18px;margin-top:4px}.lead{font-size:14px;margin-top:8px}
   .proof{margin-top:10px;gap:5px}.proof div{padding:7px 8px;font-size:11px}.proof b{font-size:20px}
   .cta{margin-top:10px}.cta button{padding:11px 18px}
   h2~.lead{display:none}
   .card{margin-top:8px;padding:12px 14px}.card h3{font-size:17px}.card p{font-size:13.5px}
-  .nav2{margin-top:10px}.nav2 button{min-height:40px}.list{max-height:24svh}.list button{padding:11px 2px}
+  .nav2{margin-top:10px}.nav2 button{min-height:44px}.list{max-height:24svh}.list button{padding:11px 2px}
   .chips .list{display:flex;overflow-x:auto;margin-bottom:10px}.chips .list button{flex:0 0 auto;width:auto;padding:9px 12px}
   body:after{content:"";position:fixed;inset:auto 0 0;height:56svh;z-index:1;pointer-events:none;background:linear-gradient(#dfe5ee00,#dfe5eecc 45%,#dfe5ee)}
-  #dots{bottom:calc(8px + env(safe-area-inset-bottom));width:96vw}#dots button{min-height:40px}
+  #dots{bottom:calc(8px + env(safe-area-inset-bottom));width:96vw}#dots button{min-height:44px}
   header{padding:calc(12px + env(safe-area-inset-top)) 4vw 26px;background:linear-gradient(#cfd6e2 45%,#cfd6e200)}
   header b{font-size:18px}header a,header button{font-size:12.5px;padding:7px 11px}
 }
@@ -87,39 +91,50 @@ dialog iframe{flex:1;width:100%;border:0}
 </head>
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
-<header><b id="brand">אורי עירון</b><div><button id="snd" type="button" aria-pressed="false">צליל</button><a id="cv" target="_blank" rel="noopener">קורות חיים</a></div></header>
+<header><b id="brand">אורי עירון</b><div><button id="lng" type="button"></button><button id="snd" type="button" aria-pressed="false">צליל</button><a id="cv" target="_blank" rel="noopener">קורות חיים</a></div></header>
 <main id="m"></main>
 <div id="tag"></div>
 <nav id="dots" aria-label="תחנות"></nav>
 <dialog id="dlg"><button type="button">✕ חזרה לעולם</button><iframe title="דשבורד אינטראקטיבי"></iframe></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <div id="visitor-count" hidden></div>
-<script src="content.js"></script>
+<script src="content.js?v=2"></script>
+<script src="content.en.js?v=2"></script>
 <script>
+/* ---------- שפה: ?lang=en ---------- */
+const EN=new URLSearchParams(location.search).get('lang')==='en',_t=(he,en)=>EN?en:he;
+if(EN){Object.assign(DATA,DATA_EN);document.documentElement.lang='en';document.documentElement.dir='ltr';document.title=DATA.name+' | '+DATA.title;
+  brand.textContent=DATA.name;snd.textContent='Sound';cv.textContent='CV';dots.setAttribute('aria-label','Stations');
+  dlg.querySelector('button').textContent='✕ Back to the world';dlg.querySelector('iframe').title='Interactive dashboard'}
+lng.textContent=EN?'עברית':'English';
+lng.onclick=()=>{const u=new URL(location.href);EN?u.searchParams.delete('lang'):u.searchParams.set('lang','en');u.hash='';location.href=u};
+
 /* ---------- תוכן: סדר התחנות ---------- */
 const SEC=[
-  {key:'intro',nav:'פתיחה'},
-  {key:'exp',nav:'ניסיון',h:'ניסיון ולימודים',items:[...DATA.exp,...DATA.edu]},
-  {key:'dash',nav:'דשבורדים',h:'דשבורדים',lead:'נכנסים, מסננים וצוללים. הנתונים בדיוניים.',items:DATA.dash},
-  {key:'proj',nav:'סוכנים',h:'סוכנים וצ\'אטבוטים',items:DATA.proj},
-  {key:'brain',nav:'המוח',h:'איך אני עובד עם AI',lead:'הארכיטקטורה שבניתי סביב Claude: מה הוא זוכר, מה אסור לו ומי בודק אותו.',items:DATA.brain},
-  {key:'tools',nav:'כלים',h:'כלים ואוטומציות',items:DATA.tools},
-  {key:'ctrl',nav:'בקרות',h:'בקרות',items:DATA.ctrl},
-  {key:'apps',nav:'אישי',h:'פרויקטים אישיים',items:DATA.apps},
-  {key:'cert',nav:'הסמכות',h:'הסמכות',items:DATA.cert},
-  {key:'skills',nav:'טכנולוגיות',h:'כלים וטכנולוגיות',items:DATA.skills.map(([t,d])=>({t,d,tags:[]}))},
-  {key:'contact',nav:'קשר',h:'בואו נדבר'}
+  {key:'intro',nav:_t('פתיחה','Start')},
+  {key:'exp',nav:_t('ניסיון','Experience'),h:_t('ניסיון ולימודים','Experience and studies'),items:[...DATA.exp,...DATA.edu]},
+  {key:'dash',nav:_t('דשבורדים','Dashboards'),h:_t('דשבורדים','Dashboards'),lead:_t('נכנסים, מסננים וצוללים. הנתונים בדיוניים.','Open one, filter and drill down. All data is invented.'),items:DATA.dash},
+  {key:'proj',nav:_t('סוכנים','Agents'),h:_t('סוכנים וצ\'אטבוטים','Agents and chatbots'),items:DATA.proj},
+  {key:'brain',nav:_t('המוח','The brain'),h:_t('איך אני עובד עם AI','How I work with AI'),lead:_t('הארכיטקטורה שבניתי סביב Claude: מה הוא זוכר, מה אסור לו ומי בודק אותו.','The setup I built around Claude: what it remembers, what it may not do and who checks it.'),items:DATA.brain},
+  {key:'tools',nav:_t('כלים','Tools'),h:_t('כלים ואוטומציות','Tools and automations'),items:DATA.tools},
+  {key:'ctrl',nav:_t('בקרות','Controls'),h:_t('בקרות','Controls'),items:DATA.ctrl},
+  {key:'apps',nav:_t('אישי','Personal'),h:_t('פרויקטים אישיים','Personal projects'),items:DATA.apps},
+  {key:'cert',nav:_t('הסמכות','Certificates'),h:_t('הסמכות','Certificates'),items:DATA.cert},
+  {key:'skills',nav:_t('טכנולוגיות','Tech'),h:_t('כלים וטכנולוגיות','Tools and technologies'),items:DATA.skills.map(([t,d])=>({t,tags:d.split(', ')}))},
+  {key:'contact',nav:_t('קשר','Contact'),h:_t('בואו נדבר','Let\'s talk')}
 ];
 const at=k=>SEC.findIndex(s=>s.key===k);
 const links=`<div class="links">${DATA.contact.map(([t,h])=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
-const intro=`<h1>${DATA.name}</h1><p class="role" dir="ltr" style="text-align:right">${DATA.title}</p>
-<p class="lead">אוניברסיטת אריאל. פתוח לתפקיד הבא באזור המרכז.</p>
-<div class="proof"><div><b>4 ש׳</b>עבודה ידנית פחות בשבוע</div><div><b>${DATA.dash.length}</b>דשבורדים מהעבודה</div><div><b>פיילוט</b>צ'אטבוט שעונה מנהלים</div></div>
-<div class="cta"><button type="button" data-go="contact">צרו קשר</button><button type="button" data-go="dash">לדשבורדים</button></div>`;
+const INUSE=[...DATA.proj,...DATA.tools,...DATA.ctrl].filter(x=>x.when===_t('בשימוש','In use')).length;
+const intro=`<h1>${DATA.name}</h1><p class="role" dir="ltr" style="text-align:${_t('right','left')}">${DATA.title}</p>
+<p class="lead">${_t('אוניברסיטת אריאל. פתוח לתפקיד הבא באזור המרכז.','Ariel University. Open to my next role in central Israel.')}</p>
+<div class="proof"><div><b>${_t('4 ש׳','4 h')}</b>${_t('עבודה ידנית פחות בשבוע','less manual work a week')}</div><div><b>${DATA.dash.length}</b>${_t('דשבורדים מהעבודה','dashboards from work')}</div><div><b>${INUSE}</b>${_t('אוטומציות וכלים בשימוש','automations and tools in use')}</div></div>
+<div class="cta"><button type="button" data-go="contact">${_t('צרו קשר','Contact me')}</button><button type="button" data-go="dash">${_t('לדשבורדים','See dashboards')}</button></div>`;
 m.innerHTML=SEC.map((s,i)=>`<section><div class="box"><div class="in">${
   s.key==='intro'?intro
-  :s.items?`<h2>${s.h}</h2>${s.lead?`<p class="lead">${s.lead}</p>`:''}<div class="card${s.key==='dash'?' chips':''}" data-s="${i}" aria-live="polite">${s.key==='dash'?`<div class="list">${s.items.map((it,j)=>`<button data-j="${j}">${it.t}</button>`).join('')}</div>`:''}<div class="one"></div><div class="nav2"><button data-d="1">הבא</button><button data-d="-1">הקודם</button><span></span><button class="all" aria-expanded="false">הכול</button></div>${s.key==='dash'?'':`<div class="list">${s.items.map((it,j)=>`<button data-j="${j}">${it.t}</button>`).join('')}</div>`}</div>`
-  :`<h2>${s.h}</h2><p class="lead">אני פתוח לתפקיד הבא, באזור המרכז.</p>${links}`}</div></div></section>`).join('');
+  :s.items?`<h2>${s.h}</h2>${s.lead?`<p class="lead">${s.lead}</p>`:''}<div class="card${s.key==='dash'?' chips':''}" data-s="${i}" aria-live="polite">${s.key==='dash'?`<div class="list">${s.items.map((it,j)=>`<button data-j="${j}">${it.t}</button>`).join('')}</div>`:''}<div class="one"></div><div class="nav2"><button data-d="-1">${_t('הקודם','Previous')}</button><button data-d="1">${_t('הבא','Next')}</button><span dir="ltr"></span><button class="all" aria-expanded="false">${_t('הכול','All')}</button></div>${s.key==='dash'?'':`<div class="list">${s.items.map((it,j)=>`<button data-j="${j}">${it.t}</button>`).join('')}</div>`}</div>`
+  :`<h2>${s.h}</h2><p class="lead">${_t('אני פתוח לתפקיד הבא, באזור המרכז.','I am open to my next role in central Israel.')}</p>${links}`}</div></div></section>`).join('');
 cv.href=DATA.contact.at(-1)[1];
 const secs=[...document.querySelectorAll('section')],ins=secs.map(e=>e.querySelector('.in'));
 const sel=SEC.map(()=>0);
@@ -132,13 +147,13 @@ function chime(f=520,len=.18){if(!sound)return;const o=ac.createOscillator(),g=a
   o.type='sine';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*1.5,n+len);
   g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.06,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+len);
   o.connect(g).connect(ac.destination);o.start(n);o.stop(n+len)}
-snd.onclick=()=>{sound=!sound;if(sound){ac=ac||new AudioContext();ac.resume();chime(660,.3)}snd.textContent=sound?'צליל פועל':'צליל';snd.setAttribute('aria-pressed',sound)};
+snd.onclick=()=>{sound=!sound;if(sound){ac=ac||new AudioContext();ac.resume();chime(660,.3)}snd.textContent=sound?_t('צליל פועל','Sound on'):_t('צליל','Sound');snd.setAttribute('aria-pressed',sound)};
 
 function pick(i,j){
   const s=SEC[i];if(!s.items)return;const n=s.items.length;j=((j%n)+n)%n;sel[i]=j;
   const it=s.items[j],card=m.querySelector(`.card[data-s="${i}"]`),dash=s.key==='dash';
-  card.querySelector('.one').innerHTML=`${it.when||it.kl?`<small>${it.when||it.k+' · '+it.kl}</small>`:''}<h3>${it.t}</h3><p>${it.d}</p>${dash?(it.id?'<button class="zoom">להיכנס לדשבורד</button>':'<small>השחזור בהכנה</small>'):''}${it.href?`<a href="${it.href}" target="_blank" rel="noopener">לפתוח</a>`:''}`;
-  card.querySelector('span').textContent=`${j+1} / ${n}`;
+  card.querySelector('.one').innerHTML=`${it.when||it.kl?`<small>${it.when||it.k+' · '+it.kl}</small>`:''}<h3>${it.t}</h3>${it.d?`<p>${it.d}</p>`:''}${s.key==='skills'?`<div class="tags">${it.tags.map(x=>`<span><bdi>${x}</bdi></span>`).join('')}</div>`:''}${dash?`<button class="zoom">${_t('להיכנס לדשבורד','Open dashboard')}</button>`:''}${it.href?`<a href="${it.href}" target="_blank" rel="noopener">${_t('לפתוח','Open')}</a>`:''}`;
+  card.querySelector('.nav2 span').textContent=`${j+1} / ${n}`;
   card.querySelectorAll('.list button').forEach((b,k)=>b.setAttribute('aria-current',k===j));
 }
 SEC.forEach((_,i)=>pick(i,0));
@@ -156,7 +171,7 @@ dots.onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){chime(440);go(+i)}
 m.querySelectorAll('.card').forEach(card=>{let x=null,y=0;
   card.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
   card.addEventListener('touchend',e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y,i=+card.dataset.s;
-    if(!card.classList.contains('chips')&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))pick(i,sel[i]+(dx>0?1:-1));x=null},{passive:true})});
+    if(!card.classList.contains('chips')&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))pick(i,sel[i]+((dx>0)!==EN?1:-1));x=null},{passive:true})});
 
 /* ---------- העולם ---------- */
 const LITE=matchMedia('(max-width:800px), (pointer:coarse)').matches;
@@ -251,25 +266,30 @@ for(let lat=0;lat<8;lat++){const a=lat/8*1.5,rad=Math.cos(a)*4,n=Math.max(5,Math
   for(let k=0;k<n;k++){const t=k/n*6.283+lat*.35,home=new THREE.Vector3(Math.cos(t)*rad,.4+Math.sin(a)*4,Math.sin(t)*rad);
     const b=mesh(cube,(lat*7+k)%23===0?HOT:ICE,[home.x,home.y,home.z],I);b.scale.set(.92,.68,.62);b.lookAt(0,.4,0);
     movers.push({o:b,home,away:home.clone().multiplyScalar(1.7).add(new THREE.Vector3((Math.random()-.5)*3,Math.random()*3,0)),s:Math.random()*9})}}
+/* אבני הכיפה מ-Blender (blender/intro.py), עם הצללה אפויה. אם הקובץ לא נטען נשארות האבנים הפשוטות. ?classic=1 מציג את הישנות */
+if(THREE.GLTFLoader&&!new URLSearchParams(location.search).has('classic'))new THREE.GLTFLoader().load('assets/3d/intro.glb',gl=>{
+  const skin=m=>{const x=m.clone();x.vertexColors=true;return x},ice=skin(ICE),hot=skin(HOT);
+  for(let k=movers.length-1;k>=0;k--)if(movers[k].home){I.remove(movers[k].o);movers.splice(k,1)}
+  [...gl.scene.children].forEach((b,k)=>{const home=b.position.clone();b.material=b.name.startsWith('hot')?hot:ice;b.castShadow=false;b.receiveShadow=true;I.add(b);
+    movers.push({o:b,home,away:home.clone().multiplyScalar(1.7).add(new THREE.Vector3(Math.sin(k*12.9)*1.5,(k*7%10)*.3,Math.cos(k*7.7)*1.5)),s:k*.7})});
+  const soft=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.MeshBasicMaterial({map:new THREE.TextureLoader().load('assets/3d/shadow.png'),blending:THREE.MultiplyBlending,transparent:true,depthWrite:false,toneMapped:false,fog:false}));
+  soft.rotation.x=-Math.PI/2;soft.position.y=.06;I.add(soft);dome=soft;
+});
+let dome=null;
 const core=mesh(new THREE.IcosahedronGeometry(1.4,2),mat(0xffd9b0,{emissive:0xffa860,emissiveIntensity:.9}),[0,1.5,0],I);
 const glow=new THREE.PointLight(0xffab66,2,18);glow.position.set(0,2,0);I.add(glow);
 /* ניסיון: מדרגות, הגבוהה מימין היא התפקיד הנוכחי */
 for(let j=0;j<6;j++){const i=5-j,h=.6+i*.7,g=new THREE.Group();g.position.set(-4+i*1.6,h/2-.2,0);S('exp').add(g);
   mesh(cube,j===0?HOT:(j<3?ICE:DARK),[0,0,0],g).scale.set(1.45,h,3);target('exp',j,g,h/2+.6)}
-/* דשבורדים: חמישה מסכים קדמיים והשאר מאחור */
+/* דשבורדים: חמישה מסכים קדמיים והשאר מאחור. בטלפון שורה אחת, ורואים מסך אחד בכל פעם */
 const TL=new THREE.TextureLoader(),screens=[];
-function chartTex(n){const cv=document.createElement('canvas');cv.width=480;cv.height=300;const g=cv.getContext('2d');
-  g.fillStyle='#f5f6f4';g.fillRect(0,0,480,300);const col=['#b98a00','#1aa47a','#c05a86','#0a9fb0'];
-  g.fillStyle='#d9dcd6';for(let i=0;i<3;i++)g.fillRect(20+i*150,18,135,52);
-  for(let i=0;i<9;i++){const h=40+((i*37+n*53)%130);g.fillStyle=col[(n+(i>4))%4];g.fillRect(28+i*48,272-h,32,h)}
-  return new THREE.CanvasTexture(cv)}
-DATA.dash.forEach((d,i)=>{const front=i<5,k=front?i:i-5,a=front?(2-k)*.5:(1.5-k)*.42,g=new THREE.Group(),
-  y=front?[2.3,2.9,3.3,2.9,2.3][k]:[5.7,6.2,6.2,5.7][k],rad=front?6.6:9.5;
-  g.position.set(Math.sin(a)*rad,y,-Math.cos(a)*rad+4.5);g.rotation.y=-a*.85;S('dash').add(g);
+DATA.dash.forEach((d,i)=>{const front=i<5,k=front?i:i-5,a=front?(2-k)*.5:(.5-k)*.6,g=new THREE.Group(),
+  y=front?[2.3,2.9,3.3,2.9,2.3][k]:6,rad=front?6.6:9.5;
+  g.userData.wide={p:new THREE.Vector3(Math.sin(a)*rad,y,-Math.cos(a)*rad+4.5),ry:-a*.85};S('dash').add(g);
   mesh(cube,DARK,[0,0,0],g).scale.set(3.2,2.05,.16);
-  const tx=d.id?TL.load(`img/${d.id}.jpg`):chartTex(k);tx.anisotropy=8;
+  const tx=TL.load(`img/${d.id}.jpg`);tx.anisotropy=8;
   const p=new THREE.Mesh(new THREE.PlaneGeometry(2.98,1.84),new THREE.MeshBasicMaterial({map:tx,toneMapped:false,fog:false}));p.position.z=.095;g.add(p);
-  screens[i]=g;target('dash',i,g,1.4);movers.push({o:g,float:y,s:i*1.7,amp:.1})});
+  screens[i]=g;target('dash',i,g,1.4)});
 /* סוכנים: ארבעה אייקונים מחוברים, וחבילות מידע עוברות ביניהם */
 const agentPos=[[2.4,4.2,0],[-1.6,5,-.6],[-2.6,1.9,.4],[1.4,1.7,.8]];
 ['chat','route','search','tag'].forEach((n,j)=>tile('proj',j,n,agentPos[j],2));
@@ -291,10 +311,11 @@ DATA.brain.forEach((_,i)=>{const o=mesh(cube,i<6?DARK:HOT,pts[7+i*14].clone().mu
 ['mail','calendar','userplus','map','doc','people','coins','clipboard','cap'].forEach((n,j)=>tile('tools',j,n,grid(j,9,3,2.2,2,5.4)));
 ['clock','car','diff','wallet','scales','percent','warn'].forEach((n,j)=>tile('ctrl',j,n,grid(j,7,4,1.95,2.2,4.4)));
 ['helmet','heart','wrench','briefcase','hammer','radar','phone','book'].forEach((n,j)=>tile('apps',j,n,grid(j,8,4,1.95,2.2,4.4)));
-/* הסמכות: מדליות */
-DATA.cert.forEach((_,i)=>{const g=new THREE.Group();g.position.set((1.5-i)*2.5,2.7,0);S('cert').add(g);
+/* הסמכות: מדליות (שורה במחשב, 2x2 בטלפון) */
+const medals=[];
+DATA.cert.forEach((_,i)=>{const g=new THREE.Group();g.userData.i=i;S('cert').add(g);
   mesh(new THREE.TorusGeometry(1,.3,16,32),i%2?DARK:ICE,[0,0,0],g);mesh(new THREE.IcosahedronGeometry(.45),HOT,[0,0,0],g);
-  target('cert',i,g,1.6);movers.push({o:g,float:2.7,s:i*1.3,sway:.5,amp:.14})});
+  target('cert',i,g,1.6);medals.push(g)});
 /* טכנולוגיות: טבעת לווינים */
 const hub=mesh(new THREE.IcosahedronGeometry(1.1,0),DARK,[0,3,0],S('skills'));
 DATA.skills.forEach((_,i)=>{const a=i/DATA.skills.length*6.283,o=mesh(cube,i===0?HOT:ICE,[Math.cos(a)*3.6,3+Math.sin(a)*2.1,Math.sin(a)*1.4],S('skills'));
@@ -321,7 +342,7 @@ const halo=new THREE.Mesh(new THREE.TorusGeometry(.35,.05,8,32),new THREE.MeshBa
 let fly=null;const FLY=650;
 function zoom(j){
   const id=DATA.dash[j].id;if(!id||fly)return;chime(330,.6);
-  const open=()=>{dlg.querySelector('iframe').src=`dash/dash.html#/${id}`;dlg.showModal();fly=null};
+  const open=()=>{dlg.querySelector('iframe').src=`dash/dash.html${EN?'?lang=en&v=2':'?v=2'}#/${id}`;dlg.showModal();fly=null};
   if(REDUCED){open();return}
   const g=screens[j],to=new THREE.Vector3(0,0,1.9),look=new THREE.Vector3();g.localToWorld(to);g.getWorldPosition(look);
   fly={t0:performance.now(),from:cam.position.clone(),to,look};setTimeout(open,FLY);
@@ -332,19 +353,36 @@ addEventListener('message',e=>{if(e.data==='dash-close'&&e.source===dlg.querySel
 /* ---------- עכבר ולחיצה ---------- */
 let mx=0,my=0,px=-1,py=-1,cur=0,here=0,fx=0,down=null;
 const ray=new THREE.Raycaster(),v=new THREE.Vector3();
-const under=(x,y)=>{ray.setFromCamera({x:x/innerWidth*2-1,y:-y/innerHeight*2+1},cam);
+const under=(x,y)=>{ray.setFromCamera({x:x/c.clientWidth*2-1,y:-y/c.clientHeight*2+1},cam);
   const h=ray.intersectObjects(targets[here].map(t=>t.o),true)[0];return h&&h.object.userData.t};
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;px=e.clientX;py=e.clientY});
 c.onpointerdown=e=>down=[e.clientX,e.clientY];
 c.onclick=e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>8)return;const t=under(e.clientX,e.clientY);if(!t)return;
   if(t.s===at('dash')&&sel[t.s]===t.j){zoom(t.j);return}
   pick(t.s,t.j);chime()};
-addEventListener('keydown',e=>{if(dlg.open)return;if(e.key==='ArrowLeft')pick(here,sel[here]+1);if(e.key==='ArrowRight')pick(here,sel[here]-1)});
+addEventListener('keydown',e=>{if(dlg.open)return;if(e.key===_t('ArrowLeft','ArrowRight'))pick(here,sel[here]+1);if(e.key===_t('ArrowRight','ArrowLeft'))pick(here,sel[here]-1)});
 function size(){R.setSize(c.clientWidth,c.clientHeight,false);cam.aspect=c.clientWidth/c.clientHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 let born=null;
+/* המצלמה מתאימה כל תחנה לשטח הפנוי שליד הטקסט, כדי ששום דבר לא ייחתך או יוסתר.
+   לכל תחנה: מרכז (x,y) וחצי רוחב וגובה של מה שצריך להיכנס. */
+const BOX={intro:[0,2.3,4.4,2.6],exp:[0,1.9,4.9,2.5],dash:[0,4.1,7.2,3],proj:[-.1,3.35,3.7,2.6],brain:[0,3.1,3.6,2.7],
+  tools:[0,3.4,3.1,2.9],ctrl:[0,3.3,3.8,2.1],apps:[0,3.3,3.8,2.1],cert:[0,2.7,5,1.5],skills:[0,3,4.2,2.7],contact:[0,3.4,4.1,4.1]};
+const NARROW={dash:[0,3,1.8,1.35],cert:[0,2.85,2.8,2.7],intro:[0,2.3,4.1,2.5]};
+let view=null;
+function fit(wide){
+  const W=c.clientWidth,H=c.clientHeight,el=ins[here],r=el.getBoundingClientRect(),head=wide?70:66;
+  const free=wide?(EN?[r.right+30,head,W-30,H-70]:[30,head,r.left-30,H-70]):[8,head,W-8,0];
+  if(!wide){ /* התיבה דביקה לתחתית: הגובה הפנוי הוא מה שמעל הטקסט */
+    free[3]=Math.max(head+150,H-(el.offsetHeight+80)-6)}
+  const b=(!wide&&NARROW[SEC[here].key])||BOX[SEC[here].key],tan=Math.tan(cam.fov*Math.PI/360);
+  const fw=(free[2]-free[0])/W,fh=(free[3]-free[1])/H;
+  const d=Math.max(b[2]/(tan*cam.aspect*fw),b[3]/(tan*fh))*1.06+1.5;
+  return{x:b[0],y:b[1],d,ox:W/2-(free[0]+free[2])/2,oy:H/2-(free[1]+free[3])/2};
+}
 const clamp=x=>Math.max(0,Math.min(1,x));
 function frame(t){
+  if(dlg.open){requestAnimationFrame(frame);return} /* דשבורד פתוח: לא מציירים מאחוריו */
   t*=.001;if(born===null)born=t;
   const mt=REDUCED?0:t; // זמן התנועה: קפוא למי שביקש פחות תנועה
   let s=0;secs.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<=1)s=i+clamp(-r.top/r.height);
@@ -359,16 +397,28 @@ function frame(t){
   brand.style.opacity=here===0?0:1;
   const wide=innerWidth>800,a=Math.floor(cur),b=Math.min(N-1,a+1),mixK=cur-a;
   scene.background.copy(SKIES[a]).lerp(SKIES[b],mixK);scene.fog.color.copy(scene.background);
-  const z=-cur*GAP,back=wide?13.5:19,arc=REDUCED?0:Math.sin(mixK*Math.PI);
-  stations.forEach((g,k)=>{const small=!wide&&['proj','tools','ctrl','apps'].includes(SEC[k].key);g.scale.setScalar(small?.82:1);g.position.x=wide?-4.2:0;g.position.y=small?.3:0;g.visible=Math.abs(k-cur)<.8});
+  const z=-cur*GAP,arc=REDUCED?0:Math.sin(mixK*Math.PI);
+  stations.forEach((g,k)=>{g.visible=Math.abs(k-cur)<.8});
   const tg=targets[here][sel[here]];
-  let focus=0;if(tg){tg.o.getWorldPosition(v);focus=wide?(v.x+4.2)*.1:v.x*.8}
-  fx+=(focus-fx)*.06;
-  if(fly){let k=clamp((performance.now()-fly.t0)/FLY);k*=k;cam.position.lerpVectors(fly.from,fly.to,k);cam.lookAt(fly.look)}
-  else{cam.position.set(fx+(REDUCED?0:mx*2)+arc*3,(wide?4.4:5)-(REDUCED?0:my*1.2)+arc*3,z+back);cam.lookAt(fx+(wide?.2:0),wide?2.3:-1.7,z)}
+  /* מסכי הדשבורדים והמדליות מסתדרים לפי רוחב החלון */
+  screens.forEach((g,k)=>{const w=g.userData.wide,n=k-sel[at('dash')];
+    v.set(wide?w.p.x:n*(EN?3.7:-3.7),wide?w.p.y+Math.sin(mt+k*1.7)*.1:3,wide?w.p.z:(n?-1.2:0));
+    g.position.lerp(v,REDUCED?1:.14);g.rotation.y=wide?w.ry:0});
+  medals.forEach((g,k)=>{const col=k%2,row=k>>1;
+    g.position.set(wide?(1.5-k)*2.5*(EN?-1:1):(col?-1.4:1.4)*(EN?-1:1),(wide?2.7:4.2-row*2.7)+Math.sin(mt+k*1.3)*.12,0);g.rotation.y=Math.sin(mt*.7+k*1.3)*.5});
+  const want=fit(wide);if(!view)view={...want};
+  const ease=REDUCED?1:.09;for(const k in want)view[k]+=(want[k]-view[k])*ease;
+  scene.fog.near=view.d+7;scene.fog.far=view.d+42;
+  const W=c.clientWidth,H=c.clientHeight;
+  if(fly){let k=clamp((performance.now()-fly.t0)/FLY);k*=k;cam.position.lerpVectors(fly.from,fly.to,k);cam.lookAt(fly.look);
+    cam.setViewOffset(W,H,view.ox*(1-k),view.oy*(1-k),W,H)}
+  else{const lift=wide?.17:.24;
+    cam.position.set(view.x+(REDUCED?0:mx*2)+arc*3,view.y+view.d*lift-(REDUCED?0:my*1.2)+arc*3,z+view.d);cam.lookAt(view.x,view.y,z);
+    cam.setViewOffset(W,H,view.ox,view.oy,W,H)}
   sun.position.set(8,16,z+6);sun.target.position.set(0,0,z);
   /* הכיפה מתחילה כמעט בנויה, ומתפרקת כשיוצאים */
   const built=REDUCED?clamp(cur*2.4):Math.max(0,1-(t-born)/1.1)**2*.22+clamp(cur*2.4);
+  if(dome)dome.visible=built<.25;
   movers.forEach(o=>{
     if(o.home){o.o.position.lerpVectors(o.home,o.away,Math.min(1,built));o.o.position.y+=Math.sin(mt*1.3+o.s)*.035}
     else{o.o.position.y=o.float+Math.sin(mt+o.s)*o.amp;if(o.spin){o.o.rotation.y=mt*.35+o.s;o.o.rotation.x=Math.sin(mt*.3+o.s)*.3}if(o.sway)o.o.rotation.y=Math.sin(mt*.7+o.s)*o.sway}});
@@ -383,9 +433,9 @@ function frame(t){
   const settled=Math.abs(cur-here)<.12;
   beam.visible=!!tg&&settled&&!fly&&SEC[here].key!=='brain';
   if(tg&&settled){tg.o.getWorldPosition(v);beam.position.set(v.x,v.y+tg.top,v.z);halo.rotation.z=mt;halo.scale.setScalar(1+Math.sin(mt*3)*.15)}
-  const label=over||(settled&&tg);
+  const label=over||(settled&&SEC[here].key!=='dash'&&tg);
   if(label&&!fly){label.o.getWorldPosition(v);v.y+=label.top;v.project(cam);tag.textContent=SEC[label.s].items[label.j].t;
-    tag.style.left=(v.x+1)/2*innerWidth+'px';tag.style.top=(1-v.y)/2*innerHeight-8+'px';tag.style.opacity=Math.abs(v.x)<.9&&v.y<.8?1:0}
+    const tx=(v.x+1)/2*c.clientWidth,ty=(1-v.y)/2*c.clientHeight-8;tag.style.left=tx+'px';tag.style.top=ty+'px';tag.style.opacity=Math.abs(v.x)<.9&&ty>90?1:0}
   else tag.style.opacity=0;
   R.render(scene,cam);
   requestAnimationFrame(frame);

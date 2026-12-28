@@ -7,7 +7,7 @@ const Charts = (() => {
   const INK = { p: '#101010', s: '#33322f', m: '#62605b', grid: '#dededb', axis: '#b9b8b3', surface: '#ffffff' };
 
   const fmt = (n, d = 0) => (n == null || isNaN(n)) ? '-' :
-    Number(n).toLocaleString('he-IL', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+    Number(n).toLocaleString(_t('he-IL', 'en-US'), { maximumFractionDigits: d, minimumFractionDigits: 0 });
   const fmt1 = n => fmt(n, 1);
   const pctF = (n, d = 0) => fmt(n, d) + '%';
 
@@ -118,9 +118,12 @@ const Charts = (() => {
      items: [{label, value, color, key, extraTip}]
      ===================================================== */
   function hbars(box, opts) {
-    const { items, onClick, selectedKey, valueFmt = fmt, labelWidth = 118, rowH = 30, legend } = opts;
-    if (!items.length) { box.innerHTML = '<div class="chart-empty">אין נתונים בחיתוך הנוכחי · נסו לנקות חיתוך אחד</div>'; return; }
+    const { items, onClick, selectedKey, valueFmt = fmt, rowH = 30, legend } = opts;
+    let { labelWidth = 118 } = opts;
+    const ltr = LANG === 'en';
+    if (!items.length) { box.innerHTML = `<div class="chart-empty">${_t('אין נתונים בחיתוך הנוכחי · נסו לנקות חיתוך אחד', 'No data for this selection · try clearing a filter')}</div>`; return; }
     const W = measure(box);
+    if (ltr) labelWidth = Math.max(labelWidth, Math.min(150, W * 0.42));
     const top = 6, bottom = 6;
     const H = top + items.length * rowH + bottom;
     // תווית הערך נכתבת משמאל לקצה המוט (text-anchor=end), ולכן המוט הארוך
@@ -136,35 +139,38 @@ const Charts = (() => {
     if (legend) box.appendChild(legendHTML(legend));
     const svg = svgIn(box, W, H);
 
+    // באנגלית הגרף הוא תמונת ראי: תוויות משמאל, מוטות גדלים ימינה
+    const mx = v => ltr ? W - v : v;
+
     // קווי רשת אנכיים
     for (let g = 1; g <= 4; g++) {
       const gx = plotR - (plotW * g) / 4;
-      el('line', { x1: gx, y1: top, x2: gx, y2: H - bottom, stroke: INK.grid, 'stroke-width': 1 }, svg);
+      el('line', { x1: mx(gx), y1: top, x2: mx(gx), y2: H - bottom, stroke: INK.grid, 'stroke-width': 1 }, svg);
     }
-    el('line', { x1: plotR, y1: top, x2: plotR, y2: H - bottom, stroke: INK.axis, 'stroke-width': 1.5 }, svg);
+    el('line', { x1: mx(plotR), y1: top, x2: mx(plotR), y2: H - bottom, stroke: INK.axis, 'stroke-width': 1.5 }, svg);
 
     items.forEach((it, i) => {
       const y = top + i * rowH + 5;
       const bh = rowH - 10;
       const bw = Math.max(2, (it.value / max) * plotW);
-      const x = plotR - bw;
+      const x = ltr ? mx(plotR) : plotR - bw;
       const dim = selectedKey != null && it.key !== selectedKey;
       const g = el('g', { class: onClick ? 'bar-hit' : '' }, svg);
       g.style.opacity = dim ? 0.3 : 1;
-      el('path', { d: barPath(x, y, bw, bh, 4, 'left'), fill: it.color }, g);
+      el('path', { d: barPath(x, y, bw, bh, 4, ltr ? 'right' : 'left'), fill: it.color }, g);
       // תווית קטגוריה מימין - title מוסיף את הטקסט המלא גם כשמקוצר
-      const labelNode = txt(g, plotR + 8, y + bh / 2 + 4, truncate(it.label, 17), { fill: INK.s, 'font-size': 11.5 });
+      const labelNode = txt(g, mx(plotR + 8), y + bh / 2 + 4, truncate(it.label, ltr ? Math.floor(labelWidth / 6) : 17), { fill: INK.s, 'font-size': 11.5, 'text-anchor': ltr ? 'end' : 'start' });
       el('title', {}, labelNode).textContent = it.label;
       // ערך בקצה המוט
-      txt(g, x - 6, y + bh / 2 + 4, valueFmt(it.value), { fill: INK.p, 'font-size': 11, 'text-anchor': 'end', 'font-weight': 600 });
+      txt(g, ltr ? x + bw + 6 : x - 6, y + bh / 2 + 4, valueFmt(it.value), { fill: INK.p, 'font-size': 11, 'text-anchor': ltr ? 'start' : 'end', 'font-weight': 600 });
       // אזור hover מלא-שורה
       const hit = el('rect', { x: 0, y: top + i * rowH, width: W, height: rowH, fill: 'transparent' }, g);
-      const body = () => `<b>${it.label}</b>${tipRow(it.color, opts.valueLabel || 'ערך', valueFmt(it.value))}${it.extraTip || ''}`;
+      const body = () => `<b>${it.label}</b>${tipRow(it.color, opts.valueLabel || _t('ערך', 'Value'), valueFmt(it.value))}${it.extraTip || ''}`;
       hit.addEventListener('mousemove', ev => showTip(body(), ev));
       hit.addEventListener('mouseleave', hideTip);
       if (onClick) {
         hit.addEventListener('click', () => { hideTip(); onClick(it); });
-        focusable(hit, `${it.label}: ${valueFmt(it.value)}. סינון`, () => onClick(it), body);
+        focusable(hit, `${it.label}: ${valueFmt(it.value)}. ${_t('סינון', 'Filter')}`, () => onClick(it), body);
       } else {
         // בלי onClick אין מסננים, אבל עדיין רוצים שהקשה במגע תחשוף את התווית המלאה
         hit.addEventListener('click', ev => showTip(body(), ev));
@@ -178,12 +184,14 @@ const Charts = (() => {
      ===================================================== */
   function columns(box, opts) {
     const { categories, series, height = 250, valueFmt = fmt, showValues = false, onClick, selectedKey } = opts;
-    if (!categories.length || !series.length) { box.innerHTML = '<div class="chart-empty">אין נתונים לתצוגה</div>'; return; }
+    if (!categories.length || !series.length) { box.innerHTML = `<div class="chart-empty">${_t('אין נתונים לתצוגה', 'No data to show')}</div>`; return; }
     const W = measure(box);
     // בפס צר מדי לתווית מלאה - מסובבים במקום לקצץ באמצע מילה (בעיה חמורה במובייל)
     const bandEstimate = (W - 8 - 40) / categories.length;
-    const rotateLabels = opts.rotateLabels || bandEstimate < 46;
-    const top = 14, bottom = rotateLabels ? 44 : 26, left = 8, right = 40;
+    const ltr = LANG === 'en';
+    const rotateLabels = opts.rotateLabels || bandEstimate < 46 ||
+      (ltr && Math.max(...categories.map(c => c.length)) * 5.8 > bandEstimate);
+    const top = 14, bottom = rotateLabels ? (ltr ? 56 : 44) : 26, left = ltr ? 40 : 8, right = ltr ? 8 : 40;
     const H = height;
     const plotW = W - left - right, plotH = H - top - bottom;
     const allVals = series.flatMap(s => s.values);
@@ -196,7 +204,7 @@ const Charts = (() => {
     for (let g = 0; g <= 4; g++) {
       const gy = top + plotH - (plotH * g) / 4;
       el('line', { x1: left, y1: gy, x2: left + plotW, y2: gy, stroke: g === 0 ? INK.axis : INK.grid, 'stroke-width': 1 }, svg);
-      if (g > 0) txt(svg, W - 4, gy + 4, valueFmt((max * g) / 4), { fill: INK.m, 'font-size': 10, 'text-anchor': 'end' });
+      if (g > 0) txt(svg, ltr ? left - 6 : W - 4, gy + 4, valueFmt((max * g) / 4), { fill: INK.m, 'font-size': 10, 'text-anchor': 'end' });
     }
 
     const n = categories.length, band = plotW / n;
@@ -205,8 +213,8 @@ const Charts = (() => {
     const bw = (inner - gap * (series.length - 1)) / series.length;
 
     categories.forEach((cat, ci) => {
-      // RTL: קטגוריה ראשונה מימין
-      const bandX = left + plotW - (ci + 1) * band;
+      // RTL: קטגוריה ראשונה מימין (באנגלית משמאל)
+      const bandX = ltr ? left + ci * band : left + plotW - (ci + 1) * band;
       const x0 = bandX + (band - inner) / 2;
       const key = opts.keys ? opts.keys[ci] : cat;
       const dim = selectedKey != null && key !== selectedKey;
@@ -240,7 +248,7 @@ const Charts = (() => {
       if (onClick) {
         hit.addEventListener('click', () => { hideTip(); onClick({ key, label: cat, index: ci }); });
         const read = series.map(s => `${s.name} ${valueFmt(s.values[ci] || 0)}`).join(', ');
-        focusable(hit, `${cat}: ${read}. סינון`, () => onClick({ key, label: cat, index: ci }), body);
+        focusable(hit, `${cat}: ${read}. ${_t('סינון', 'Filter')}`, () => onClick({ key, label: cat, index: ci }), body);
       } else {
         // בלי onClick: עדיין מאפשרים הקשת מגע לחשיפת התווית המלאה של קטגוריה מקוצרת
         hit.addEventListener('click', ev => showTip(body(), ev));
@@ -255,7 +263,7 @@ const Charts = (() => {
   function donut(box, opts) {
     const { items, centerTitle = '', onClick, selectedKey, valueFmt = fmt, size = 190 } = opts;
     const total = items.reduce((a, b) => a + b.value, 0);
-    if (!total) { box.innerHTML = `<div class="chart-empty">${opts.emptyHint || 'אין נתונים לתצוגה'}</div>`; return; }
+    if (!total) { box.innerHTML = `<div class="chart-empty">${opts.emptyHint || _t('אין נתונים לתצוגה', 'No data to show')}</div>`; return; }
     box.innerHTML = '';
     const wrap = document.createElement('div');
     wrap.style.cssText = 'display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center';
@@ -281,12 +289,12 @@ const Charts = (() => {
       const seg = el('path', { d, fill: it.color, stroke: INK.surface, 'stroke-width': 2, class: onClick ? 'bar-hit' : '' }, svg);
       seg.style.opacity = dim ? 0.3 : 1;
       seg.style.transition = 'opacity .15s';
-      const body = () => `<b>${it.label}</b>${tipRow(it.color, opts.valueLabel || 'כמות', valueFmt(it.value))}${tipRow(it.color, 'אחוז', pctF(it.value / total * 100, 1))}`;
+      const body = () => `<b>${it.label}</b>${tipRow(it.color, opts.valueLabel || _t('כמות', 'Count'), valueFmt(it.value))}${tipRow(it.color, _t('אחוז', 'Share'), pctF(it.value / total * 100, 1))}`;
       seg.addEventListener('mousemove', ev => showTip(body(), ev));
       seg.addEventListener('mouseleave', hideTip);
       if (onClick) {
         seg.addEventListener('click', () => { hideTip(); onClick(it); });
-        focusable(seg, `${it.label}: ${valueFmt(it.value)}, ${pctF(it.value / total * 100, 1)}. סינון`, () => onClick(it), body);
+        focusable(seg, `${it.label}: ${valueFmt(it.value)}, ${pctF(it.value / total * 100, 1)}. ${_t('סינון', 'Filter')}`, () => onClick(it), body);
       }
       a0 = a1;
     });
@@ -301,7 +309,7 @@ const Charts = (() => {
         <span class="sw" style="width:10px;height:10px;border-radius:3px;background:${it.color};flex:0 0 10px"></span>
         <span style="flex:1">${it.label}</span>
         <b style="color:var(--ink)">${valueFmt(it.value)}</b>
-        <span style="color:var(--ink-3);font-size:11px;min-width:38px;text-align:left">${pctF(it.value / total * 100, 1)}</span>
+        <span style="color:var(--ink-3);font-size:11px;min-width:38px;text-align:${_t('left', 'right')}">${pctF(it.value / total * 100, 1)}</span>
       </div>`;
     }).join('');
     if (onClick) lg.querySelectorAll('[data-k]').forEach((row, i) => {
@@ -321,12 +329,14 @@ const Charts = (() => {
      ===================================================== */
   function lines(box, opts) {
     const { x, series, height = 260, area = false, valueFmt = fmt, xTickEvery } = opts;
-    if (!x.length) { box.innerHTML = '<div class="chart-empty">אין נתונים לתצוגה</div>'; return; }
+    if (!x.length) { box.innerHTML = `<div class="chart-empty">${_t('אין נתונים לתצוגה', 'No data to show')}</div>`; return; }
     const W = measure(box);
-    const top = 12, bottom = 26, left = 42, right = 14;
-    const H = height, plotW = W - left - right, plotH = H - top - bottom;
+    const top = 12, bottom = 26, right = 14;
     const allVals = series.flatMap(s => s.values).filter(v => v != null);
     const max = opts.max || niceMax(Math.max(...allVals, 0) || 1);
+    // רוחב ציר ה-Y לפי אורך המספר הגדול ביותר, כדי שלא ייחתך
+    const left = Math.max(42, String(valueFmt(max)).length * 6 + 12);
+    const H = height, plotW = W - left - right, plotH = H - top - bottom;
 
     box.innerHTML = '';
     if (series.length > 1) box.appendChild(legendHTML(series.map(s => ({ label: s.name, color: s.color }))));
@@ -390,9 +400,12 @@ const Charts = (() => {
      rows: [{label, parts:{key:value}}], keys:[{key,label,color}]
      ===================================================== */
   function stack100(box, opts) {
-    const { rows, keys, rowH = 34, labelWidth = 118, valueFmt = fmt } = opts;
-    if (!rows.length) { box.innerHTML = '<div class="chart-empty">אין נתונים לתצוגה</div>'; return; }
+    const { rows, keys, rowH = 34, valueFmt = fmt } = opts;
+    let { labelWidth = 118 } = opts;
+    const ltr = LANG === 'en';
+    if (!rows.length) { box.innerHTML = `<div class="chart-empty">${_t('אין נתונים לתצוגה', 'No data to show')}</div>`; return; }
     const W = measure(box);
+    if (ltr && labelWidth > 80) labelWidth = Math.max(labelWidth, Math.min(150, W * 0.42));
     const top = 4, bottom = 4;
     const H = top + rows.length * rowH + bottom;
     const plotL = 10, plotR = W - labelWidth - 10, plotW = plotR - plotL;
@@ -403,20 +416,21 @@ const Charts = (() => {
     rows.forEach((row, ri) => {
       const total = keys.reduce((a, k) => a + (row.parts[k.key] || 0), 0);
       const y = top + ri * rowH + 6, bh = rowH - 12;
-      const rowLabelNode = txt(svg, plotR + 8, y + bh / 2 + 4, truncate(row.label, 16), { fill: INK.s, 'font-size': 11.5 });
+      const rowLabelNode = txt(svg, ltr ? W - plotR - 8 : plotR + 8, y + bh / 2 + 4, truncate(row.label, ltr ? Math.max(6, Math.floor(labelWidth / 6)) : 16), { fill: INK.s, 'font-size': 11.5, 'text-anchor': ltr ? 'end' : 'start' });
       el('title', {}, rowLabelNode).textContent = row.label;
       if (!total) return;
-      let xEnd = plotR; // RTL: מתחילים מימין
+      let xEnd = plotR; // RTL: מתחילים מימין (באנגלית משקפים)
       keys.forEach(k => {
         const v = row.parts[k.key] || 0;
         if (!v) return;
         const w = (v / total) * plotW - 2;
         if (w <= 0) return;
         const x = xEnd - w;
-        const seg = el('rect', { x, y, width: w, height: bh, rx: 3, fill: k.color }, svg);
+        const sx = ltr ? W - x - w : x;
+        const seg = el('rect', { x: sx, y, width: w, height: bh, rx: 3, fill: k.color }, svg);
         const p = v / total * 100;
-        if (w > 40) txt(svg, x + w / 2, y + bh / 2 + 4, pctF(p, 0), { fill: '#101010', 'font-size': 10.5, 'font-weight': 700, 'text-anchor': 'middle' });
-        seg.addEventListener('mousemove', ev => showTip(`<b>${row.label} · ${k.label}</b>${tipRow(k.color, 'כמות', valueFmt(v))}${tipRow(k.color, 'אחוז', pctF(p, 1))}`, ev));
+        if (w > 40) txt(svg, sx + w / 2, y + bh / 2 + 4, pctF(p, 0), { fill: '#101010', 'font-size': 10.5, 'font-weight': 700, 'text-anchor': 'middle' });
+        seg.addEventListener('mousemove', ev => showTip(`<b>${row.label} · ${k.label}</b>${tipRow(k.color, _t('כמות', 'Count'), valueFmt(v))}${tipRow(k.color, _t('אחוז', 'Share'), pctF(p, 1))}`, ev));
         seg.addEventListener('mouseleave', hideTip);
         xEnd = x - 2;
       });
@@ -436,16 +450,16 @@ const Charts = (() => {
         sorted.sort((a, b) => {
           const va = a[sortKey], vb = b[sortKey];
           if (typeof va === 'number') return (va - vb) * sortDir;
-          return String(va).localeCompare(String(vb), 'he') * sortDir;
+          return String(va).localeCompare(String(vb), LANG) * sortDir;
         });
       }
       box.innerHTML = `<div class="viz-table-scroll"><div class="viz-table-wrap" style="max-height:${maxHeight}px"><table class="viz-table">
-        <thead><tr>${cols.map(c => `<th data-k="${c.key}" tabindex="0" role="button" aria-sort="${sortKey === c.key ? (sortDir < 0 ? 'descending' : 'ascending') : 'none'}" aria-label="${c.label}, מיון">${c.label}${sortKey === c.key ? ` <span class="si">${sortDir < 0 ? '▼' : '▲'}</span>` : ''}</th>`).join('')}</tr></thead>
+        <thead><tr>${cols.map(c => `<th data-k="${c.key}" tabindex="0" role="button" aria-sort="${sortKey === c.key ? (sortDir < 0 ? 'descending' : 'ascending') : 'none'}" aria-label="${c.label}, ${_t('מיון', 'sort')}">${c.label}${sortKey === c.key ? ` <span class="si">${sortDir < 0 ? '▼' : '▲'}</span>` : ''}</th>`).join('')}</tr></thead>
         <tbody>${sorted.map(r => `<tr>${cols.map(c => {
           const v = r[c.key];
           if (c.html) return `<td>${c.html(v, r)}</td>`;
           return `<td class="${c.num ? 'num' : ''}">${c.fmt ? c.fmt(v, r) : v}</td>`;
-        }).join('')}</tr>`).join('')}</tbody></table></div></div><div class="viz-table-hint">← אפשר לגלול את הטבלה לצדדים</div>`;
+        }).join('')}</tr>`).join('')}</tbody></table></div></div><div class="viz-table-hint">${_t('← אפשר לגלול את הטבלה לצדדים', 'Scroll sideways to see the whole table →')}</div>`;
       const sortBy = k => {
         if (sortKey === k) sortDir *= -1; else { sortKey = k; sortDir = -1; }
         render();
@@ -484,7 +498,7 @@ const Charts = (() => {
     options.forEach(o => d.appendChild(mk(o.key ?? o, o.label ?? o)));
     box.innerHTML = ''; box.appendChild(d);
   }
-  function select(box, { options, value, onChange, allLabel = 'הכל' }) {
+  function select(box, { options, value, onChange, allLabel = _t('הכל', 'All') }) {
     const s = document.createElement('select');
     s.innerHTML = `<option value="">${allLabel}</option>` +
       options.map(o => `<option value="${o.key ?? o}" ${String(value) === String(o.key ?? o) ? 'selected' : ''}>${o.label ?? o}</option>`).join('');

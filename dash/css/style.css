@@ -199,10 +199,6 @@ dialog.skills-modal::backdrop { background: rgba(0, 0, 0, 0.62); backdrop-filter
 .proj-card:nth-child(4) { animation-delay: 120ms; }
 .proj-card:nth-child(5) { animation-delay: 160ms; }
 .proj-card:nth-child(n+6) { animation-delay: 200ms; }
-.proj-card::before {
-  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
-  background: linear-gradient(90deg, var(--accent, var(--s1)), transparent 85%);
-}
 .proj-card:hover {
   transform: translateY(-6px);
   border-color: color-mix(in srgb, var(--accent, var(--s1)) 45%, var(--hairline-2));
@@ -491,7 +487,7 @@ footer .links a:hover, footer .links button:hover { color: var(--ink); }
   font-size: 13px; color: var(--ink-2); line-height: 1.6;
   padding: 12px 14px; border-radius: 10px;
   background: color-mix(in srgb, var(--accent, var(--s1)) 8%, transparent);
-  border-inline-start: 3px solid var(--accent, var(--s1));
+  border: 1px solid color-mix(in srgb, var(--accent, var(--s1)) 35%, transparent);
 }
 
 /* טאבים של דשבורד */

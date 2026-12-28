@@ -115,7 +115,7 @@ const DashNasa = (() => {
               <span class="tp">${C.pctF(grand ? total / grand * 100 : 0, 1)} מהסוכנות · במקור: ${tr.orig}</span>
             </div>
             <div class="org-ranks" role="group">
-              ${ranks.map(r => `<div class="org-rank" role="treeitem" aria-label="${r.rank}: ${fmtV(r.val)}, ${C.pctF(total ? r.val / total * 100 : 0, 0)} ממסלול ${tr.name}" style="border-inline-start:3px solid ${tr.color}">
+              ${ranks.map(r => `<div class="org-rank" role="treeitem" aria-label="${r.rank}: ${fmtV(r.val)}, ${C.pctF(total ? r.val / total * 100 : 0, 0)} ממסלול ${tr.name}" style="border:1.5px solid ${tr.color}">
                 <span class="rn">${r.rank}</span><b>${fmtV(r.val)}</b>
                 <span class="rp">${C.pctF(total ? r.val / total * 100 : 0, 0)}</span>
               </div>`).join('')}

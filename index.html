@@ -1,377 +1,402 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>אורי עירון | Data &amp; AI Automation Analyst</title>
-<meta name="description" content="אורי עירון, Data &amp; AI Automation Analyst. אוטומציות, סוכני AI, צ'אטבוטים ודשבורדים ב-Power BI.">
+<meta name="description" content="אורי עירון, Data &amp; AI Automation Analyst. אוטומציות, סוכני AI ודשבורדים שאפשר להיכנס אליהם ולשחק.">
 <meta property="og:title" content="אורי עירון | Data &amp; AI Automation Analyst">
-<meta property="og:description" content="דוח שלקח 4 שעות בשבוע, ועכשיו מתעדכן לבד. אוטומציה, סוכני AI ו-Power BI.">
+<meta property="og:description" content="עולם תלת־ממד של אוטומציות, סוכנים ודשבורדים. נכנסים, מסננים וצוללים.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23101010'/><rect x='7' y='17' width='4' height='8' fill='%23ffffff'/><rect x='14' y='11' width='4' height='14' fill='%23ff4f00'/><rect x='21' y='14' width='4' height='11' fill='%23ffffff'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=56">
-<link rel="stylesheet" href="css/redesign.css?v=8">
+<meta property="og:image" content="https://uriir0n.github.io/img/og.jpg">
+<meta property="og:url" content="https://uriir0n.github.io/">
+<meta name="theme-color" content="#aeb8c6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111723'/><rect x='7' y='17' width='4' height='8' fill='%23ffffff'/><rect x='14' y='11' width='4' height='14' fill='%23ff6a2b'/><rect x='21' y='14' width='4' height='11' fill='%23ffffff'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#aeb8c6;color:#111723;font-family:Rubik,sans-serif;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;touch-action:pan-y}
+header{position:fixed;top:0;inset-inline:0;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;z-index:5;font-size:14px;pointer-events:none}
+header b{font-size:21px;font-weight:900;transition:opacity .3s}
+header div{display:flex;gap:8px;pointer-events:auto}
+header a,header button{color:#fff;background:#111723;border:0;font-weight:700;font-size:14px;text-decoration:none;padding:9px 16px}
+header button{background:none;color:#111723;border:1.5px solid #111723}
+section{height:120vh;height:120svh;position:relative;z-index:2;pointer-events:none}
+.box{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:0 4vw}
+.in{width:min(400px,100%)}
+.in>*{pointer-events:auto}
+.in.gone>*{pointer-events:none}
+h1,h2{font-weight:900;line-height:1;text-shadow:0 0 26px #d5dce6,0 0 8px #d5dce6}
+h1{font-size:clamp(46px,6.4vw,96px)}h2{font-size:clamp(30px,3.6vw,50px)}
+.role{font-size:clamp(20px,2vw,27px);font-weight:700;line-height:1.2;margin-top:10px}
+.lead{margin-top:12px;font-size:17px;line-height:1.55;text-shadow:0 0 14px #d5dce6}
+.proof{display:flex;gap:8px;margin-top:18px}
+.proof div{flex:1;background:#f6f8fbe0;padding:10px 12px;font-size:12px;line-height:1.35}
+.proof b{display:block;font-size:26px;font-weight:900;color:#c2410c;line-height:1.1}
+.cta{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.cta button{background:#111723;color:#fff;border:0;padding:12px 22px;font-weight:700;font-size:15px}
+.cta button+button{background:#f6f8fbcc;color:#111723;border:1.5px solid #111723}
+.card{margin-top:16px;background:#f6f8fbe8;backdrop-filter:blur(14px);padding:18px 20px;box-shadow:0 24px 50px #2a33461f}
+.card small{color:#4b5468;font-size:13px}
+.card h3{font-size:21px;line-height:1.2;margin:4px 0 8px}
+.card p{font-size:15px;line-height:1.55}
+.card a,.card .zoom{display:inline-block;margin-top:12px;margin-inline-end:14px;font-weight:700;font-size:14px;color:#111723;background:none;border:0;border-bottom:2px solid #ff6a2b}
+.card .zoom{background:#ff6a2b;border:0;padding:10px 18px}
+.nav2{display:flex;align-items:center;gap:8px;margin-top:14px}
+.nav2 button{background:#111723;color:#fff;border:0;padding:8px 16px;font-size:14px}
+.nav2 span{font-variant-numeric:tabular-nums;font-size:13px;color:#4b5468;margin-inline:auto}
+.nav2 .all{background:none;color:#111723;border:1.5px solid #111723}
+.list{display:none;margin-top:12px;max-height:34vh;overflow:auto;border-top:1px solid #c9d0dc}
+.list.open{display:block}
+.list button{display:block;width:100%;text-align:right;background:none;border:0;border-bottom:1px solid #d9dee8;padding:8px 2px;font-size:14px}
+.list button[aria-current=true]{font-weight:700;color:#c2410c}
+/* דשבורדים: כל השמות גלויים */
+.chips .list{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-height:none;border:0;margin:0 0 14px}
+.chips .list button{border:1px solid #c9d0dc;padding:7px 8px;font-size:12.5px;line-height:1.25}
+.chips .list button[aria-current=true]{background:#111723;color:#fff}
+.chips .all,.chips .nav2{display:none}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.links a{background:#111723;color:#fff;text-decoration:none;padding:11px 18px;font-weight:500;font-size:14px}
+#dots{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:2px;background:#111723e8;padding:5px;max-width:96vw;overflow-x:auto}
+#dots button{background:none;border:0;color:#dfe4ee;white-space:nowrap;padding:7px 13px;font-size:13px}
+#dots button[aria-current=true]{background:#ff6a2b;color:#111723;font-weight:700}
+#tag{position:fixed;z-index:3;transform:translate(-50%,-100%);background:#111723;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+dialog{margin:0;padding:0;border:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;background:#fff}
+dialog[open]{display:flex;flex-direction:column;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:scale(.9)}}
+dialog button{align-self:flex-start;margin:8px 12px;background:#111723;color:#fff;border:0;padding:10px 20px}
+dialog iframe{flex:1;width:100%;border:0}
+@media(max-width:800px){
+  .box{align-items:flex-end;padding:0 4vw calc(62px + env(safe-area-inset-bottom))}
+  .in{width:100%}h1{font-size:46px}h2{font-size:25px}.role{font-size:18px;margin-top:4px}.lead{font-size:14px;margin-top:8px}
+  .proof{margin-top:10px;gap:5px}.proof div{padding:7px 8px;font-size:11px}.proof b{font-size:20px}
+  .cta{margin-top:10px}.cta button{padding:11px 18px}
+  h2~.lead{display:none}
+  .card{margin-top:8px;padding:12px 14px}.card h3{font-size:17px}.card p{font-size:13.5px}
+  .nav2{margin-top:10px}.nav2 button{min-height:40px}.list{max-height:24svh}.list button{padding:11px 2px}
+  .chips .list{display:flex;overflow-x:auto;margin-bottom:10px}.chips .list button{flex:0 0 auto;width:auto;padding:9px 12px}
+  body:after{content:"";position:fixed;inset:auto 0 0;height:56svh;z-index:1;pointer-events:none;background:linear-gradient(#dfe5ee00,#dfe5eecc 45%,#dfe5ee)}
+  #dots{bottom:calc(8px + env(safe-area-inset-bottom));width:96vw}#dots button{min-height:40px}
+  header{padding:calc(12px + env(safe-area-inset-top)) 4vw 26px;background:linear-gradient(#cfd6e2 45%,#cfd6e200)}
+  header b{font-size:18px}header a,header button{font-size:12.5px;padding:7px 11px}
+}
+@media(max-height:620px){h1{font-size:38px}h2{font-size:21px}.card p{font-size:12.5px}.card{padding:10px 12px}.proof{display:none}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+</style>
 </head>
 <body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><b id="brand">אורי עירון</b><div><button id="snd" type="button" aria-pressed="false">צליל</button><a id="cv" target="_blank" rel="noopener">קורות חיים</a></div></header>
+<main id="m"></main>
+<div id="tag"></div>
+<nav id="dots" aria-label="תחנות"></nav>
+<dialog id="dlg"><button type="button">✕ חזרה לעולם</button><iframe title="דשבורד אינטראקטיבי"></iframe></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<div id="visitor-count" hidden></div>
+<script src="content.js"></script>
+<script>
+/* ---------- תוכן: סדר התחנות ---------- */
+const SEC=[
+  {key:'intro',nav:'פתיחה'},
+  {key:'exp',nav:'ניסיון',h:'ניסיון ולימודים',items:[...DATA.exp,...DATA.edu]},
+  {key:'dash',nav:'דשבורדים',h:'דשבורדים',lead:'נכנסים, מסננים וצוללים. הנתונים בדיוניים.',items:DATA.dash},
+  {key:'proj',nav:'סוכנים',h:'סוכנים וצ\'אטבוטים',items:DATA.proj},
+  {key:'brain',nav:'המוח',h:'איך אני עובד עם AI',lead:'הארכיטקטורה שבניתי סביב Claude: מה הוא זוכר, מה אסור לו ומי בודק אותו.',items:DATA.brain},
+  {key:'tools',nav:'כלים',h:'כלים ואוטומציות',items:DATA.tools},
+  {key:'ctrl',nav:'בקרות',h:'בקרות',items:DATA.ctrl},
+  {key:'apps',nav:'אישי',h:'פרויקטים אישיים',items:DATA.apps},
+  {key:'cert',nav:'הסמכות',h:'הסמכות',items:DATA.cert},
+  {key:'skills',nav:'טכנולוגיות',h:'כלים וטכנולוגיות',items:DATA.skills.map(([t,d])=>({t,d,tags:[]}))},
+  {key:'contact',nav:'קשר',h:'בואו נדבר'}
+];
+const at=k=>SEC.findIndex(s=>s.key===k);
+const links=`<div class="links">${DATA.contact.map(([t,h])=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
+const intro=`<h1>${DATA.name}</h1><p class="role" dir="ltr" style="text-align:right">${DATA.title}</p>
+<p class="lead">אוניברסיטת אריאל. פתוח לתפקיד הבא באזור המרכז.</p>
+<div class="proof"><div><b>4 ש׳</b>עבודה ידנית פחות בשבוע</div><div><b>${DATA.dash.length}</b>דשבורדים מהעבודה</div><div><b>פיילוט</b>צ'אטבוט שעונה מנהלים</div></div>
+<div class="cta"><button type="button" data-go="contact">צרו קשר</button><button type="button" data-go="dash">לדשבורדים</button></div>`;
+m.innerHTML=SEC.map((s,i)=>`<section><div class="box"><div class="in">${
+  s.key==='intro'?intro
+  :s.items?`<h2>${s.h}</h2>${s.lead?`<p class="lead">${s.lead}</p>`:''}<div class="card${s.key==='dash'?' chips':''}" data-s="${i}" aria-live="polite">${s.key==='dash'?`<div class="list">${s.items.map((it,j)=>`<button data-j="${j}">${it.t}</button>`).join('')}</div>`:''}<div class="one"></div><div class="nav2"><button data-d="1">הבא</button><button data-d="-1">הקודם</button><span></span><button class="all" aria-expanded="false">הכול</button></div>${s.key==='dash'?'':`<div class="list">${s.items.map((it,j)=>`<button data-j="${j}">${it.t}</button>`).join('')}</div>`}</div>`
+  :`<h2>${s.h}</h2><p class="lead">אני פתוח לתפקיד הבא, באזור המרכז.</p>${links}`}</div></div></section>`).join('');
+cv.href=DATA.contact.at(-1)[1];
+const secs=[...document.querySelectorAll('section')],ins=secs.map(e=>e.querySelector('.in'));
+const sel=SEC.map(()=>0);
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const go=i=>scrollTo({top:secs[i].offsetTop+4,behavior:REDUCED?'auto':'smooth'});
 
-<a class="skip-link" href="#main">דילוג לתוכן</a>
+/* ---------- צליל עדין, כבוי עד שמדליקים ---------- */
+let ac=null,sound=false;
+function chime(f=520,len=.18){if(!sound)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;
+  o.type='sine';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*1.5,n+len);
+  g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.06,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+len);
+  o.connect(g).connect(ac.destination);o.start(n);o.stop(n+len)}
+snd.onclick=()=>{sound=!sound;if(sound){ac=ac||new AudioContext();ac.resume();chime(660,.3)}snd.textContent=sound?'צליל פועל':'צליל';snd.setAttribute('aria-pressed',sound)};
 
-<header class="topnav">
-  <a class="brand" href="#/">אורי עירון</a>
-  <nav>
-    <a href="#/systems" data-nav>פרויקטים</a>
-    <a href="#/projects" data-nav>דשבורדים</a>
-    <a href="#/tools" data-nav>כלים</a>
-    <a href="#/about" data-nav>אודות</a>
-    <a href="#/#contact" data-nav>צור קשר</a>
-    <a class="nav-cv" href="assets/Uri-Iron-CV.pdf" download>קורות חיים</a>
-  </nav>
-</header>
+function pick(i,j){
+  const s=SEC[i];if(!s.items)return;const n=s.items.length;j=((j%n)+n)%n;sel[i]=j;
+  const it=s.items[j],card=m.querySelector(`.card[data-s="${i}"]`),dash=s.key==='dash';
+  card.querySelector('.one').innerHTML=`${it.when||it.kl?`<small>${it.when||it.k+' · '+it.kl}</small>`:''}<h3>${it.t}</h3><p>${it.d}</p>${dash?(it.id?'<button class="zoom">להיכנס לדשבורד</button>':'<small>השחזור בהכנה</small>'):''}${it.href?`<a href="${it.href}" target="_blank" rel="noopener">לפתוח</a>`:''}`;
+  card.querySelector('span').textContent=`${j+1} / ${n}`;
+  card.querySelectorAll('.list button').forEach((b,k)=>b.setAttribute('aria-current',k===j));
+}
+SEC.forEach((_,i)=>pick(i,0));
+m.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go){go(at(b.dataset.go));return}
+  const card=b.closest('.card'),i=+card.dataset.s;
+  if(b.dataset.d){pick(i,sel[i]+ +b.dataset.d);chime()}
+  else if(b.dataset.j){pick(i,+b.dataset.j);chime()}
+  else if(b.classList.contains('zoom'))zoom(sel[i]);
+  else if(b.classList.contains('all'))b.setAttribute('aria-expanded',card.querySelector('.list').classList.toggle('open'));
+};
+dots.innerHTML=SEC.map((s,i)=>`<button data-i="${i}">${s.nav}</button>`).join('');
+dots.onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){chime(440);go(+i)}};
+m.querySelectorAll('.card').forEach(card=>{let x=null,y=0;
+  card.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+  card.addEventListener('touchend',e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y,i=+card.dataset.s;
+    if(!card.classList.contains('chips')&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))pick(i,sel[i]+(dx>0?1:-1));x=null},{passive:true})});
 
-<!-- ===================== עמוד הבית ===================== -->
-<div class="page active" id="page-home" role="main">
+/* ---------- העולם ---------- */
+const LITE=matchMedia('(max-width:800px), (pointer:coarse)').matches;
+const R=new THREE.WebGLRenderer({canvas:c,antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,LITE?1.5:2));
+R.shadowMap.enabled=!LITE;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(),N=SEC.length,GAP=26;
+const A=new THREE.Color('#aeb8c6'),B=new THREE.Color('#c6c6d2'),Cc=new THREE.Color('#eebc9c');
+const SKIES=SEC.map((_,i)=>{const k=i/(N-1);return k<.55?A.clone().lerp(B,k/.55):B.clone().lerp(Cc,(k-.55)/.45)});
+scene.background=SKIES[0].clone();scene.fog=new THREE.Fog(SKIES[0].clone(),24,58);
+(()=>{const env=new THREE.Scene(),g=new THREE.SphereGeometry(20,24,16),col=[],p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const k=(p.getY(i)/20+1)/2;col.push(.25+k*.65,.3+k*.63,.4+k*.6)}
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  env.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
+  [[10,8,4,'#fff1dd'],[-12,4,-6,'#cfe0ff']].forEach(([x,y,z,h])=>{const w=new THREE.Mesh(new THREE.PlaneGeometry(9,6),new THREE.MeshBasicMaterial({color:new THREE.Color(h).multiplyScalar(2.4),side:THREE.DoubleSide}));w.position.set(x,y,z);w.lookAt(0,0,0);env.add(w)});
+  scene.environment=new THREE.PMREMGenerator(R).fromScene(env,.04).texture;})();
+const cam=new THREE.PerspectiveCamera(46,1,.1,200);
+scene.add(new THREE.HemisphereLight(0xffffff,0x4a5468,.38));
+const sun=new THREE.DirectionalLight(0xfff1dc,.55);sun.position.set(8,16,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;
+Object.assign(sun.shadow.camera,{left:-20,right:20,top:20,bottom:-20});sun.shadow.radius=5;scene.add(sun,sun.target);
+const gg=new THREE.PlaneGeometry(170,GAP*N+80,LITE?48:96,LITE?140:220);gg.rotateX(-Math.PI/2);
+const gp=gg.attributes.position;for(let i=0;i<gp.count;i++){const x=gp.getX(i),z=gp.getZ(i),far=Math.max(0,Math.abs(x)-10);
+  gp.setY(i,Math.sin(x*.31+z*.17)*.22+Math.cos(z*.23)*.18+far*far*.03*(1+Math.sin(z*.11+x*.2))+(Math.abs(x)>7?Math.random()*.25:0))}
+gg.computeVertexNormals();
+const ground=new THREE.Mesh(gg,new THREE.MeshStandardMaterial({color:0xb9c2d1,roughness:.92,flatShading:true,envMapIntensity:.35}));
+ground.position.set(0,-.35,-GAP*(N-1)/2);ground.receiveShadow=true;scene.add(ground);
 
-<section class="in hero">
-  <h1>אוטומציה <span>שיודעת לעצור.</span></h1>
-  <div>
-    <p><b>Data &amp; AI Automation Analyst.</b> אני בונה סוכנים, אוטומציות ודשבורדים, ומחליט בכל אחד מה קוד עושה, מה מודל עושה ומה נשאר לאדם.</p>
-    <div class="cta"><a class="btn" href="#/#stories">לפרויקטים</a><a class="btn line" href="#/#contact">בואו נדבר</a></div>
-  </div>
-</section>
+function rbox(r=.09){const s=new THREE.Shape(),h=.5-r;s.moveTo(-h,-h);s.lineTo(h,-h);s.lineTo(h,h);s.lineTo(-h,h);s.closePath();
+  const g=new THREE.ExtrudeGeometry(s,{depth:h*2,bevelThickness:r,bevelSize:r,bevelSegments:3,curveSegments:1});g.center();return g}
+const cube=rbox();
+const mat=(color,o={})=>LITE?new THREE.MeshStandardMaterial({color,roughness:.3,metalness:.08,...o}):new THREE.MeshPhysicalMaterial({color,roughness:.28,metalness:.05,clearcoat:.8,clearcoatRoughness:.25,...o});
+const ICE=mat(0xe9eef7,{envMapIntensity:.45}),DARK=mat(0x1d2536,{roughness:.2,metalness:.5}),HOT=mat(0xff6a2b,{emissive:0xff5a14,emissiveIntensity:.55});
+function mesh(geo,m,p,parent){const o=new THREE.Mesh(geo,m);o.position.set(...p);o.castShadow=o.receiveShadow=true;parent.add(o);return o}
+const stations=SEC.map((_,i)=>{const g=new THREE.Group();g.position.z=-i*GAP;scene.add(g);return g});
+const S=k=>stations[at(k)];
+const movers=[],targets=SEC.map(()=>[]),hit=[];
+function target(key,j,o,top){const s=at(key),t={s,j,o,top,base:o.scale.clone()};targets[s][j]=t;o.traverse(x=>{x.userData.t=t});hit.push(o)}
 
-<section class="machine" aria-label="הדגמה אינטראקטיבית">
-  <div class="in">
-    <h2>תנסו להפיל אותה. ואז תאשרו.</h2>
-    <div class="faults" id="faults" role="group" aria-label="בחירת תרחיש"></div>
-    <div class="track" id="track"></div>
-    <div class="out"><div class="msg" id="msg" aria-live="polite"></div><div class="acts" id="acts"></div></div>
-  </div>
-</section>
+/* ---------- אייקונים: לכל פרויקט צורה שאומרת מה הוא ---------- */
+function icon(name,dark){
+  const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');
+  g.fillStyle=dark?'#1d2536':'#f4f6fb';g.fillRect(0,0,256,256);
+  g.strokeStyle=dark?'#f4f6fb':'#1d2536';g.fillStyle=g.strokeStyle;g.lineWidth=13;g.lineCap=g.lineJoin='round';
+  const L=(...p)=>{g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()},
+    O=(x,y,r,a=0,b=6.29)=>{g.beginPath();g.arc(x,y,r,a,b);g.stroke()},Q=(x,y,w,h,r=10)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.stroke()},
+    D=(x,y,r)=>{g.save();g.fillStyle='#ff6a2b';g.beginPath();g.arc(x,y,r,0,6.29);g.fill();g.restore()},H=(...p)=>{g.save();g.strokeStyle='#ff6a2b';L(...p);g.restore()};
+  ({
+    chat(){Q(40,52,176,116,26);L(88,168,70,208,126,168);D(88,110,13);D(128,110,13);D(168,110,13)},
+    route(){O(128,128,88);H(92,164,112,108,166,90,146,146,92,164)},
+    search(){O(110,110,62);L(156,156,212,212);H(84,112,104,132,140,92)},
+    tag(){L(52,52,130,52,212,134,134,212,52,130,52,52);D(92,92,15)},
+    mail(){Q(36,66,184,128);L(40,74,128,142,216,74);D(204,66,22)},
+    calendar(){Q(40,56,176,160);L(40,100,216,100);L(84,36,84,70);L(172,36,172,70);D(92,140,13);D(128,140,13);D(164,176,13)},
+    userplus(){O(104,90,38);O(104,214,70,Math.PI*1.12,Math.PI*1.88);H(184,92,184,156);H(152,124,216,124)},
+    map(){L(36,64,96,42,160,66,220,44,220,192,160,214,96,190,36,212,36,64);L(96,42,96,190);L(160,66,160,214);D(128,110,15)},
+    doc(){L(64,32,150,32,196,78,196,224,64,224,64,32);L(150,32,150,78,196,78);L(92,116,168,116);L(92,152,168,152);H(92,188,136,188)},
+    people(){O(90,96,30);O(172,108,24);O(90,206,56,Math.PI*1.1,Math.PI*1.9);O(176,206,44,Math.PI*1.2,Math.PI*1.9);H(152,54,170,72,208,36)},
+    coins(){for(const y of[180,148,116]){g.beginPath();g.ellipse(108,y,62,22,0,0,6.29);g.stroke()}g.save();g.strokeStyle='#ff6a2b';O(176,90,42);g.restore()},
+    clipboard(){Q(58,52,140,172);Q(96,34,64,36,8);H(88,120,102,134,128,106);L(146,122,170,122);H(88,174,102,188,128,160);L(146,176,170,176)},
+    cap(){L(24,100,128,56,232,100,128,144,24,100);L(72,122,72,178,128,204,184,178,184,122);H(210,110,210,178)},
+    clock(){O(128,128,90);L(128,74,128,128);H(128,128,172,150)},
+    car(){L(40,166,54,112,80,84,176,84,202,112,216,166,216,190,40,190,40,166);L(54,124,202,124);D(84,194,20);D(172,194,20)},
+    diff(){Q(36,44,96,128);Q(124,86,96,128);L(60,80,108,80);L(60,112,96,112);H(148,150,198,150);H(172,126,172,174)},
+    wallet(){Q(40,72,176,132,18);L(40,104,216,104);Q(148,128,68,48,12);D(172,152,10);H(84,72,160,36,176,72)},
+    scales(){L(128,44,128,214);L(80,214,176,214);L(52,80,204,80);H(52,80,28,140,76,140,52,80);H(204,80,180,140,228,140,204,80)},
+    percent(){L(64,200,192,56);O(84,84,30);g.save();g.strokeStyle='#ff6a2b';O(172,172,30);g.restore()},
+    warn(){L(128,40,224,208,32,208,128,40);H(128,104,128,150);D(128,180,10)},
+    helmet(){O(128,156,80,Math.PI,0);L(28,162,228,162);L(48,188,208,188);H(128,76,128,130);L(96,84,96,116);L(160,84,160,116)},
+    heart(){g.beginPath();g.moveTo(128,208);g.bezierCurveTo(30,140,40,56,100,56);g.bezierCurveTo(118,56,128,72,128,84);g.bezierCurveTo(128,72,138,56,156,56);g.bezierCurveTo(216,56,226,140,128,208);g.stroke();H(78,128,108,128,120,102,140,154,152,128,180,128)},
+    wrench(){O(168,88,46,.2,4.9);L(136,122,58,200);D(60,198,13)},
+    briefcase(){Q(36,86,184,124,16);L(92,86,92,54,164,54,164,86);H(36,140,220,140);D(128,140,12)},
+    hammer(){L(70,210,150,130);g.save();g.lineWidth=40;H(120,80,190,150);g.restore();L(120,80,154,46)},
+    radar(){O(128,128,92);O(128,128,54);H(128,128,196,66);D(128,128,12);D(90,92,11)},
+    phone(){Q(72,28,112,200,24);L(110,48,146,48);Q(96,84,64,48,12);D(128,184,13)},
+    book(){L(128,66,128,212);L(128,66,88,44,36,50,36,194,88,188,128,212,168,188,220,194,220,50,168,44,128,66);H(62,96,100,100);H(156,100,194,96)}
+  })[name]();
+  const t=new THREE.CanvasTexture(cv);t.anisotropy=8;return t;
+}
+function tile(key,j,name,pos,size=1.6){
+  const g=new THREE.Group(),dark=j%3===2;g.position.set(...pos);S(key).add(g);
+  mesh(cube,j%3===1?HOT:(dark?DARK:ICE),[0,0,0],g).scale.set(size,size,.42);
+  const face=new THREE.Mesh(new THREE.PlaneGeometry(size*.8,size*.8),new THREE.MeshBasicMaterial({map:icon(name,dark),toneMapped:false}));
+  face.position.z=.235;g.add(face);
+  target(key,j,g,size/2+.3);movers.push({o:g,float:pos[1],s:j*1.3,sway:.22,amp:.09});
+}
+/* רשת: ממלאת מימין לשמאל, מלמעלה למטה */
+const grid=(i,n,cols,dx,dy,top)=>{const r=Math.floor(i/cols),inRow=Math.min(cols,n-r*cols),c=i%cols;return[((inRow-1)/2-c)*dx,top-r*dy,(r%2)*-.3]};
 
-<div class="in" id="stories">
-  <h2 class="title">ארבעה סיפורים</h2>
+/* פתיחה: כיפת אבני דאטה */
+const I=S('intro');
+for(let lat=0;lat<8;lat++){const a=lat/8*1.5,rad=Math.cos(a)*4,n=Math.max(5,Math.round(rad*5.4));
+  for(let k=0;k<n;k++){const t=k/n*6.283+lat*.35,home=new THREE.Vector3(Math.cos(t)*rad,.4+Math.sin(a)*4,Math.sin(t)*rad);
+    const b=mesh(cube,(lat*7+k)%23===0?HOT:ICE,[home.x,home.y,home.z],I);b.scale.set(.92,.68,.62);b.lookAt(0,.4,0);
+    movers.push({o:b,home,away:home.clone().multiplyScalar(1.7).add(new THREE.Vector3((Math.random()-.5)*3,Math.random()*3,0)),s:Math.random()*9})}}
+const core=mesh(new THREE.IcosahedronGeometry(1.4,2),mat(0xffd9b0,{emissive:0xffa860,emissiveIntensity:.9}),[0,1.5,0],I);
+const glow=new THREE.PointLight(0xffab66,2,18);glow.position.set(0,2,0);I.add(glow);
+/* ניסיון: מדרגות, הגבוהה מימין היא התפקיד הנוכחי */
+for(let j=0;j<6;j++){const i=5-j,h=.6+i*.7,g=new THREE.Group();g.position.set(-4+i*1.6,h/2-.2,0);S('exp').add(g);
+  mesh(cube,j===0?HOT:(j<3?ICE:DARK),[0,0,0],g).scale.set(1.45,h,3);target('exp',j,g,h/2+.6)}
+/* דשבורדים: חמישה מסכים קדמיים והשאר מאחור */
+const TL=new THREE.TextureLoader(),screens=[];
+function chartTex(n){const cv=document.createElement('canvas');cv.width=480;cv.height=300;const g=cv.getContext('2d');
+  g.fillStyle='#f5f6f4';g.fillRect(0,0,480,300);const col=['#b98a00','#1aa47a','#c05a86','#0a9fb0'];
+  g.fillStyle='#d9dcd6';for(let i=0;i<3;i++)g.fillRect(20+i*150,18,135,52);
+  for(let i=0;i<9;i++){const h=40+((i*37+n*53)%130);g.fillStyle=col[(n+(i>4))%4];g.fillRect(28+i*48,272-h,32,h)}
+  return new THREE.CanvasTexture(cv)}
+DATA.dash.forEach((d,i)=>{const front=i<5,k=front?i:i-5,a=front?(2-k)*.5:(1.5-k)*.42,g=new THREE.Group(),
+  y=front?[2.3,2.9,3.3,2.9,2.3][k]:[5.7,6.2,6.2,5.7][k],rad=front?6.6:9.5;
+  g.position.set(Math.sin(a)*rad,y,-Math.cos(a)*rad+4.5);g.rotation.y=-a*.85;S('dash').add(g);
+  mesh(cube,DARK,[0,0,0],g).scale.set(3.2,2.05,.16);
+  const tx=d.id?TL.load(`img/${d.id}.jpg`):chartTex(k);tx.anisotropy=8;
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(2.98,1.84),new THREE.MeshBasicMaterial({map:tx,toneMapped:false,fog:false}));p.position.z=.095;g.add(p);
+  screens[i]=g;target('dash',i,g,1.4);movers.push({o:g,float:y,s:i*1.7,amp:.1})});
+/* סוכנים: ארבעה אייקונים מחוברים, וחבילות מידע עוברות ביניהם */
+const agentPos=[[2.4,4.2,0],[-1.6,5,-.6],[-2.6,1.9,.4],[1.4,1.7,.8]];
+['chat','route','search','tag'].forEach((n,j)=>tile('proj',j,n,agentPos[j],2));
+const hubP=new THREE.Vector3(0,3.2,-1.2);mesh(new THREE.IcosahedronGeometry(.6,1),DARK,hubP.toArray(),S('proj'));
+const edges=agentPos.map(p=>[new THREE.Vector3(...p),hubP]);
+S('proj').add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(edges.flat()),new THREE.LineBasicMaterial({color:0x2a3346,transparent:true,opacity:.45})));
+const orb=new THREE.SphereGeometry(.1,10,8);
+const packets=Array.from({length:12},(_,i)=>({e:edges[i%4],o:mesh(orb,HOT,[0,0,0],S('proj')),s:i*.21}));
+/* המוח: רשת עצבית בצורת כדור */
+const brain=new THREE.Group();brain.position.set(0,3.1,0);S('brain').add(brain);
+const pts=Array.from({length:120},(_,i)=>{const y=1-i/119*2,r=Math.sqrt(1-y*y),a=i*2.39996,side=Math.cos(a)*r>0?.22:-.22;
+  return new THREE.Vector3(Math.cos(a)*r*3+side,y*2.3,Math.sin(a)*r*2.3)});
+const bead=new THREE.SphereGeometry(.07,8,6);pts.forEach((p,i)=>mesh(bead,i%9?ICE:HOT,[p.x,p.y,p.z],brain));
+const syn=[];pts.forEach((p,i)=>pts.forEach((q,j)=>{if(j>i&&p.distanceTo(q)<1.15)syn.push(p,q)}));
+brain.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(syn),new THREE.LineBasicMaterial({color:0x2a3346,transparent:true,opacity:.35})));
+const sparks=Array.from({length:30},(_,i)=>({k:(i*37*2)%syn.length&~1,o:mesh(orb,HOT,[0,0,0],brain),s:i*.21}));
+DATA.brain.forEach((_,i)=>{const o=mesh(cube,i<6?DARK:HOT,pts[7+i*14].clone().multiplyScalar(1.14).toArray(),brain);o.scale.setScalar(.46);target('brain',i,o,.6)});
+/* כלים, בקרות ואישי: אייקון לכל פריט */
+['mail','calendar','userplus','map','doc','people','coins','clipboard','cap'].forEach((n,j)=>tile('tools',j,n,grid(j,9,3,2.2,2,5.4)));
+['clock','car','diff','wallet','scales','percent','warn'].forEach((n,j)=>tile('ctrl',j,n,grid(j,7,4,1.95,2.2,4.4)));
+['helmet','heart','wrench','briefcase','hammer','radar','phone','book'].forEach((n,j)=>tile('apps',j,n,grid(j,8,4,1.95,2.2,4.4)));
+/* הסמכות: מדליות */
+DATA.cert.forEach((_,i)=>{const g=new THREE.Group();g.position.set((1.5-i)*2.5,2.7,0);S('cert').add(g);
+  mesh(new THREE.TorusGeometry(1,.3,16,32),i%2?DARK:ICE,[0,0,0],g);mesh(new THREE.IcosahedronGeometry(.45),HOT,[0,0,0],g);
+  target('cert',i,g,1.6);movers.push({o:g,float:2.7,s:i*1.3,sway:.5,amp:.14})});
+/* טכנולוגיות: טבעת לווינים */
+const hub=mesh(new THREE.IcosahedronGeometry(1.1,0),DARK,[0,3,0],S('skills'));
+DATA.skills.forEach((_,i)=>{const a=i/DATA.skills.length*6.283,o=mesh(cube,i===0?HOT:ICE,[Math.cos(a)*3.6,3+Math.sin(a)*2.1,Math.sin(a)*1.4],S('skills'));
+  o.scale.setScalar(.95);target('skills',i,o,1);movers.push({o,float:o.position.y,s:i,spin:1,amp:.1})});
+/* קשר: שער */
+const gate=mesh(new THREE.TorusGeometry(3.6,.45,16,64),ICE,[0,3.4,0],S('contact'));
+mesh(new THREE.CircleGeometry(3.2,64),new THREE.MeshBasicMaterial({color:0xffc690,fog:false,toneMapped:false,side:THREE.DoubleSide}),[0,0,-.1],gate);
+/* שביל, שלג וסמן */
+const way=new THREE.CatmullRomCurve3(Array.from({length:N*2},(_,i)=>new THREE.Vector3(Math.sin(i*1.4)*2.6,.12,6-i*GAP/2)));
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(way,500,.04,6),new THREE.MeshBasicMaterial({color:0xff8a50,transparent:true,opacity:.55})));
+const runners=Array.from({length:46},(_,i)=>{const o=new THREE.Mesh(orb,new THREE.MeshBasicMaterial({color:0xff6a2b}));scene.add(o);return{o,s:i/46}});
+const SN=REDUCED?0:(LITE?450:1800),sp=new Float32Array(SN*3);
+for(let i=0;i<SN;i++){sp[i*3]=(Math.random()-.5)*44;sp[i*3+1]=Math.random()*16;sp[i*3+2]=(Math.random()-.5)*44}
+const snowG=new THREE.BufferGeometry();snowG.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const dot=document.createElement('canvas');dot.width=dot.height=32;{const g=dot.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'#fff');r.addColorStop(1,'#fff0');g.fillStyle=r;g.fillRect(0,0,32,32)}
+scene.add(new THREE.Points(snowG,new THREE.PointsMaterial({size:.11,map:new THREE.CanvasTexture(dot),transparent:true,depthWrite:false,opacity:.9})));
+const snow=scene.children.at(-1);
+const beam=new THREE.Group();scene.add(beam);
+beam.add(new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,4,8),new THREE.MeshBasicMaterial({color:0xff6a2b,transparent:true,opacity:.7})));
+beam.children[0].position.y=2.1;
+const halo=new THREE.Mesh(new THREE.TorusGeometry(.35,.05,8,32),new THREE.MeshBasicMaterial({color:0xff6a2b}));halo.rotation.x=Math.PI/2;beam.add(halo);
 
-  <article class="story">
-    <div class="big">4 ש׳<small>עבודה ידנית בשבוע שחזרו לצוות</small></div>
-    <div><h3>הדוח שמתעדכן לבד</h3>
-      <dl><dt>הבעיה</dt><dd>כל שבוע מורידים קובץ, מנקים ביד ומעדכנים דוח.</dd>
-      <dt>מה בניתי</dt><dd>סקריפט מתוזמן שקולט את הקובץ מהמייל, מנקה ומעדכן את Power BI.</dd>
-      <dt>ההחלטה</dt><dd>בלי מודל שפה. כשהחוקים ידועים, קוד רגיל אמין יותר.</dd></dl>
-      <p class="who">בעבודה · Python, Task Scheduler, Power BI</p></div>
-  </article>
+/* ---------- כניסה לדשבורד: המצלמה טסה לתוך המסך ---------- */
+let fly=null;const FLY=650;
+function zoom(j){
+  const id=DATA.dash[j].id;if(!id||fly)return;chime(330,.6);
+  const open=()=>{dlg.querySelector('iframe').src=`dash/dash.html#/${id}`;dlg.showModal();fly=null};
+  if(REDUCED){open();return}
+  const g=screens[j],to=new THREE.Vector3(0,0,1.9),look=new THREE.Vector3();g.localToWorld(to);g.getWorldPosition(look);
+  fly={t0:performance.now(),from:cam.position.clone(),to,look};setTimeout(open,FLY);
+}
+dlg.querySelector('button').onclick=()=>dlg.close();
+addEventListener('message',e=>{if(e.data==='dash-close'&&e.source===dlg.querySelector('iframe').contentWindow)dlg.close()});
 
-  <article class="story">
-    <div class="big">78<small>שאלות אמיתיות שעליהן אני בודק כל שינוי</small></div>
-    <div><h3>צ'אטבוט שאומר "לא יודע"</h3>
-      <dl><dt>הבעיה</dt><dd>אותן שאלות על נהלים חוזרות, והתשובה קבורה במסמכים.</dd>
-      <dt>מה בניתי</dt><dd>צ'אטבוט שעונה מתוך הנהלים ומצרף קישור למקור.</dd>
-      <dt>ההחלטה</dt><dd>בניתי גם גרסת סוכן. היא לא הייתה טובה יותר על שאלות שנשמרו בצד, אז נשארתי עם הפשוטה.</dd></dl>
-      <p class="who">בעבודה, בפיילוט · RAG, FastAPI, Gemini</p></div>
-  </article>
+/* ---------- עכבר ולחיצה ---------- */
+let mx=0,my=0,px=-1,py=-1,cur=0,here=0,fx=0,down=null;
+const ray=new THREE.Raycaster(),v=new THREE.Vector3();
+const under=(x,y)=>{ray.setFromCamera({x:x/innerWidth*2-1,y:-y/innerHeight*2+1},cam);
+  const h=ray.intersectObjects(targets[here].map(t=>t.o),true)[0];return h&&h.object.userData.t};
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;px=e.clientX;py=e.clientY});
+c.onpointerdown=e=>down=[e.clientX,e.clientY];
+c.onclick=e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>8)return;const t=under(e.clientX,e.clientY);if(!t)return;
+  if(t.s===at('dash')&&sel[t.s]===t.j){zoom(t.j);return}
+  pick(t.s,t.j);chime()};
+addEventListener('keydown',e=>{if(dlg.open)return;if(e.key==='ArrowLeft')pick(here,sel[here]+1);if(e.key==='ArrowRight')pick(here,sel[here]-1)});
+function size(){R.setSize(c.clientWidth,c.clientHeight,false);cam.aspect=c.clientWidth/c.clientHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+let born=null;
+const clamp=x=>Math.max(0,Math.min(1,x));
+function frame(t){
+  t*=.001;if(born===null)born=t;
+  const mt=REDUCED?0:t; // זמן התנועה: קפוא למי שביקש פחות תנועה
+  let s=0;secs.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<=1)s=i+clamp(-r.top/r.height);
+    /* הטקסט מתעמעם ביציאה ובכניסה כדי שלא יתנגשו */
+    const top=el.firstChild.getBoundingClientRect().top,h=innerHeight,o=top<0?1-clamp(-top/(h*.16)):1-clamp((top-h*.04)/(h*.3));
+    ins[i].style.opacity=o;ins[i].classList.toggle('gone',o<.3)});
+  const i=Math.floor(s),f=clamp((s-i-.55)/.45),goal=i+f*f*(3-2*f);
+  cur+=(goal-cur)*(REDUCED?1:.08);
+  const now=Math.min(N-1,Math.round(cur));
+  if(now!==here||!dots.querySelector('[aria-current=true]')){here=now;[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===here));
+    const d=dots.children[here];dots.scrollBy({left:d.getBoundingClientRect().left+d.offsetWidth/2-innerWidth/2,behavior:'smooth'})}
+  brand.style.opacity=here===0?0:1;
+  const wide=innerWidth>800,a=Math.floor(cur),b=Math.min(N-1,a+1),mixK=cur-a;
+  scene.background.copy(SKIES[a]).lerp(SKIES[b],mixK);scene.fog.color.copy(scene.background);
+  const z=-cur*GAP,back=wide?13.5:19,arc=REDUCED?0:Math.sin(mixK*Math.PI);
+  stations.forEach((g,k)=>{const small=!wide&&['proj','tools','ctrl','apps'].includes(SEC[k].key);g.scale.setScalar(small?.82:1);g.position.x=wide?-4.2:0;g.position.y=small?.3:0;g.visible=Math.abs(k-cur)<.8});
+  const tg=targets[here][sel[here]];
+  let focus=0;if(tg){tg.o.getWorldPosition(v);focus=wide?(v.x+4.2)*.1:v.x*.8}
+  fx+=(focus-fx)*.06;
+  if(fly){let k=clamp((performance.now()-fly.t0)/FLY);k*=k;cam.position.lerpVectors(fly.from,fly.to,k);cam.lookAt(fly.look)}
+  else{cam.position.set(fx+(REDUCED?0:mx*2)+arc*3,(wide?4.4:5)-(REDUCED?0:my*1.2)+arc*3,z+back);cam.lookAt(fx+(wide?.2:0),wide?2.3:-1.7,z)}
+  sun.position.set(8,16,z+6);sun.target.position.set(0,0,z);
+  /* הכיפה מתחילה כמעט בנויה, ומתפרקת כשיוצאים */
+  const built=REDUCED?clamp(cur*2.4):Math.max(0,1-(t-born)/1.1)**2*.22+clamp(cur*2.4);
+  movers.forEach(o=>{
+    if(o.home){o.o.position.lerpVectors(o.home,o.away,Math.min(1,built));o.o.position.y+=Math.sin(mt*1.3+o.s)*.035}
+    else{o.o.position.y=o.float+Math.sin(mt+o.s)*o.amp;if(o.spin){o.o.rotation.y=mt*.35+o.s;o.o.rotation.x=Math.sin(mt*.3+o.s)*.3}if(o.sway)o.o.rotation.y=Math.sin(mt*.7+o.s)*o.sway}});
+  packets.forEach(p=>p.o.position.lerpVectors(p.e[0],p.e[1],(mt*.35+p.s)%1));
+  sparks.forEach(p=>p.o.position.lerpVectors(syn[p.k],syn[p.k+1],(mt*.8+p.s)%1));
+  runners.forEach(r=>{way.getPointAt((r.s+mt*.012)%1,r.o.position);r.o.position.y=.2});
+  core.rotation.y=mt*.3;brain.rotation.y=Math.sin(mt*.25)*.6;hub.rotation.set(mt*.2,mt*.3,0);gate.rotation.z=mt*.15;
+  snow.position.set(0,0,z);for(let k=0;k<SN;k++){let y=sp[k*3+1]-.012-(k%5)*.003;if(y<0)y=16;sp[k*3+1]=y;sp[k*3]+=Math.sin(t+k)*.003}snowG.attributes.position.needsUpdate=true;
+  const over=px>=0&&!fly&&under(px,py);c.style.cursor=over?'pointer':'';
+  targets.forEach(list=>list.forEach(o=>{const on=o===tg,k=on?1.14:(o===over?1.07:1);o.o.scale.x+=(o.base.x*k-o.o.scale.x)*.15;o.o.scale.y+=(o.base.y*k-o.o.scale.y)*.15;o.o.scale.z+=(o.base.z*k-o.o.scale.z)*.15}));
+  cam.updateMatrixWorld();scene.updateMatrixWorld();
+  const settled=Math.abs(cur-here)<.12;
+  beam.visible=!!tg&&settled&&!fly&&SEC[here].key!=='brain';
+  if(tg&&settled){tg.o.getWorldPosition(v);beam.position.set(v.x,v.y+tg.top,v.z);halo.rotation.z=mt;halo.scale.setScalar(1+Math.sin(mt*3)*.15)}
+  const label=over||(settled&&tg);
+  if(label&&!fly){label.o.getWorldPosition(v);v.y+=label.top;v.project(cam);tag.textContent=SEC[label.s].items[label.j].t;
+    tag.style.left=(v.x+1)/2*innerWidth+'px';tag.style.top=(1-v.y)/2*innerHeight-8+'px';tag.style.opacity=Math.abs(v.x)<.9&&v.y<.8?1:0}
+  else tag.style.opacity=0;
+  R.render(scene,cam);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 
-  <article class="story">
-    <div class="big">3<small>אנשים בצוות שבנה אותו</small></div>
-    <div><h3>סוכן שמוצא לעובד את הכלי</h3>
-      <dl><dt>הבעיה</dt><dd>יש כלים טובים, ועובדים לא יודעים שהם קיימים.</dd>
-      <dt>מה בנינו</dt><dd>עובד מתאר משימה, והסוכן מציע כלי פנימי או תוסף AI חיצוני.</dd>
-      <dt>ההחלטה</dt><dd>תוסף חיצוני עובר סריקת אבטחה לפני שממליצים עליו.</dd></dl>
-      <p class="who">בעבודה, בצוות · סוכן עם כלים, Cloudflare Workers</p></div>
-  </article>
-
-  <article class="story">
-    <div class="big">0<small>תיקונים שעולים בלי האישור שלי</small></div>
-    <div><h3>אוטומציה שמתקנת את עצמה, כמעט</h3>
-      <dl><dt>הבעיה</dt><dd>אוטומציה שרצה לבד גם נשברת לבד, ומגלים מאוחר.</dd>
-      <dt>מה בניתי</dt><dd>כשמשהו נשבר, סוכן AI מכין תיקון ושולח אותי לאשר.</dd>
-      <dt>ההחלטה</dt><dd>הסוכן לא יכול לגעת בנמענים או בסודות.</dd></dl>
-      <p class="who">אישי, בשימוש · Apps Script, Claude, GitHub</p></div>
-  </article>
-  <p class="more"><a class="btn line" href="#/systems">לכל הפרויקטים והסוכנים</a></p>
-</div>
-
-<section class="dash" id="dash">
-  <div class="in">
-    <h2>5 דשבורדים. תלחצו עליהם.</h2>
-    <p>שחזורים אינטראקטיביים של דשבורדים שבניתי ב-Power BI ורצים בעבודה, עם נתונים בדיוניים לגמרי.</p>
-    <a class="btn" href="#/projects">לפתוח את הדשבורדים</a>
-  </div>
-</section>
-
-<div class="in" id="toys">
-  <h2 class="title">דברים לשחק בהם</h2>
-  <ul class="list">
-    <li><a href="https://uriir0n.github.io/sheetropolis/" target="_blank" rel="noopener"><b>Sheetropolis</b><span>גיליון אקסל שהופך לעיר בתלת־ממד</span></a></li>
-    <li><a href="https://uriir0n.github.io/teal-octopus/#he" target="_blank" rel="noopener"><b>Teal Octopus</b><span>כמה אתם צפויים, לעומת מודל שפה</span></a></li>
-    <li><a href="https://github.com/UriIr0n/expert-framing" target="_blank" rel="noopener"><b>expert-framing</b><span>תוסף ל-Claude Code עם ניסוי עיוור</span></a></li>
-  </ul>
-  <div class="path">
-    <div><b>Data &amp; AI Automation Analyst</b>אוניברסיטת אריאל, מדצמבר 2025</div>
-    <div><b>B.Sc. הנדסת תעשייה וניהול</b>ממוצע 87, ציון 100 בפייתון</div>
-    <div><b>Databricks</b>AI Agent Fundamentals, Generative AI Fundamentals</div>
-  </div>
-</div>
-
-<section class="contact" id="contact">
-  <div class="in">
-    <h2>יש לכם משהו ידני?</h2>
-    <p>אני פתוח לתפקיד הבא, באזור המרכז. uriiron20@gmail.com · 052-624-6347</p>
-    <div class="cta">
-      <a class="btn" href="mailto:uriiron20@gmail.com" data-copy-email>לשלוח מייל</a>
-      <a class="btn" href="https://www.linkedin.com/in/uri-iron/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-</section>
-  <div id="visitor-count" hidden></div>
-</div>
-
-<!-- ===================== עמוד אודות ===================== -->
-<div class="page" id="page-about">
-  <div class="dash-wrap projects-page">
-    <div class="dash-head">
-      <a class="back-btn" href="#/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> חזרה</a>
-      <div class="title-box">
-        <h1>נעים להכיר</h1>
-      </div>
-    </div>
-    <h2 class="sr-only">אודות אורי עירון</h2>
-    <div class="about-lead">
-      <!-- להחלפה בתמונה אמיתית: assets/uri.jpg (ריבוע, לפחות 400x400) -->
-      <img class="about-photo" src="assets/uri.jpg" alt="אורי עירון" width="132" height="132"
-           onerror="this.closest('.about-lead').classList.add('no-photo')">
-      <div class="about-text">
-        <p>אני <bdi>Data &amp; AI Automation Analyst</bdi> באוניברסיטת אריאל. חמישה דשבורדים שלי רצים שם בפרודקשן:
-          גיוס ותכנון תקנים, היעדרויות, הרשמת סטודנטים, פילוח סגל בכיר ופילוח עובדים.</p>
-        <p>בדשבורד אחד יש מעל 60 מדדי DAX, ויזואל מותאם ושלוש שכבות Bookmarks. דוח ההרשמה
-          לקח ארבע שעות עבודה ידנית בשבוע, ובניתי לו pipeline בפייתון שמתוזמן ב-Task Scheduler,
-          קולט את הדוחות מהמייל, מנקה ומעדכן את הדשבורד בלי נגיעה ידנית. אלה ארבע שעות בשבוע
-          שחזרו לצוות.</p>
-        <p>בניתי גם צ'אטבוט RAG לאוניברסיטה מקצה לקצה, עם FastAPI ו-Gemini, חבילת QA של 28 מקרי
-          בדיקה ובדיקת רגרסיה להזרקת פרומפטים. היעד שאני מודד לפיו דוח: שמנהל ימצא את התשובה
-          בפחות מעשר שניות.</p>
-      </div>
-    </div>
-    <button type="button" class="btn skills-open-btn" data-open-skills>לצפייה בכל הכלים והטכנולוגיות</button>
-    <dialog class="skills-modal" data-skills-modal>
-      <div class="skills-modal-head">
-        <h3>כלים וטכנולוגיות</h3>
-        <button type="button" class="skills-modal-close" data-close-skills aria-label="סגירה">✕</button>
-      </div>
-      <div class="skills-groups">
-        <div class="group">
-          <h3>ליבת BI</h3>
-          <div class="chips">
-            <span class="chip main">Power BI</span><span class="chip main">DAX</span>
-            <span class="chip main">Power Query</span><span class="chip main">SQL</span>
-            <span class="chip main">Excel מתקדם</span><span class="chip main">מידול נתונים</span>
-          </div>
-        </div>
-        <div class="group">
-          <h3>אוטומציה ואינטגרציה</h3>
-          <div class="chips">
-            <span class="chip main">Python</span><span class="chip">אוטומציה מקצה לקצה: מייל ← Python ← דשבורד</span>
-            <span class="chip">Task Scheduler</span><span class="chip">רענון נתונים אוטומטי</span>
-            <span class="chip">GitHub Actions</span><span class="chip">Apps Script</span>
-          </div>
-        </div>
-        <div class="group">
-          <h3>סוכנים ו-LLM</h3>
-          <div class="chips">
-            <span class="chip main">סוכני AI</span><span class="chip main">RAG</span>
-            <span class="chip">הערכת איכות (Evals)</span><span class="chip">אישור אנושי ובקרות</span>
-            <span class="chip">Skills, Hooks ו-Subagents</span><span class="chip">Gemini API</span>
-          </div>
-        </div>
-        <div class="group">
-          <h3>בניית אפליקציות</h3>
-          <div class="chips">
-            <span class="chip">React</span><span class="chip">FastAPI</span>
-            <span class="chip">Supabase</span><span class="chip">Cloudflare Workers</span>
-            <span class="chip">PWA</span>
-          </div>
-        </div>
-        <div class="group">
-          <h3>AI ולמידה מתמדת</h3>
-          <div class="chips">
-            <span class="chip main">Claude Code</span><span class="chip main">למידה עצמית מהירה</span>
-            <span class="chip">חיבור Claude ל-Power BI (MCP)</span>
-            <span class="chip">PBIR / PBIP</span><span class="chip">אימוץ כלים חדשים בשוטף</span>
-          </div>
-        </div>
-        <div class="group">
-          <h3>טכניקות Power BI מתקדמות</h3>
-          <div class="chips">
-            <span class="chip">Row-Level Security (RLS)</span>
-            <span class="chip">Field Parameters</span><span class="chip">Bookmarks & Drill-through</span>
-            <span class="chip">כותרות דינמיות</span><span class="chip">מיון חכם (Smart Sort)</span>
-          </div>
-        </div>
-        <div class="group">
-          <h3>רך אבל קריטי</h3>
-          <div class="chips">
-            <span class="chip">אפיון מול מנהלים</span><span class="chip">הצגה להנהלה</span>
-            <span class="chip">Storytelling</span><span class="chip">הדרכת משתמשים</span>
-            <span class="chip">למידת מערכות ותהליכי עבודה</span>
-          </div>
-        </div>
-      </div>
-    </dialog>
-
-    <div class="section-head" style="margin-top:56px">
-      <h2>הסמכות</h2>
-    </div>
-    <div class="cert-grid">
-      <a class="cert-card" href="https://credentials.databricks.com/c5d5041c-4063-4a87-8823-b6a396b6fbdc" target="_blank" rel="noopener">
-        <div class="body">
-          <div class="name">Academy Accreditation - AI Agent Fundamentals</div>
-          <div class="issuer">Databricks · דצמבר 2026</div>
-        </div>
-      </a>
-      <a class="cert-card" href="https://credentials.databricks.com/d8f1cb54-2351-4e04-92b8-5b06d7be6256" target="_blank" rel="noopener">
-                <div class="body">
-          <div class="name">Academy Accreditation - Generative AI Fundamentals</div>
-          <div class="issuer">Databricks · נובמבר 2026</div>
-        </div>
-      </a>
-      <a class="cert-card" href="https://ude.my/UC-8b603235-0269-4ea1-9c17-48559e9aafaf" target="_blank" rel="noopener">
-                <div class="body">
-          <div class="name">Microsoft Power BI Desktop for Business Intelligence</div>
-          <div class="issuer">Udemy · 17 שעות · יולי 2026</div>
-        </div>
-      </a>
-      <div class="cert-card">
-                <div class="body">
-          <div class="name">Machine Learning with Python: Foundations</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section-head" style="margin-top:56px">
-      <h2>מאחורי כל דשבורד</h2>
-      <p>מהאפיון ועד לתחזוקה השוטפת, כולל איך אני משלב AI בדרך. הכלים מתחלפים מהר;
-        מה שנשאר זה האפיון, הלוגיקה העסקית וההחלטה מה שווה להציג, שאני עושה בעצמי.</p>
-    </div>
-    <div class="carousel" data-carousel>
-      <div class="carousel-track" data-carousel-track>
-        <div class="process-step"><div class="num">01</div><h3>הבנת המערכת ותהליך העבודה</h3>
-          <p>כמעט כל פרויקט מתחיל במערכת שלא הכרתי: "אדם", "מכלול", מערכת הנוכחות. אני לומד איך היא חושבת, מה היא יודעת להוציא ואיך תהליך העבודה סביבה נראה, ולפעמים מאפיין מאפס גם את דוחות המקור עצמם.</p></div>
-        <div class="process-step"><div class="num">02</div><h3>אפיון מול הלקוח הפנימי</h3>
-          <p>ישיבה עם כל מי שישתמש בדוח, מגייסות, מנהלי מחלקות וסמנכ"ל, כדי להבין איזו החלטה הוא צריך לשרת ומה כל אחד מהם צריך לראות.</p></div>
-        <div class="process-step"><div class="num">03</div><h3>Power Query & מידול</h3>
-          <p>איחוד אוטומטי של קבצי מקור חודשיים מתיקיות, ניקוי, נרמול ובניית מודל Star Schema עם טבלת תאריכים.</p></div>
-        <div class="process-step"><div class="num">04</div><h3>DAX מתקדם</h3>
-          <p>מדדים דינמיים, השוואות לתקופות מקבילות, כותרות דינמיות, Field Parameters ומיון חכם.</p></div>
-        <div class="process-step"><div class="num">05</div><h3>UX של דוחות</h3>
-          <p>Bookmarks, Drill-through, עמודי הרחבה והיררכיית מידע, כדי שמנהל ימצא תשובה בפחות מ-10 שניות.</p></div>
-        <div class="process-step"><div class="num">06</div><h3>אוטומציה, הצגה ותחזוקה</h3>
-          <p>סקריפט Python מתוזמן קולט את הדוח, מעבד ומעדכן את הדשבורד בלי מגע יד. את התוצר אני מציג למשתמשים ולהנהלה, ומתחזק בקצב קבוע. יש דשבורדים שמתעדכנים פעמיים בחודש.</p></div>
-        <div class="process-step"><div class="num">07</div><h3>חיבור Claude ל-Power BI (MCP)</h3>
-          <p>בעבודה השוטפת אני מחבר את Claude ישירות למודל הסמנטי של Power BI דרך MCP, לכתיבת מדדי DAX, בדיקות עקביות ותיעוד אוטומטי של המודל.</p></div>
-        <div class="process-step"><div class="num">08</div><h3>נתוני דמה במקום נתוני אמת</h3>
-          <p>כל דאטה באתר נוצר סינתטית בקוד, עם "סיפור" מכוון בכל דשבורד, כדי להציג את היכולות בלי לחשוף ולו שורת נתונים אחת של הארגון.</p></div>
-        <div class="process-step"><div class="num">09</div><h3>לומד כלי חדש כשהוא מוכיח את עצמו</h3>
-          <p>אני בוחן כלים חדשים על בעיות אמיתיות מהעבודה, ומאמץ רק את מה שמחזיק. ככה נכנסו האוטומציות בפייתון, חיבור ה-MCP, וגם האתר הזה שנבנה עם Claude Code.</p></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===================== עמוד פרויקטים וסוכנים ===================== -->
-<div class="page" id="page-systems">
-  <div class="dash-wrap projects-page">
-    <div class="dash-head">
-      <a class="back-btn" href="#/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> חזרה</a>
-      <div class="title-box">
-        <h1>פרויקטים וסוכנים</h1>
-        <div class="sub">מערכות שבניתי, ברמת הרעיון: בלי נתונים, שמות או פרטים פנימיים</div>
-      </div>
-    </div>
-    <p class="projects-intro">בכל מערכת אני מחליט קודם מה קוד רגיל יכול לעשות לבד, איפה באמת צריך מודל, ואיפה אדם חייב לאשר. את הקוד עצמו אני בונה בעזרת Claude Code.</p>
-    <ul class="flow-legend" aria-label="מקרא"><li class="code">קוד קבוע</li><li class="ai">AI</li><li class="human">אדם</li></ul>
-    <div class="sys-filter" id="systems-filter" role="group" aria-label="סינון לפי סוג"></div>
-    <div class="sys-grid" id="systems-grid"></div>
-    <div class="section-head sub-head"><h2>אפליקציות וכלי עבודה</h2></div>
-    <div class="tool-grid" id="apps-grid"></div>
-  </div>
-</div>
-
-<!-- ===================== עמוד כלים ===================== -->
-<div class="page" id="page-tools">
-  <div class="dash-wrap projects-page">
-    <div class="dash-head">
-      <a class="back-btn" href="#/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> חזרה</a>
-      <div class="title-box">
-        <h1>כלים</h1>
-        <div class="sub">דברים שאפשר לנסות, וכלים שבניתי כדי לעבוד טוב יותר עם AI</div>
-      </div>
-    </div>
-    <div class="section-head"><h2>פתוחים לכולם</h2></div>
-    <div class="tool-grid" id="public-tools"></div>
-    <div class="section-head sub-head"><h2>ארגז הכלים שלי</h2></div>
-    <div class="tool-grid" id="own-tools"></div>
-  </div>
-</div>
-
-<!-- ===================== עמוד פרויקטים ===================== -->
-<div class="page" id="page-projects">
-  <div class="dash-wrap projects-page">
-    <div class="dash-head">
-      <a class="back-btn" href="#/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> חזרה</a>
-      <div class="title-box">
-        <h1>חמישה דשבורדים, בשחזור מלא</h1>
-        <div class="sub">קרדיט לכל פרויקט: מה נבנה, בשביל מי, ולמה</div>
-      </div>
-    </div>
-    <h2 class="sr-only">רשימת הפרויקטים</h2>
-    <p class="projects-intro">כל כרטיס הוא שחזור אינטראקטיבי מלא של דשבורד Power BI שנמצא בשימוש
-      יומיומי: סלייסרים, חיתוכים צולבים, Drill-down וכותרות דינמיות. כל אחד מהם עבר אצלי את כל הדרך:
-      אפיון מול המשתמשים, בנייה, הצגה להנהלה, תחזוקה שוטפת. כל דשבורד קיבל כאן "עולם" משלו כדי שיהיה גם כיף.</p>
-    <div class="data-note">
-      
-      <div><b>הערה על הנתונים:</b> כדי לשמור על פרטיות הארגון, לכל דשבורד יש <b>נתוני דמה בדיוניים
-      לחלוטין</b>, עם עולם תוכן משלו. המבנה, הוויזואליזציות והלוגיקה העסקית משחזרים אחד-לאחד את
-      הפרויקטים האמיתיים שבניתי ב-Power BI. הדשבורדים רצים <b>ישירות בדפדפן</b>, ללא Power BI Service.</div>
-    </div>
-    <div class="slicer-bar home-slicer">
-      <div class="slicer"><label>סינון לפי סוג פרויקט</label><div id="projects-slicer"></div></div>
-      <span class="showing" id="projects-count" role="status"></span>
-    </div>
-    <div class="projects-grid" id="projects-grid"></div>
-  </div>
-</div>
-
-<!-- ===================== עמודי דשבורדים ===================== -->
-<div class="page" id="page-recruit" style="--accent:#7d5d00"></div>
-<div class="page" id="page-hogwarts" style="--accent:#046f7d"></div>
-<div class="page" id="page-claude" style="--accent:#8f4c00"></div>
-<div class="page" id="page-nasa" style="--accent:#0d7353"></div>
-<div class="page" id="page-olympic" style="--accent:#a83c2d"></div>
-
-<footer>
-  <div class="links">
-    <a href="mailto:uriiron20@gmail.com" data-copy-email>uriiron20@gmail.com</a>
-    <button type="button" data-copy-phone>052-624-6347</button>
-    <a href="https://www.linkedin.com/in/uri-iron/" target="_blank" rel="noopener">LinkedIn</a>
-  </div>
-  <div>נבנה עם <b>Claude Code</b> ב-HTML / CSS / JavaScript ונילה, ללא ספריות וללא Power BI Service. © אורי עירון</div>
-</footer>
-
-<script src="js/charts.js?v=24"></script>
-<script src="js/shell.js?v=21"></script>
-<script src="js/data.js?v=18"></script>
-<script src="js/dash-recruit.js?v=20"></script>
-<script src="js/dash-hogwarts.js?v=18"></script>
-<script src="js/dash-claude.js?v=18"></script>
-<script src="js/dash-nasa.js?v=19"></script>
-<script src="js/dash-olympic.js?v=19"></script>
-<script src="js/carousel.js?v=9"></script>
-<script src="js/systems.js?v=3"></script>
-<script src="js/main.js?v=32"></script>
-<script src="js/machine.js?v=1"></script>
-<script src="js/visitors.js?v=33"></script>
-<script src="js/skills-modal.js?v=1"></script>
+/* קישורים ישנים מהאתר הקודם (#/recruit וכו') */
+(()=>{const h=location.hash.replace(/^#\/?/,'').split(/[:#]/)[0];if(!h)return;
+  const j=DATA.dash.findIndex(d=>d.id===h),sec={projects:'dash',systems:'proj',tools:'tools',about:'exp'}[h];
+  if(j>=0){go(at('dash'));pick(at('dash'),j);zoom(j)}else if(sec)go(at(sec))})();
+</script>
+<script src="js/visitors.js"></script>
 </body>
 </html>

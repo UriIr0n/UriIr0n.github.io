@@ -1,5 +1,7 @@
 > **עדכון 28.12.2026:** העיצוב הנוכחי הוא לבן (#fff), שחור (#101010) וכתום (#ff4f00), כותרות Karantina וטקסט Rubik, פינות ישרות. מקור האמת הוא css/redesign.css. התיאור הכהה שלמטה היסטורי.
 
+> **עדכון 28.12.2026 (ערב):** האתר הוחלף בעולם תלת־ממד (`index.html`, `content.js`, `dash/`). מה שכתוב למטה מתאר את הגרסאות הקודמות.
+
 # Design system (recruiter redesign, 2026-11-18)
 
 Direction "מכאוס לדוח", palette "ירוק עמוק", picked by Uri from 3 hero directions and 6 palettes.

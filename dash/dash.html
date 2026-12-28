@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>דשבורד</title>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/redesign.css">
+<style>
+body{padding:0 0 60px}.page .dash-wrap{padding-top:16px}
+.tree{overflow-x:auto}.tree table{width:100%;border-collapse:collapse;font-size:13px}
+.tree th,.tree td{text-align:right;padding:7px 8px;border-bottom:1px solid #e3e3df;white-space:nowrap}
+.tree .total td{font-weight:700;border-top:2px solid #101010}
+.drill{width:26px;height:26px;border:1.5px solid #101010;background:#fff;font:inherit;cursor:pointer;line-height:1}
+</style>
+</head>
+<body>
+<div class="page" id="page-recruit" style="--accent:#7d5d00"></div>
+<div class="page" id="page-hogwarts" style="--accent:#046f7d"></div>
+<div class="page" id="page-claude" style="--accent:#8f4c00"></div>
+<div class="page" id="page-nasa" style="--accent:#0d7353"></div>
+<div class="page" id="page-olympic" style="--accent:#a83c2d"></div>
+<div class="page" id="page-pubs" style="--accent:#046f7d"></div>
+<div class="page" id="page-research" style="--accent:#a83c2d"></div>
+<script src="js/charts.js"></script><script src="js/shell.js"></script><script src="js/data.js"></script>
+<script src="js/dash-recruit.js"></script><script src="js/dash-hogwarts.js"></script><script src="js/dash-claude.js"></script>
+<script src="js/dash-nasa.js"></script><script src="js/dash-olympic.js"></script><script src="js/dash-research.js"></script>
+<script>
+const ALL={recruit:()=>DashRecruit,hogwarts:()=>DashHogwarts,claude:()=>DashClaude,nasa:()=>DashNasa,olympic:()=>DashOlympic,pubs:()=>DashPubs,research:()=>DashResearch};
+let active=null;
+function route(){
+  const [page,tab]=location.hash.replace(/^#\/?/,'').split(':');
+  if(!ALL[page]){if(parent!==window)parent.postMessage('dash-close','*');else location.replace('../');return}
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
+  active=page;scrollTo(0,0);if(tab)Shell.setPendingTab(tab);ALL[page]().render();
+}
+addEventListener('hashchange',route);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>active&&ALL[active]().render(),200)});
+addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('dash-close','*')});
+route();
+</script>
+</body>
+</html>

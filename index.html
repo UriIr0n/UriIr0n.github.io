@@ -82,7 +82,7 @@ dialog iframe{flex:1;width:100%;border:0}
   .card{margin-top:8px;padding:12px 14px}.card h3{font-size:17px}.card p{font-size:13.5px}
   .nav2{margin-top:10px}.nav2 button{min-height:44px}.list{max-height:24svh}.list button{padding:11px 2px}
   .chips .list{display:flex;overflow-x:auto;margin-bottom:10px}.chips .list button{flex:0 0 auto;width:auto;padding:9px 12px}
-  body:after{content:"";position:fixed;inset:auto 0 0;height:56svh;z-index:1;pointer-events:none;background:linear-gradient(#dfe5ee00,#dfe5eecc 45%,#dfe5ee)}
+  body:after{content:"";position:fixed;inset:auto 0 0;height:56svh;z-index:0;pointer-events:none;background:linear-gradient(#dfe5ee00,#dfe5eecc 45%,#dfe5ee)}
   #dots{bottom:calc(8px + env(safe-area-inset-bottom));width:96vw}#dots button{min-height:44px}
   header b,.nav2 span{white-space:nowrap}
   header{padding:calc(12px + env(safe-area-inset-top)) 4vw 26px;background:linear-gradient(#cfd6e2 45%,#cfd6e200)}
@@ -103,7 +103,7 @@ dialog iframe{flex:1;width:100%;border:0}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <div id="visitor-count" hidden></div>
 <script src="content.js?v=2"></script>
-<script src="js/me.js?v=3"></script>
+<script src="js/me.js?v=4"></script>
 <script src="content.en.js?v=2"></script>
 <script>
 /* ---------- שפה: ?lang=en ---------- */
@@ -336,7 +336,9 @@ DATA.skills.forEach((_,i)=>{const a=i/DATA.skills.length*6.283,o=mesh(cube,i===0
 /* הדמות המצוירת (js/me.js) הולכת איתך מתחנה לתחנה */
 Me.init();
 /* שביל, שלג וסמן */
-const way=new THREE.CatmullRomCurve3(Array.from({length:N*2},(_,i)=>new THREE.Vector3(Math.sin(i*1.4)*2.6,.12,6-i*GAP/2)));
+/* השביל נגמר בתחנת הסיום, אצל השולחן, ולא ממשיך הלאה */
+const END=-(N-1)*GAP+8;
+const way=new THREE.CatmullRomCurve3([...Array.from({length:N*2},(_,i)=>new THREE.Vector3(Math.sin(i*1.4)*2.6,.12,6-i*GAP/2)).filter(p=>p.z>END+6),new THREE.Vector3(0,.12,END)]);
 scene.add(new THREE.Mesh(new THREE.TubeGeometry(way,500,.04,6),new THREE.MeshBasicMaterial({color:0xff8a50,transparent:true,opacity:.55})));
 const runners=Array.from({length:46},(_,i)=>{const o=new THREE.Mesh(orb,new THREE.MeshBasicMaterial({color:0xff6a2b}));scene.add(o);return{o,s:i/46}});
 const SN=REDUCED?0:(LITE?220:1800),sp=new Float32Array(SN*3);
@@ -403,7 +405,7 @@ function fit(wide){
   const d=Math.max(b[2]/(tan*cam.aspect*fw),b[3]/(tan*fh))*1.06+1.5;
   return{x:b[0],y:b[1],d,ox:W/2-(free[0]+free[2])/2,oy:H/2-(free[1]+free[3])/2,free,floor,man};
 }
-const clamp=x=>Math.max(0,Math.min(1,x));
+const clamp=x=>Math.max(0,Math.min(1,x))||0; /* ||0: חלון בגובה אפס נותן 0/0 ותוקע את המצלמה */
 function frame(t){
   /* מחשב שלא עומד בקצב מקבל תמונה מעט פחות חדה, ואז היא חלקה */
   if(prev&&t-prev<200)slow+=(t-prev-slow)*.05;prev=t;
@@ -448,7 +450,7 @@ function frame(t){
    const to=wide?{x:end?f[0]+fw*.5:f[0]+fw*(far?.86:.14),y:H-(end?84:70),h:end?H*.66:want.man}
                 :{x:end?W/2:W*(far?.83:.17),y:want.floor,h:end?(want.floor-70)*.8:want.man};
    to.mid=(f[0]+f[2])/2;
-   Me.update(steps/60,t,to,{station:here,still:REDUCED,pose:{intro:'hello',dash:'point',ctrl:'mag',cert:'medal',contact:'wave'}[key]});}
+   Me.update(steps/60,t,to,{station:here,still:REDUCED,pose:{intro:'hello',dash:'point',ctrl:'mag',cert:'medal',brain:'work',contact:'desk'}[key]});}
   sun.position.set(8,16,z+6);sun.target.position.set(0,0,z);
   /* הכיפה מתחילה כמעט בנויה, ומתפרקת כשיוצאים */
   const built=REDUCED?clamp(cur*2.4):Math.max(0,1-(t-born)/1.1)**2*.22+clamp(cur*2.4);

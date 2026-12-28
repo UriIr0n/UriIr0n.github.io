@@ -1,32 +1,43 @@
 /* הדמות: ציורים בפריימים (assets/me.webp, רשת 5x4) על שכבה מעל העולם.
    במעבר לתחנה הבאה היא הולכת פנימה עם הגב, בחזרה היא הולכת אל הצופה, ובמעבר הצידה הולכת מהצד.
-   כשהיא עומדת היא מקבלת תנוחה לפי התחנה, ומדי פעם שותה קפה או מנופפת. */
+   כשהיא עומדת היא מקבלת תנוחה לפי התחנה, ומדי פעם שותה קפה, מנופפת או יושבת למחשב.
+   בתחנת הסיום ובתחנת "המוח" היא יושבת למחשב (assets/me-desk.webp). */
 const Me = (() => {
   const COLS = 5, ROWS = 4, RATIO = 420 / 690, TURN = .11, DEPTH = 1.3;
   /* מספרי התאים בגיליון. הפנים בהליכה מהצד שמאלה, וההצבעה ימינה */
   const STAND = 0, WAVE_BODY = 1, HAND = 2, QUARTER = 3, SIDE = 4, FRONT = 8, BACK = 12;
   const POSE = { point: 16, mag: 17, medal: 18, coffee: 19 };
-  const css = `#me{position:fixed;left:0;top:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .3s}
+  const css = `#me{position:fixed;left:0;top:0;z-index:1;pointer-events:none;opacity:0}
 #me i{position:absolute;inset:0;background:url(assets/me.webp) 0 0/${COLS * 100}% ${ROWS * 100}% no-repeat}
 #me i+i{transform-origin:17.1% 34.8%}
-#me:before{content:"";position:absolute;left:22%;right:22%;bottom:-.6%;height:3.5%;border-radius:50%;background:radial-gradient(#3c456066,#3c456000 70%)}`;
+#me:before{content:"";position:absolute;left:22%;right:22%;bottom:-.6%;height:3.5%;border-radius:50%;background:radial-gradient(#3c456066,#3c456000 70%)}
+/* ליד המחשב: הציור, שתי כפות הידיים שזזות בהקלדה, והכדור שמאיר */
+#me .desk{position:absolute;inset:0;display:none;background:url(assets/me-desk.webp) 0 0/100% 100% no-repeat}
+#me.sit>i{display:none}#me.sit .desk{display:block}
+#me.sit:before{left:6%;right:2%}
+#me .desk b{position:absolute;inset:0;background:inherit}
+#me .desk b:nth-child(1){clip-path:polygon(29.2% 42.4%,34% 40.5%,40.9% 41.8%,42.2% 44.1%,39.7% 47.1%,34% 47.4%,29.5% 45.8%)}
+#me .desk b:nth-child(2){clip-path:polygon(40.2% 45%,45.4% 42.1%,52.8% 42.1%,57.2% 45%,55.2% 47.4%,46.3% 49%,41.4% 48.2%)}
+#me .desk s{position:absolute;left:24%;top:20.8%;width:20%;height:16%;border-radius:50%;background:radial-gradient(#ffb04d88,#ffb04d00 65%)}`;
 
-  let el, body, hand, x = null, y = 0, h = 0, dist = 0, turning = 0, dir = 1, walking = false, goal = 0, speed = 0,
+  let el, body, hand, keys, orb, sitting = false, x = null, y = 0, h = 0, dist = 0, turning = 0, dir = 1, walking = false, goal = 0, speed = 0,
     step = null, depth = 0, deep = 0, idle = 0;
 
   function init() {
     document.head.appendChild(document.createElement('style')).textContent = css;
     el = document.createElement('div'); el.id = 'me'; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<i></i><i></i>';
+    el.innerHTML = '<i></i><i></i><div class="desk"><b></b><b></b><s></s></div>';
     document.body.appendChild(el);
     [body, hand] = el.children;
+    const desk = el.lastChild; keys = [...desk.querySelectorAll('b')]; orb = desk.querySelector('s');
+    new Image().src = 'assets/me-desk.webp';
     const img = new Image(); img.onload = () => el.style.opacity = 1; img.src = 'assets/me.webp';
   }
 
   const show = (node, cell) => node.style.backgroundPosition = `${cell % COLS / (COLS - 1) * 100}% ${Math.floor(cell / COLS) / (ROWS - 1) * 100}%`;
 
   /* to: {x: מרכז, y: קו הרגליים, h: גובה, mid: מרכז התצוגה של התחנה} בפיקסלים. dt ו-t בשניות.
-     station: מספר התחנה. pose: 'point' | 'mag' | 'medal' | 'wave' | 'hello' | null */
+     station: מספר התחנה. pose: 'point' | 'mag' | 'medal' | 'desk' (מנופף ואז יושב) | 'work' (יושב) | 'hello' | null */
   function update(dt, t, to, { station, pose, still }) {
     if (x === null || still) { x = to.x; y = to.y; h = to.h; }
     if (step === null) step = station;
@@ -48,7 +59,7 @@ const Me = (() => {
     walking = moving;
     turning -= dt;
 
-    let cell = STAND, waving = false, size = 1, flip = 1;
+    let cell = STAND, waving = false, size = 1, flip = 1, sit = false;
     if (depth > 0 && !walking) {
       depth -= dt;
       const p = 1 - Math.max(0, depth) / DEPTH;
@@ -59,16 +70,25 @@ const Me = (() => {
     else if (walking) { cell = SIDE + Math.floor(dist / (h * .2)) % 4; flip = dir > 0 ? -1 : 1; idle = 0; } // פריים לפי המרחק, כדי שהרגליים לא יחליקו
     else {
       idle += dt;
-      const beat = idle % 12;
-      if (pose === 'wave' || (pose === 'hello' && idle < 3)) waving = true;
+      const beat = idle % 26;
+      if (pose === 'desk') { if (idle < 3) waving = true; else sit = true; }
+      else if (pose === 'work') sit = still || idle > 1.6;
+      else if (pose === 'hello' && idle < 3) waving = true;
       else if (pose in POSE) { cell = POSE[pose]; if (pose === 'point' && to.mid < x) flip = -1; }
       else if (!still && beat > 4 && beat < 7.5) cell = POSE.coffee;
-      else if (!still && beat > 9.5 && beat < 11) waving = true;
+      else if (!still && beat > 10 && beat < 11.8) waving = true;
+      else if (!still && beat > 15 && beat < 22) sit = true; // מוצא זמן לשבת ולהקליד
     }
+    if (sit !== sitting) { sitting = sit; el.classList.toggle('sit', sit); }
     show(body, waving ? WAVE_BODY : cell);
     hand.style.display = waving ? '' : 'none';
     if (waving) { show(hand, HAND); hand.style.transform = `rotate(${still ? 0 : Math.sin(t * 7) * 8}deg)`; }
-    const tall = h * size, w = tall * RATIO, breathe = walking || still ? 1 : 1 + Math.sin(t * 2) * .004;
+    if (sit) {
+      keys.forEach((k, i) => k.style.transform = `translateY(${still ? 0 : Math.max(0, Math.sin(t * 17 + i * 3)) * -h * .006}px)`);
+      orb.style.opacity = still ? .6 : .55 + Math.sin(t * 3) * .45;
+      size = .84; flip = 1;  // גובה הציור ביושב ביחס לעומד
+    }
+    const tall = h * size, w = tall * (sit ? 614 / 753 : RATIO), breathe = walking || still ? 1 : 1 + Math.sin(t * 2) * .004;
     el.style.width = `${w}px`; el.style.height = `${tall}px`;
     el.style.transform = `translate(${x - w / 2}px,${y - tall}px) scale(${flip},${breathe})`;
   }

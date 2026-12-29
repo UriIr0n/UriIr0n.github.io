@@ -8,6 +8,15 @@
         "value": "arial",
         "createdAt": "2026-12-29T11:36:27.574Z",
         "reason": "Claude: CV page uses a system font on purpose so applicant-tracking parsers and the printed PDF read it reliably (resume-architecture rule)"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "cv/index.html"
+        ],
+        "createdAt": "2026-12-29T12:48:39.379Z",
+        "reason": "Claude checked: false positive, dark body text sits on the white main card, not on the dark page background; nav links set their own colors"
       }
     ]
   }

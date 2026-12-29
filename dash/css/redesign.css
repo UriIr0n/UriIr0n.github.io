@@ -165,7 +165,7 @@ h1, h2, h3 { text-wrap: balance; }
 #page-home .acts button.yes { color: var(--ink); }
 #page-home .acts button:hover, #page-home .faults button[aria-pressed="true"] { color: var(--ink); }
 .dash-head .title-box h1 { font-size: clamp(34px, 4.4vw, 52px); }
-.dash-head .badge { color: #6e4b00; border-color: #c9a24a; }
+.dash-head .badge { color: #ffd27a; border-color: #8a6d2e; background: #2a2440; }
 #page-about .process-step .num { color: var(--hot-ink); }
 
 /* הטולטיפ נשאר כהה גם בעיצוב הבהיר, ולכן הטקסט שלו בהיר במפורש ולא לפי --ink */

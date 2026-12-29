@@ -4,7 +4,7 @@
    ===================================================================== */
 const Charts = (() => {
   const NS = 'http://www.w3.org/2000/svg';
-  const INK = { p: '#101010', s: '#33322f', m: '#62605b', grid: '#dededb', axis: '#b9b8b3', surface: '#ffffff' };
+  const INK = { p: '#eef2ff', s: '#c8d0ee', m: '#9aa6d0', grid: '#26316a', axis: '#4a5796', surface: '#131b44' };
 
   const fmt = (n, d = 0) => (n == null || isNaN(n)) ? '-' :
     Number(n).toLocaleString(_t('he-IL', 'en-US'), { maximumFractionDigits: d, minimumFractionDigits: 0 });

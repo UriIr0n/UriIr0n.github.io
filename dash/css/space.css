@@ -1,0 +1,17 @@
+/* הדשבורדים בעיצוב של האתר: חלל כהה, טקסט בהיר, כתום אחד. נטען אחרון ודורס את redesign.css */
+:root {
+  --paper: #0b1130; --page: #0b1130; --surface: #131b44; --surface-2: #1c2658;
+  --ink: #eef2ff; --ink-2: #c8d0ee; --ink-3: #9aa6d0; --dim: #9aa6d0; --grid: #26316a;
+  --hairline: rgba(159,182,255,.18); --hairline-2: rgba(159,182,255,.36);
+  --hot: #ff6a2b; --hot-ink: #ff9a5c; --s1: #b98a00; --critical: #ff8a7a; --good: #4fd08c; --ok: #4fd08c;
+  --display: "Rubik", sans-serif;
+}
+html { background: var(--page); color-scheme: dark; }
+#page-recruit { --accent: #e0b040 !important; } #page-hogwarts, #page-pubs { --accent: #3cc0d0 !important; }
+#page-claude { --accent: #f0a050 !important; } #page-nasa { --accent: #3cc79a !important; }
+#page-olympic, #page-research { --accent: #f08070 !important; }
+.dash-head .title-box h1 { font-weight: 900; font-size: clamp(22px, 3vw, 36px); line-height: 1.1; }
+.viz-tip, .copy-toast { background: #05081a; border: 1px solid var(--hairline-2); }
+.pill.ok { color: #5fdc9c; } .pill.warn { color: #ffc65c; } .pill.bad { color: #ff9a8c; }
+.tree th, .tree td { border-color: var(--hairline); } .tree .total td { border-color: var(--hairline-2); }
+.drill { background: var(--surface-2); color: var(--ink); border-color: var(--hairline-2); }

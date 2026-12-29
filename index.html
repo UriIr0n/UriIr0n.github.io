@@ -64,11 +64,17 @@ h1{font-size:clamp(46px,6.4vw,96px)}h2{font-size:clamp(30px,3.6vw,50px)}
 #dots button{background:none;border:0;color:#dfe4ee;white-space:nowrap;padding:7px 13px;font-size:13px}
 #dots button[aria-current=true]{background:#ff6a2b;color:#111723;font-weight:700}
 #tag{position:fixed;z-index:3;transform:translate(-50%,-100%);background:#111723;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
-dialog{margin:0;padding:0;border:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;background:#fff}
-dialog[open]{display:flex;flex-direction:column;animation:in .35s ease-out}
-@keyframes in{from{opacity:0;transform:scale(.9)}}
-dialog button{align-self:flex-start;margin:8px 12px;background:#111723;color:#fff;border:0;padding:10px 20px}
-dialog iframe{flex:1;width:100%;border:0}
+/* דשבורד: חלון שנפתח מתוך המסך שנבחר, והחלל נשאר סביבו */
+dialog{margin:auto;padding:0;border:1px solid #6f86d8;border-radius:12px;overflow:hidden;width:min(1200px,86vw);max-width:none;height:84vh;height:84dvh;max-height:none;background:#0b1130;box-shadow:0 16px 50px #0009}
+dialog[open]{display:flex;flex-direction:column;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+dialog::backdrop{background:#05081a59;animation:dim .45s ease-out}
+@keyframes in{from{opacity:0;transform:scale(.14)}}@keyframes dim{from{opacity:0}}
+#dlg .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;background:#131b44;border-bottom:1px solid #2a3677;color:#eef2ff;font-size:15px}
+[dir=rtl] #dlg .bar{padding:10px 16px 10px 10px}
+#dlg .bar b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dlg button{flex:none;background:#ff6a2b;color:#111723;border:0;font-weight:700;font-size:14px;padding:9px 16px}
+dialog iframe{flex:1;width:100%;border:0;background:#0b1130;color-scheme:dark}
+@media(max-width:800px){dialog{width:calc(100vw - 12px);height:calc(100dvh - 12px)}}
 @media(max-width:800px){
   .box{align-items:flex-end;padding:0 4vw calc(68px + env(safe-area-inset-bottom))}
   #tag{display:none}
@@ -106,28 +112,27 @@ header a{background:#f6f8fb;color:#111723}header button{color:#eef2ff;border-col
 <main id="m"></main>
 <div id="tag"></div>
 <nav id="dots" aria-label="תחנות"></nav>
-<dialog id="dlg"><button type="button">✕ חזרה לעולם</button><iframe title="דשבורד אינטראקטיבי"></iframe></dialog>
+<dialog id="dlg" aria-labelledby="dlgt"><div class="bar"><b id="dlgt"></b><button type="button">✕ סגירה</button></div><iframe title="דשבורד אינטראקטיבי"></iframe></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <div id="visitor-count" hidden></div>
 <script src="js/icons.js?v=1"></script>
-<script src="content.js?v=3"></script>
+<script src="content.js?v=4"></script>
 <script src="js/me.js?v=8"></script>
 <script src="js/sky.js?v=2"></script>
-<script src="js/cards.js?v=3"></script>
-<script src="content.en.js?v=3"></script>
+<script src="js/cards.js?v=4"></script>
+<script src="content.en.js?v=4"></script>
 <script>
 /* ---------- שפה: ?lang=en ---------- */
 const EN=new URLSearchParams(location.search).get('lang')==='en',_t=(he,en)=>EN?en:he;
 if(EN){Object.assign(DATA,DATA_EN);document.documentElement.lang='en';document.documentElement.dir='ltr';document.title=DATA.name+' | '+DATA.title;
   brand.textContent=DATA.name;snd.textContent='Sound';cv.textContent='CV';dots.setAttribute('aria-label','Stations');
-  dlg.querySelector('button').textContent='✕ Back to the world';dlg.querySelector('iframe').title='Interactive dashboard'}
+  dlg.querySelector('button').textContent='✕ Close';dlg.querySelector('iframe').title='Interactive dashboard'}
 lng.textContent=EN?'עברית':'English';
 lng.onclick=()=>{const u=new URL(location.href);EN?u.searchParams.delete('lang'):u.searchParams.set('lang','en');u.hash='';location.href=u};
 
 /* ---------- תוכן: סדר התחנות ---------- */
 const SEC=[
   {key:'intro',nav:_t('פתיחה','Start')},
-  {key:'exp',nav:_t('ניסיון','Experience'),h:_t('ניסיון ולימודים','Experience and studies'),items:[...DATA.exp,...DATA.edu]},
   {key:'dash',nav:_t('דשבורדים','Dashboards'),h:_t('דשבורדים','Dashboards'),lead:_t('פותחים מסך, לוחצים על גרף והכול מסתנן. הנתונים בדיוניים.','Open a screen, click a chart and everything filters. All data is invented.'),items:DATA.dash},
   {key:'proj',nav:_t('סוכנים','Agents'),h:_t('סוכנים וצ\'אטבוטים','Agents and chatbots'),items:DATA.proj},
   {key:'brain',nav:_t('עבודה עם AI','Working with AI'),h:_t('איך אני עובד עם\u00a0AI','How I work with AI'),lead:_t('המערכת שבניתי סביב Claude, עוזר ה-AI שאני עובד איתו: מה הוא זוכר, מה אסור לו ומי בודק אותו.','What I built around Claude, the AI assistant I work with: what it remembers, what it may not do and who checks it.'),items:DATA.brain},
@@ -142,7 +147,7 @@ const at=k=>SEC.findIndex(s=>s.key===k);
 const links=Icons.row(DATA.contact);
 const INUSE=[...DATA.proj,...DATA.tools,...DATA.ctrl].filter(x=>x.when===_t('בשימוש','In use')).length;
 const intro=`<h1>${DATA.name}</h1><p class="role" dir="ltr" style="text-align:${_t('right','left')}">${DATA.title}</p>
-<p class="lead">${_t('אני בונה באוניברסיטת אריאל דשבורדים, אוטומציות וסוכני AI. פתוח לתפקיד הבא באזור המרכז.','I build dashboards, automations and AI agents at Ariel University. Open to my next role in central Israel.')}</p>
+<p class="lead">${_t('מהנדס תעשייה וניהול. כיום באוניברסיטת אריאל, בונה דשבורדים, אוטומציות וסוכני AI. פתוח לתפקיד הבא באזור המרכז.','Industrial engineer. Currently at Ariel University, building dashboards, automations and AI agents. Open to my next role in central Israel.')}</p>
 <div class="proof"><div><b>4</b>${_t('שעות עבודה ידנית פחות בשבוע','hours less manual work a week')}</div><div><b>${DATA.dash.length}</b>${_t('דשבורדים שבניתי בעבודה','dashboards I built at work')}</div><div><b>${INUSE}</b>${_t('אוטומציות וכלים בשימוש','automations and tools in use')}</div></div>
 <div class="cta"><button type="button" data-go="contact">${_t('צרו קשר','Contact me')}</button><button type="button" data-go="dash">${_t('לדשבורדים','See dashboards')}</button></div>${links}`;
 m.innerHTML=SEC.map((s,i)=>`<section><div class="box"><div class="in">${
@@ -244,16 +249,14 @@ function card(key,j,item,pos,w=2.4,h=1.65){
 /* רשת: ממלאת מימין לשמאל, מלמעלה למטה */
 const grid=(i,n,cols,dx,dy,top)=>{const r=Math.floor(i/cols),inRow=Math.min(cols,n-r*cols),c=i%cols;return[((inRow-1)/2-c)*dx,top-r*dy,(r%2)*-.3]};
 
-/* ניסיון: שלושה תפקידים למעלה, לימודים מתחתיהם */
-[...DATA.exp,...DATA.edu].forEach((it,j,all)=>card('exp',j,it,grid(j,all.length,3,2.75,2.1,4.3),2.55,1.9));
 /* דשבורדים: חמישה מסכים קדמיים והשאר מאחור. בטלפון שורה אחת, ורואים מסך אחד בכל פעם */
 const TL=new THREE.TextureLoader(),screens=[];
 DATA.dash.forEach((d,i)=>{const front=i<5,k=front?i:i-5,a=front?(2-k)*.5:(.5-k)*.6,g=new THREE.Group(),
   y=front?[2.3,2.9,3.3,2.9,2.3][k]:6,rad=front?6.6:9.5;
   g.userData.wide={p:new THREE.Vector3(Math.sin(a)*rad,y,-Math.cos(a)*rad+4.5),ry:-a*.85};S('dash').add(g);
   const bezel=edged(cube,PANEL,[0,0,0],g);bezel.scale.set(3.08,1.94,.14);
-  const tx=TL.load(`img/${d.id}.jpg`);tx.anisotropy=8;
-  const p=new THREE.Mesh(new THREE.PlaneGeometry(2.98,1.84),new THREE.MeshBasicMaterial({map:tx,color:0xdde3f4,toneMapped:false,fog:false}));p.position.z=.08;g.add(p);
+  const tx=TL.load(`img/${d.id}.jpg?v=2`);tx.anisotropy=8;
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(2.98,1.84),new THREE.MeshBasicMaterial({map:tx,toneMapped:false,fog:false}));p.position.z=.08;g.add(p);
   screens[i]=g;target('dash',i,g,1.4)});
 /* סוכנים: ארבעה מסכים */
 DATA.proj.forEach((it,j)=>card('proj',j,it,grid(j,4,2,3.15,2.25,4.3),2.95,2.03));
@@ -282,7 +285,7 @@ lobe(6000*Q,1.75,-1.3,0,1.15,.72,1.05,15,['#ff9a6a','#ffc08a'],.55);
 [[-2.5,.5],[-1.5,1.75],[0,2.15],[1.6,1.8],[2.7,.6],[-1.9,-.55],[-.45,.45],[1.15,.35]].forEach(([x,y],i)=>{
   const o=mesh(new THREE.SphereGeometry(.15,16,12),i<6?WHITE:ACCENT,[x,y,1.55],brain);ring(.3,o);target('brain',i,o,.6)});
 /* כלים, בקרות ואישי */
-['tools','ctrl','apps'].forEach(k=>DATA[k].forEach((it,j)=>card(k,j,it,grid(j,DATA[k].length,3,2.55,1.85,5.1))));
+['tools','ctrl','apps'].forEach(k=>DATA[k].forEach((it,j)=>card(k,j,it,grid(j,DATA[k].length,DATA[k].length>9?4:3,2.55,1.85,5.1))));
 /* תעודה: נייר בהיר, מסגרת כפולה, שם הקורס, הגוף והתאריך וחותם קטן */
 function certFace(c){
   const k=LITE?.7:1,cv=document.createElement('canvas');cv.width=880*k;cv.height=640*k;const g=cv.getContext('2d'),t=new THREE.CanvasTexture(cv);t.anisotropy=8;g.scale(k,k);
@@ -313,15 +316,16 @@ const way=new THREE.CatmullRomCurve3(flatWay.getSpacedPoints(N*14).map(p=>new TH
 scene.add(new THREE.Mesh(new THREE.TubeGeometry(way,500,.055,6),new THREE.MeshBasicMaterial({color:0xff9a5c,fog:false})));
 const runners=Array.from({length:46},(_,i)=>{const o=new THREE.Mesh(orb,new THREE.MeshBasicMaterial({color:0xff6a2b}));scene.add(o);return{o,s:i/46}});
 Sky.init(scene,ratio,LITE);
-/* ---------- כניסה לדשבורד: המצלמה טסה לתוך המסך ---------- */
-let fly=null;const FLY=650;
+/* ---------- כניסה לדשבורד: החלון גדל מתוך המסך שנבחר ---------- */
 function zoom(j){
-  const id=DATA.dash[j].id;if(!id||fly)return;chime(330,.6);
-  const open=()=>{dlg.querySelector('iframe').src=`dash/dash.html${EN?'?lang=en&v=3':'?v=3'}#/${id}`;dlg.showModal();fly=null};
-  if(REDUCED){open();return}
-  const g=screens[j],to=new THREE.Vector3(0,0,1.9),look=new THREE.Vector3();g.localToWorld(to);g.getWorldPosition(look);
-  fly={t0:performance.now(),from:cam.position.clone(),to,look};setTimeout(open,FLY);
+  const d=DATA.dash[j];if(!d.id||dlg.open)return;chime(330,.6);
+  const p=screens[j].getWorldPosition(new THREE.Vector3()).project(cam),x=(p.x+1)/2*innerWidth,y=(1-p.y)/2*innerHeight;
+  dlgt.textContent=d.t;dlg.querySelector('iframe').src=`dash/dash.html${EN?'?lang=en&v=4':'?v=4'}#/${d.id}`;dlg.showModal();
+  const w=dlg.offsetWidth,h=dlg.offsetHeight;
+  dlg.style.transformOrigin=`${x-(innerWidth-w)/2}px ${y-(innerHeight-h)/2}px`;
 }
+/* לחיצה מחוץ לחלון סוגרת אותו */
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.querySelector('button').onclick=()=>dlg.close();
 addEventListener('message',e=>{if(e.data==='dash-close'&&e.source===dlg.querySelector('iframe').contentWindow)dlg.close()});
 
@@ -344,7 +348,7 @@ let last=null,slow=16,count=0,prev=0;
 /* המצלמה מתאימה כל תחנה לשטח הפנוי שליד הטקסט, כדי ששום דבר לא ייחתך או יוסתר.
    לכל תחנה: מרכז (x,y) וחצי רוחב וגובה של מה שצריך להיכנס. */
 const BOX={intro:[0,2.4,4.4,2.5],exp:[0,3.25,4.3,2.4],dash:[0,3.6,7.2,3.5],proj:[0,3.2,3.3,2.4],brain:[0,2.9,3.7,2.85],
-  tools:[0,3.25,4,2.9],ctrl:[0,3.25,4,2.9],apps:[0,3.25,4,2.9],cert:[0,3,3.1,2.4],skills:[0,3.25,4,2.9],contact:[0,2.9,2.4,2.9]};
+  tools:[0,3.25,5.3,2.9],ctrl:[0,3.25,4,2.9],apps:[0,3.25,4,2.9],cert:[0,3,3.1,2.4],skills:[0,3.25,4,2.9],contact:[0,2.9,2.4,2.9]};
 const WALL=[0,3,2.05,1.55],NARROW={dash:[0,2.2,1.8,2.15],intro:[0,2.4,4.1,2.4],exp:WALL,proj:WALL,tools:WALL,ctrl:WALL,apps:WALL,cert:WALL,skills:WALL};
 let view=null;
 function fit(wide){
@@ -401,9 +405,7 @@ function frame(t){
   const ease=REDUCED?1:blend(.12);for(const k of ['x','y','d','ox','oy'])view[k]+=(want[k]-view[k])*ease;
   scene.fog.near=view.d+7;scene.fog.far=view.d+42;
   const W=c.clientWidth,H=c.clientHeight;
-  if(fly){let k=clamp((performance.now()-fly.t0)/FLY);k*=k;cam.position.lerpVectors(fly.from,fly.to,k);cam.lookAt(fly.look);
-    cam.setViewOffset(W,H,view.ox*(1-k),view.oy*(1-k),W,H)}
-  else{const lift=wide?.17:.24;
+  {const lift=wide?.17:.24;
     cam.position.set(view.x+(REDUCED?0:mx*2)+arc*3,view.y+view.d*lift-(REDUCED?0:my*1.2)+arc*3,z+view.d);cam.lookAt(view.x,view.y,z);
     cam.setViewOffset(W,H,view.ox,view.oy,W,H)}
   /* הדמות: כל שתי תחנות היא עוברת לצד השני של השטח הפנוי (הליכה מהצד), ובשאר המעברים הולכת לעומק */
@@ -418,12 +420,12 @@ function frame(t){
   runners.forEach(r=>{way.getPointAt((r.s+mt*.012)%1,r.o.position);r.o.position.y+=.08});
   brain.rotation.y=Math.sin(mt*.25)*.28;
   Sky.update(mt,z);
-  const over=px>=0&&!fly&&under(px,py);c.style.cursor=over?'pointer':'';
+  const over=px>=0&&under(px,py);c.style.cursor=over?'pointer':'';
   targets.forEach(list=>list.forEach(o=>{const on=o===tg,c2=cards.find(q=>q.g===o.o),k=(on?1.07:(o===over?1.04:1))*(c2&&c2.scale||1);o.edges.forEach(m=>m.color.setHex(on?0xff8a50:LINE));o.o.scale.x+=(o.base.x*k-o.o.scale.x)*.15;o.o.scale.y+=(o.base.y*k-o.o.scale.y)*.15;o.o.scale.z+=(o.base.z*k-o.o.scale.z)*.15}));
   cam.updateMatrixWorld();scene.updateMatrixWorld();
   const settled=Math.abs(cur-here)<.12;
   const label=SEC[here].key==='brain'&&(over||(settled&&tg));
-  if(label&&!fly){label.o.getWorldPosition(v);v.y+=label.top;v.project(cam);tag.textContent=SEC[label.s].items[label.j].t;
+  if(label){label.o.getWorldPosition(v);v.y+=label.top;v.project(cam);tag.textContent=SEC[label.s].items[label.j].t;
     const tx=(v.x+1)/2*c.clientWidth,ty=(1-v.y)/2*c.clientHeight-8;tag.style.left=tx+'px';tag.style.top=ty+'px';tag.style.opacity=Math.abs(v.x)<.9&&ty>90?1:0}
   else tag.style.opacity=0;
   R.render(scene,cam);
@@ -433,7 +435,7 @@ requestAnimationFrame(frame);
 
 /* קישורים ישנים מהאתר הקודם (#/recruit וכו') */
 (()=>{const h=location.hash.replace(/^#\/?/,'').split(/[:#]/)[0];if(!h)return;
-  const j=DATA.dash.findIndex(d=>d.id===h),sec={projects:'dash',systems:'proj',tools:'tools',about:'exp'}[h];
+  const j=DATA.dash.findIndex(d=>d.id===h),sec={projects:'dash',systems:'proj',tools:'tools'}[h];
   if(j>=0){go(at('dash'));pick(at('dash'),j);zoom(j)}else if(sec)go(at(sec))})();
 </script>
 <script src="js/visitors.js"></script>

@@ -37,7 +37,8 @@ const DATA_EN = {
     P('Updating who reviews whom', 'Splits the list by department, drafts the emails, merges the replies and checks for errors.', ['Excel', 'Automation'], { when: 'On request' }),
     P('Clearing pension fund debts', 'Finds debts that were already settled and marks them, so nobody handles them again.', ['Python'], { when: 'On request' }),
     P('Industry readiness survey', 'An anonymous questionnaire for graduates and a password-protected findings dashboard.', ['Apps'], { when: 'Finished' }),
-    P('Employee training system', 'Course catalogue, sign-up with limited seats, attendance and feedback. Runs on invented data.', ['Apps'], { when: 'Prototype' })
+    P('Employee training system', 'Course catalogue, sign-up with limited seats, attendance and feedback. Runs on invented data.', ['Apps'], { when: 'Prototype' }),
+    P('App for safety inspections', 'Works offline, syncs between phones and produces a PDF report. Built for a client.', ['Apps'], { when: 'For a client' })
   ],
   ctrl: [
     P('Attendance control', 'Takes the report of attendance corrections and produces a monthly file of exceptions.', ['Excel', 'Automation'], { when: 'In use' }),
@@ -49,7 +50,6 @@ const DATA_EN = {
     P('Irregular positions tracking', 'Finds duplicate positions and job percentages that do not match the position.', ['Excel'], { when: 'In use' })
   ],
   apps: [
-    P('App for safety inspections', 'Works offline, syncs between phones and produces a PDF report. Built for a client.', ['Apps'], { when: 'Personal' }),
     P('Regesh: day centre management', 'Instructors log activity from their phone and the manager sees reports.', ['Apps', 'Python'], { when: 'Personal' }),
     P('Automation that proposes its own fix', 'When something breaks, an agent prepares a fix and waits for approval.', ['Agents & LLM', 'Automation'], { when: 'Personal' }),
     P('Agents for job search', 'They scan openings, check the fit and review the resume. A person does the applying.', ['Agents & LLM', 'Automation'], { when: 'Personal' }),

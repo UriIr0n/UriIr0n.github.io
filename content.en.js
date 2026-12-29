@@ -4,40 +4,40 @@ const DATA_EN = {
   title: 'Data & AI Automation Analyst',
   lead: 'I build agents, automations and dashboards, and decide what the code does, what the model does and what stays with a person.',
   dash: [
-    P('Recruiting situation room', 'How many positions are open, what opened and closed, and which to handle first. Updated twice a month.', ['Power BI', 'Power Query', 'DAX'], { id: 'recruit', k: '2', kl: 'updates a month' }),
-    P('Absences: department profile', 'Each manager sees their own department against the organisation, and only what they are allowed to see.', ['Power BI', 'DAX'], { id: 'hogwarts', k: 'RLS', kl: 'access per manager' }),
-    P('Registration status: period comparison', 'A four-hour weekly manual report that became fully automatic.', ['Power BI', 'Python'], { id: 'claude', k: '4 h', kl: 'saved a week' }),
-    P('Senior staff breakdown', 'A live organisation tree: positions, gaps and budget over the years.', ['Power BI', 'DAX'], { id: 'nasa', k: '60+', kl: 'calculated measures' }),
-    P('Employee profile', 'Age, seniority and gender on one screen, and every chart filters the others.', ['Power BI', 'DAX'], { id: 'olympic', k: '3', kl: 'traits on one screen' }),
+    P('Recruiting at a glance', 'How many positions are open, what opened and closed, and which one to handle first. Updated twice a month.', ['Power BI', 'Power Query', 'DAX'], { id: 'recruit', k: '2', kl: 'updates a month' }),
+    P('Absences by department', 'Each manager sees their own department compared with the whole organisation, and only what they are allowed to see.', ['Power BI', 'DAX'], { id: 'hogwarts', k: 'RLS', kl: 'access per manager' }),
+    P('Registration status: period comparison', 'A report that took four hours a week by hand now updates itself.', ['Power BI', 'Python'], { id: 'claude', k: '4 h', kl: 'saved a week' }),
+    P('Senior staff breakdown', 'An organisation tree you can open branch by branch: positions, gaps and how the budget changed.', ['Power BI', 'DAX'], { id: 'nasa', k: '60+', kl: 'calculated measures' }),
+    P('Employee profile', 'Age, seniority and gender on one screen. Click one chart and the others filter with it.', ['Power BI', 'DAX'], { id: 'olympic', k: '3', kl: 'traits on one screen' }),
     P('Publication output', 'Five years of publications by institution, faculty and department, with journal ranking.', ['Power BI', 'DAX'], { id: 'pubs', when: 'In use' }),
     P('Research budgets', 'Budget and number of studies by year, faculty and funder.', ['Power BI'], { id: 'research', when: 'In use' })
   ],
   proj: [
-    P('A chatbot that answers from procedures', 'Answers employees only from approved sources. When there is no answer, it sends them to a person. Tested against made-up answers and malicious instructions.', ['Agents & LLM', 'Python', 'Security'], { when: 'In pilot' }),
+    P('A chatbot that answers from procedures', 'Answers employees only from approved sources. When there is no answer, it sends them to a person. I tested that it does not invent answers or obey instructions meant to trick it.', ['Agents & LLM', 'Python', 'Security'], { when: 'In pilot' }),
     P('The librarian: points you to the right tool', 'An employee writes what they need and the agent points to a tool, guide or procedure. Built by a team of three.', ['Agents & LLM', 'Security'], { when: 'In progress' }),
-    P('Research grant call screening', 'Produces a screening report and an executive summary. Checking proposals against fund rules is in development.', ['Agents & LLM', 'Python'], { when: 'In use' }),
+    P('Research grant call screening', 'Reads research grant calls and produces a screening report and an executive summary. Checking proposals against fund rules is still in development.', ['Agents & LLM', 'Python'], { when: 'In use' }),
     P('An agent that checks supplier prices', 'Compares every catalogue item with the market price and flags gaps and duplicates.', ['Agents & LLM', 'Python'], { when: 'In progress' })
   ],
   brain: [
     P('The brain: rules and memory', 'Layers of instructions and memory, so Claude knows the project, my preferences and past decisions without being told again.', ['Agents & LLM'], { when: 'Used daily' }),
     P('Learns from mistakes', 'Every mistake is written down with the habit that prevents it. A mistake that repeats becomes a rule.', ['Agents & LLM'], { when: 'Used daily' }),
-    P('Skills for repeating work', 'Repeating processes are written once as a skill: research, resumes, reviews, summaries.', ['Agents & LLM'], { when: 'Used daily' }),
-    P('Automatic gatekeepers', 'They stop a commit from the wrong account and data files about to enter the code.', ['Security', 'Automation'], { when: 'Used daily' }),
-    P('Helper agents and review', 'Large work is split between agents, each with a model that fits the task, and reviewed before delivery.', ['Agents & LLM', 'Security'], { when: 'Used daily' }),
+    P('Ready instructions for repeat work', 'Work that repeats, such as research, resumes, reviews or summaries, is written once as a skill and done that way from then on.', ['Agents & LLM'], { when: 'Used daily' }),
+    P('Automatic gatekeepers', 'They block code saved from the wrong account, and data files about to enter it.', ['Security', 'Automation'], { when: 'Used daily' }),
+    P('Helper agents and review', 'Large jobs are split between several agents, each with a model that fits the task, and checked before delivery.', ['Agents & LLM', 'Security'], { when: 'Used daily' }),
     P('Upkeep and backup', 'Daily backup and a weekly report on old tools and notes. Nothing is deleted without approval.', ['Automation', 'Python'], { when: 'Used daily' }),
     P('expert-framing', 'An add-on that makes Claude choose a professional angle before answering. Published with a blind test.', ['Agents & LLM'], { when: 'Open to all', href: 'https://github.com/UriIr0n/expert-framing' }),
-    P('passdown', 'Carries the context from one conversation to the next, so you continue where you stopped.', ['Agents & LLM'], { when: 'Open to all', href: 'https://github.com/UriIr0n/claude-skills-shared' })
+    P('passdown', 'Saves what happened in a conversation, so the next one picks up at the same point.', ['Agents & LLM'], { when: 'Open to all', href: 'https://github.com/UriIr0n/claude-skills-shared' })
   ],
   tools: [
     P('A report that updates from email', 'A scheduled task picks up a weekly report from email and updates the dashboard. Four hours less manual work a week.', ['Python', 'Automation'], { when: 'In use' }),
-    P('Yearly events board', 'Replaced an Excel file: calendar, preparation board with reminders and a plan file to send.', ['Apps'], { when: 'In use' }),
+    P('Yearly events board', 'Replaced an Excel file: a calendar, preparation reminders and a plan file you can send.', ['Apps'], { when: 'In use' }),
     P('Refer a friend', 'Puts referrals from email into a tracking table and opens a draft reply.', ['Python', 'Automation'], { when: 'In use' }),
     P('Systems map', 'A card for each system: what it does, for whom, where it lives and how to run it.', ['Apps'], { when: 'In use' }),
     P('Fixing digital forms', 'A department sends a PDF form that gets stuck, and receives a working form with a guide.', ['Python'], { when: 'On request' }),
-    P('Updating who reviews whom', 'Splits a file by department, drafts the emails and merges the replies with error checks.', ['Excel', 'Automation'], { when: 'On request' }),
-    P('Closing pension fund debts', 'Finds debts that were already settled and marks them, so nobody handles them again.', ['Python'], { when: 'On request' }),
+    P('Updating who reviews whom', 'Splits the list by department, drafts the emails, merges the replies and checks for errors.', ['Excel', 'Automation'], { when: 'On request' }),
+    P('Clearing pension fund debts', 'Finds debts that were already settled and marks them, so nobody handles them again.', ['Python'], { when: 'On request' }),
     P('Industry readiness survey', 'An anonymous questionnaire for graduates and a password-protected findings dashboard.', ['Apps'], { when: 'Finished' }),
-    P('Employee training system', 'Catalogue, sign-up with limits, attendance and feedback. Runs on invented data.', ['Apps'], { when: 'Prototype' })
+    P('Employee training system', 'Course catalogue, sign-up with limited seats, attendance and feedback. Runs on invented data.', ['Apps'], { when: 'Prototype' })
   ],
   ctrl: [
     P('Attendance control', 'Takes the report of attendance corrections and produces a monthly file of exceptions.', ['Excel', 'Automation'], { when: 'In use' }),
@@ -52,10 +52,10 @@ const DATA_EN = {
     P('App for safety inspections', 'Works offline, syncs between phones and produces a PDF report. Built for a client.', ['Apps'], { when: 'Personal' }),
     P('Regesh: day centre management', 'Instructors log activity from their phone and the manager sees reports.', ['Apps', 'Python'], { when: 'Personal' }),
     P('Automation that proposes its own fix', 'When something breaks, an agent prepares a fix and waits for approval.', ['Agents & LLM', 'Automation'], { when: 'Personal' }),
-    P('Agent pipeline for job search', 'Scanning, matching and review. A person does the applying.', ['Agents & LLM', 'Automation'], { when: 'Personal' }),
+    P('Agents for job search', 'They scan openings, check the fit and review the resume. A person does the applying.', ['Agents & LLM', 'Automation'], { when: 'Personal' }),
     P('An agent that builds its own tools', 'Writes a missing tool, tests it in an isolated space and waits for approval.', ['Agents & LLM', 'Python'], { when: 'Prototype' }),
     P('Trending projects radar', 'Every morning it collects popular GitHub projects, compares them with my profile and suggests what to adopt. Adopting waits for approval.', ['Agents & LLM', 'Automation'], { when: 'Personal' }),
-    P('A brain for a WhatsApp assistant (Muse)', 'A private repository from which Meta\'s assistant reads background, working rules and agent settings.', ['Agents & LLM'], { when: 'Personal' }),
+    P('Memory for a WhatsApp assistant (Muse)', 'A private repository from which Meta\'s assistant reads my background and working rules.', ['Agents & LLM'], { when: 'Personal' }),
     P('Training radar', 'Checks automatically for new courses and certificates and sends a summary.', ['Automation'], { when: 'Personal' })
   ],
   exp: [

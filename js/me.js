@@ -8,29 +8,34 @@ const Me = (() => {
   const STAND = 0, WAVE_BODY = 1, HAND = 2, QUARTER = 3, SIDE = 4, FRONT = 8, BACK = 12;
   const POSE = { point: 16, mag: 17, medal: 18, coffee: 19 };
   const css = `#me{position:fixed;left:0;top:0;z-index:1;pointer-events:none;opacity:0}
+#me:after{content:"";position:absolute;inset:-6% -30%;z-index:-1;background:radial-gradient(closest-side,#9fb6ff55,#9fb6ff00)}
 #me i{position:absolute;inset:0;background:url(assets/me.webp) 0 0/${COLS * 100}% ${ROWS * 100}% no-repeat}
 #me i+i{transform-origin:17.1% 34.8%}
-#me:before{content:"";position:absolute;left:22%;right:22%;bottom:-.6%;height:3.5%;border-radius:50%;background:radial-gradient(#3c456066,#3c456000 70%)}
+#me:before{content:"";position:absolute;left:22%;right:22%;bottom:-.6%;height:3.5%;border-radius:50%;background:radial-gradient(#8fa8ffaa,#8fa8ff00 70%)}
 /* ליד המחשב: הציור, שתי כפות הידיים שזזות בהקלדה, והכדור שמאיר */
 #me .desk{position:absolute;inset:0;display:none;background:url(assets/me-desk.webp) 0 0/100% 100% no-repeat}
 #me.sit>i{display:none}#me.sit .desk{display:block}
 #me.sit:before{left:6%;right:2%}
+#me .scope{position:absolute;inset:0;display:none;background:url(assets/me-scope.webp) 0 0/400% 100% no-repeat}
+.light #me:after{display:none}.light #me:before{background:radial-gradient(#3c456066,#3c456000 70%)}
+#me.scoping>i{display:none}#me.scoping .scope{display:block}
 #me .desk b{position:absolute;inset:0;background:inherit}
 #me .desk b:nth-child(1){clip-path:polygon(29.2% 42.4%,34% 40.5%,40.9% 41.8%,42.2% 44.1%,39.7% 47.1%,34% 47.4%,29.5% 45.8%)}
 #me .desk b:nth-child(2){clip-path:polygon(40.2% 45%,45.4% 42.1%,52.8% 42.1%,57.2% 45%,55.2% 47.4%,46.3% 49%,41.4% 48.2%)}
 #me .desk s{position:absolute;left:24%;top:20.8%;width:20%;height:16%;border-radius:50%;background:radial-gradient(#ffb04d88,#ffb04d00 65%)}`;
 
-  let el, body, hand, keys, orb, sitting = false, x = null, y = 0, h = 0, dist = 0, turning = 0, dir = 1, walking = false, goal = 0, speed = 0,
+  let el, body, hand, keys, orb, sitting = false, scoping = false, x = null, y = 0, h = 0, dist = 0, turning = 0, dir = 1, walking = false, goal = 0, speed = 0,
     step = null, depth = 0, deep = 0, idle = 0;
 
   function init() {
     document.head.appendChild(document.createElement('style')).textContent = css;
     el = document.createElement('div'); el.id = 'me'; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<i></i><i></i><div class="desk"><b></b><b></b><s></s></div>';
+    el.innerHTML = '<i></i><i></i><div class="desk"><b></b><b></b><s></s></div><div class="scope"></div>';
     document.body.appendChild(el);
     [body, hand] = el.children;
-    const desk = el.lastChild; keys = [...desk.querySelectorAll('b')]; orb = desk.querySelector('s');
+    const desk = el.querySelector('.desk'); keys = [...desk.querySelectorAll('b')]; orb = desk.querySelector('s');
     new Image().src = 'assets/me-desk.webp';
+    new Image().src = 'assets/me-scope.webp';
     const img = new Image(); img.onload = () => el.style.opacity = 1; img.src = 'assets/me.webp';
   }
 
@@ -59,7 +64,7 @@ const Me = (() => {
     walking = moving;
     turning -= dt;
 
-    let cell = STAND, waving = false, size = 1, flip = 1, sit = false;
+    let cell = STAND, waving = false, size = 1, flip = 1, sit = false, scope = false, shot = 0;
     if (depth > 0 && !walking) {
       depth -= dt;
       const p = 1 - Math.max(0, depth) / DEPTH;
@@ -72,12 +77,20 @@ const Me = (() => {
       idle += dt;
       const beat = idle % 26;
       if (pose === 'desk') { if (idle < 3) waving = true; else sit = true; }
+      else if (pose === 'scope' && (still || idle > .6)) scope = true;
       else if (pose === 'work') sit = still || idle > 1.6;
       else if (pose === 'hello' && idle < 3) waving = true;
       else if (pose in POSE) { cell = POSE[pose]; if (pose === 'point' && to.mid < x) flip = -1; }
       else if (!still && beat > 4 && beat < 7.5) cell = POSE.coffee;
       else if (!still && beat > 10 && beat < 11.8) waving = true;
       else if (!still && beat > 15 && beat < 22) sit = true; // מוצא זמן לשבת ולהקליד
+    }
+    if (scope !== scoping) { scoping = scope; el.classList.toggle('scoping', scope); }
+    if (scope) { // מחייך ליד הטלסקופ, מכוון, מסתכל, וחוזר חלילה
+      const k = still ? 6 : idle % 16;
+      shot = k < 3 ? 0 : k < 5 ? 1 : k < 9 ? 2 : k < 13 ? 3 : 0;
+      el.querySelector('.scope').style.backgroundPosition = `${shot / 3 * 100}% 0`;
+      size = .95; flip = to.mid < x ? -1 : 1; // הטלסקופ פונה אל התצוגה
     }
     if (sit !== sitting) { sitting = sit; el.classList.toggle('sit', sit); }
     show(body, waving ? WAVE_BODY : cell);
@@ -88,7 +101,7 @@ const Me = (() => {
       orb.style.opacity = still ? .6 : .55 + Math.sin(t * 3) * .45;
       size = .84; flip = 1;  // גובה הציור ביושב ביחס לעומד
     }
-    const tall = h * size, w = tall * (sit ? 614 / 753 : RATIO), breathe = walking || still ? 1 : 1 + Math.sin(t * 2) * .004;
+    const tall = h * size, w = tall * (sit ? 614 / 753 : scope ? 660 / 949 : RATIO), breathe = walking || still ? 1 : 1 + Math.sin(t * 2) * .004;
     el.style.width = `${w}px`; el.style.height = `${tall}px`;
     el.style.transform = `translate(${x - w / 2}px,${y - tall}px) scale(${flip},${breathe})`;
   }

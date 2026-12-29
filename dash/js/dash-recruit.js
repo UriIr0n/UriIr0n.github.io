@@ -19,7 +19,7 @@ const DashRecruit = (() => {
 
   function build() {
     ui = Shell.build(root, {
-      key: 'recruit', title: _t('גיוס ב-NovaTech: חדר המצב של צוות הרכש', "Hiring at NovaTech: the recruiting team's control room"),
+      key: 'recruit', title: _t('גיוס ב-NovaTech: חדר המצב של צוות הגיוס', "Hiring at NovaTech: the recruiting team's control room"),
       original: _t('דשבורד גיוס ארגוני (Power BI)', 'Company recruiting dashboard (Power BI)'),
       about: {
         problem: _t('לא היה שום דוח שעונה על השאלה "כמה משרות פתוחות לנו עכשיו, וכמה זמן הן פתוחות". אפיינתי מאפס שלושה דוחות מקור מול מערכת משאבי האנוש (משרות חדשות, פתוחות וסגורות), וישבתי עם המגייסות, ראש מדור הגיוס והסמנכ"ל כדי להבין מה כל אחד מהם צריך לראות כדי לקבל החלטה.', 'There was no report answering "how many positions do we have open right now, and for how long". I defined three source reports from scratch against the HR system (new, open and closed positions), and sat with the recruiters, the head of recruiting and the VP to understand what each of them needs to see to make a decision.'),
@@ -157,7 +157,7 @@ const DashRecruit = (() => {
     });
 
     const worst = gaps[0];
-    ui.setStory(_t(`ב-NovaTech פתוחות כרגע <b>${openNow} משרות</b>, ${C.pctF(openNow / D.headcount * 100, 1)} מהמצבה. נסו ללחוץ על פלח בדונאט או על מוט בגרף המחלקות, שני התרשימים ו-KPI-ים למעלה מסתננים יחד, בדיוק כמו ב-Power BI. הפער התקני החמור בארגון (נתון תקן קבוע, לא תלוי בסינון למעלה): <b>${worst.label}</b> עם ${C.pctF(worst.value, 1)} תקנים חסרים.`, `NovaTech currently has <b>${openNow} open positions</b>, ${C.pctF(openNow / D.headcount * 100, 1)} of its headcount. Try clicking a donut slice or a department bar: both charts and the KPIs above filter together, just like in Power BI. The biggest staffing gap in the company (a fixed figure, not affected by the filters above): <b>${worst.label}</b>, with ${C.pctF(worst.value, 1)} of positions unfilled.`));
+    ui.setStory(_t(`ב-NovaTech פתוחות כרגע <b>${openNow} משרות</b>, ${C.pctF(openNow / D.headcount * 100, 1)} מהמצבה. נסו ללחוץ על פלח בדונאט או על מוט בגרף המחלקות, שני התרשימים והמדדים למעלה מסתננים יחד, בדיוק כמו ב-Power BI. הפער התקני החמור בארגון (נתון תקן קבוע, לא תלוי בסינון למעלה): <b>${worst.label}</b> עם ${C.pctF(worst.value, 1)} תקנים חסרים.`, `NovaTech currently has <b>${openNow} open positions</b>, ${C.pctF(openNow / D.headcount * 100, 1)} of its headcount. Try clicking a donut slice or a department bar: both charts and the KPIs above filter together, just like in Power BI. The biggest staffing gap in the company (a fixed figure, not affected by the filters above): <b>${worst.label}</b>, with ${C.pctF(worst.value, 1)} of positions unfilled.`));
   }
 
   /* ================= טאב 2: גיל משרות ================= */
@@ -232,7 +232,7 @@ const DashRecruit = (() => {
 
     const n100 = D.positions.filter(p => p.ageDays >= 100).length;
     ui.setStory(state.only100
-      ? _t(`<b>${pos.length} משרות</b> פתוחות כבר מעל 100 ימים. בפרויקט המקורי, העמוד הזה הפך לשגרת שבועית של סמנכ"לית ה-HR. כל משרה כזו עולה כסף ושוחקת את הצוות שמחכה לתגבור.`, `<b>${pos.length} positions</b> have been open for more than 100 days. In the original project, this page became part of the HR VP's weekly routine. Every such position costs money and wears down the team waiting for help.`)
+      ? _t(`<b>${pos.length} משרות</b> פתוחות כבר מעל 100 ימים. בפרויקט המקורי, העמוד הזה הפך לשגרה שבועית של סמנכ"לית ה-HR. כל משרה כזו עולה כסף ושוחקת את הצוות שמחכה לתגבור.`, `<b>${pos.length} positions</b> have been open for more than 100 days. In the original project, this page became part of the HR VP's weekly routine. Every such position costs money and wears down the team waiting for help.`)
       : _t(`חציון גיל משרה: <b>${median} ימים</b>. שימו לב לזנב: <b>${n100} משרות</b> כבר חצו את קו ה-100. עברו למצב "חריגות 100+" כדי לראות אותן בלבד (בפרויקט המקורי זה היה עמוד Drill-through נפרד).`, `Median position age: <b>${median} days</b>. Look at the tail: <b>${n100} positions</b> have already passed 100 days. Switch to "100+ only" to see just those (in the original project this was a separate drill-through page).`));
   }
 
@@ -283,7 +283,7 @@ const DashRecruit = (() => {
 
     const gap = opened - closed;
     ui.setStory(gap > 0
-      ? _t(`ב-${state.trendYear} נפתחו <b>${gap} משרות יותר משנסגרו</b>. צוות הגיוס רץ אחרי היעד. בגרסה המקורית, הגרף הזה שכנע את ההנהלה לתקצב רכזת גיוס נוספת.`, `In ${state.trendYear}, <b>${gap} more positions were opened than closed</b>. The recruiting team is chasing the target. In the original version, this chart convinced management to fund another recruiter.`)
+      ? _t(`ב-${state.trendYear} נפתחו <b>${gap === 1 ? 'משרה אחת' : gap + ' משרות'} יותר משנסגרו</b>. צוות הגיוס רץ אחרי היעד. בגרסה המקורית, הגרף הזה שכנע את ההנהלה לתקצב רכזת גיוס נוספת.`, `In ${state.trendYear}, <b>${gap} more positions were opened than closed</b>. The recruiting team is chasing the target. In the original version, this chart convinced management to fund another recruiter.`)
       : _t(`ב-${state.trendYear} קצב הסגירה עקף את קצב הפתיחה, <b>${-gap} משרות</b> "נוקו" מהמלאי. זה בדיוק הסיפור שדוח מגמות אמור לספר בשקף אחד.`, `In ${state.trendYear}, positions were closed faster than they were opened: <b>${-gap} positions</b> were cleared from the backlog. That is exactly the story a trend report should tell on one slide.`));
   }
 

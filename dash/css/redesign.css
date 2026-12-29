@@ -167,3 +167,13 @@ h1, h2, h3 { text-wrap: balance; }
 .dash-head .title-box h1 { font-size: clamp(34px, 4.4vw, 52px); }
 .dash-head .badge { color: #6e4b00; border-color: #c9a24a; }
 #page-about .process-step .num { color: var(--hot-ink); }
+
+/* הטולטיפ נשאר כהה גם בעיצוב הבהיר, ולכן הטקסט שלו בהיר במפורש ולא לפי --ink */
+.viz-tip { background: var(--ink); color: #dcdcd8; border-radius: 2px; }
+.viz-tip b { color: #fff; }
+table.viz-table tr:hover td { background: var(--surface); }
+.copy-toast { background: var(--ink); color: #fff; }
+/* תגיות סטטוס: הצבעים של העיצוב הכהה חלשים מדי על לבן */
+.pill.ok { color: #0a6b0a; }
+.pill.warn { color: #7a5200; }
+.pill.bad { color: #a12a1c; }

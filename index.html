@@ -5,16 +5,16 @@
 <title>אורי עירון | Data &amp; AI Automation Analyst</title>
 <meta name="description" content="אורי עירון, Data &amp; AI Automation Analyst. אוטומציות, סוכני AI ודשבורדים שאפשר להיכנס אליהם ולשחק.">
 <meta property="og:title" content="אורי עירון | Data &amp; AI Automation Analyst">
-<meta property="og:description" content="עולם תלת־ממד של אוטומציות, סוכנים ודשבורדים. נכנסים, מסננים וצוללים.">
+<meta property="og:description" content="פורטפוליו תלת־ממדי: דשבורדים חיים, אוטומציות וסוכני AI.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://uriir0n.github.io/img/og.jpg">
 <meta property="og:url" content="https://uriir0n.github.io/">
-<meta name="theme-color" content="#aeb8c6">
+<meta name="theme-color" content="#05081a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111723'/><rect x='7' y='17' width='4' height='8' fill='%23ffffff'/><rect x='14' y='11' width='4' height='14' fill='%23ff6a2b'/><rect x='21' y='14' width='4' height='11' fill='%23ffffff'/></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#aeb8c6;color:#111723;font-family:Rubik,sans-serif;overflow-x:hidden}
+:root{--sky:#05081a}body{background:var(--sky);color:#eef2ff;font-family:Rubik,sans-serif;overflow-x:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;touch-action:pan-y}
 header{position:fixed;top:0;inset-inline:0;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;z-index:5;font-size:14px;pointer-events:none}
@@ -88,8 +88,16 @@ dialog iframe{flex:1;width:100%;border:0}
   header{padding:calc(12px + env(safe-area-inset-top)) 4vw 26px;background:linear-gradient(#cfd6e2 45%,#cfd6e200)}
   header b{font-size:18px}header a,header button{font-size:12.5px;padding:7px 11px}
 }
+@media(max-width:800px){.icons{margin-top:6px}}
 @media(max-height:620px){h1{font-size:38px}h2{font-size:21px}.card p{font-size:12.5px}.card{padding:10px 12px}.proof{display:none}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+/* חלל: הרקע כהה, והכרטיסים נשארים בהירים */
+h1,h2{text-shadow:0 0 26px var(--sky),0 0 8px var(--sky)}.lead{text-shadow:0 0 14px var(--sky)}
+.card,.proof div,dialog{color:#111723}
+header a{background:#f6f8fb;color:#111723}header button{color:#eef2ff;border-color:#8fa3d8}
+.cta button{background:#ff6a2b;color:#111723}.links a{background:#f6f8fb;color:#111723}
+#tag{background:#f6f8fb;color:#111723}#dots{background:#1b2350;border:1px solid #6f86d8}
+@media(max-width:800px){body:after{background:linear-gradient(transparent,color-mix(in srgb,var(--sky) 80%,transparent) 45%,var(--sky))}header{background:linear-gradient(var(--sky) 45%,transparent)}}
 </style>
 </head>
 <body>
@@ -100,11 +108,13 @@ dialog iframe{flex:1;width:100%;border:0}
 <nav id="dots" aria-label="תחנות"></nav>
 <dialog id="dlg"><button type="button">✕ חזרה לעולם</button><iframe title="דשבורד אינטראקטיבי"></iframe></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <div id="visitor-count" hidden></div>
-<script src="content.js?v=2"></script>
-<script src="js/me.js?v=4"></script>
-<script src="content.en.js?v=2"></script>
+<script src="js/icons.js?v=1"></script>
+<script src="content.js?v=3"></script>
+<script src="js/me.js?v=8"></script>
+<script src="js/sky.js?v=2"></script>
+<script src="js/cards.js?v=3"></script>
+<script src="content.en.js?v=3"></script>
 <script>
 /* ---------- שפה: ?lang=en ---------- */
 const EN=new URLSearchParams(location.search).get('lang')==='en',_t=(he,en)=>EN?en:he;
@@ -118,23 +128,23 @@ lng.onclick=()=>{const u=new URL(location.href);EN?u.searchParams.delete('lang')
 const SEC=[
   {key:'intro',nav:_t('פתיחה','Start')},
   {key:'exp',nav:_t('ניסיון','Experience'),h:_t('ניסיון ולימודים','Experience and studies'),items:[...DATA.exp,...DATA.edu]},
-  {key:'dash',nav:_t('דשבורדים','Dashboards'),h:_t('דשבורדים','Dashboards'),lead:_t('נכנסים, מסננים וצוללים. הנתונים בדיוניים.','Open one, filter and drill down. All data is invented.'),items:DATA.dash},
+  {key:'dash',nav:_t('דשבורדים','Dashboards'),h:_t('דשבורדים','Dashboards'),lead:_t('פותחים מסך, לוחצים על גרף והכול מסתנן. הנתונים בדיוניים.','Open a screen, click a chart and everything filters. All data is invented.'),items:DATA.dash},
   {key:'proj',nav:_t('סוכנים','Agents'),h:_t('סוכנים וצ\'אטבוטים','Agents and chatbots'),items:DATA.proj},
-  {key:'brain',nav:_t('המוח','The brain'),h:_t('איך אני עובד עם AI','How I work with AI'),lead:_t('הארכיטקטורה שבניתי סביב Claude: מה הוא זוכר, מה אסור לו ומי בודק אותו.','The setup I built around Claude: what it remembers, what it may not do and who checks it.'),items:DATA.brain},
+  {key:'brain',nav:_t('עבודה עם AI','Working with AI'),h:_t('איך אני עובד עם\u00a0AI','How I work with AI'),lead:_t('המערכת שבניתי סביב Claude, עוזר ה-AI שאני עובד איתו: מה הוא זוכר, מה אסור לו ומי בודק אותו.','What I built around Claude, the AI assistant I work with: what it remembers, what it may not do and who checks it.'),items:DATA.brain},
   {key:'tools',nav:_t('כלים','Tools'),h:_t('כלים ואוטומציות','Tools and automations'),items:DATA.tools},
-  {key:'ctrl',nav:_t('בקרות','Controls'),h:_t('בקרות','Controls'),items:DATA.ctrl},
+  {key:'ctrl',nav:_t('בקרות','Controls'),h:_t('בדיקות ובקרות','Checks and controls'),lead:_t('כלים שמשווים בין קבצים ומסמנים מה לא מסתדר.','Tools that compare files and flag what does not add up.'),items:DATA.ctrl},
   {key:'apps',nav:_t('אישי','Personal'),h:_t('פרויקטים אישיים','Personal projects'),items:DATA.apps},
   {key:'cert',nav:_t('הסמכות','Certificates'),h:_t('הסמכות','Certificates'),items:DATA.cert},
   {key:'skills',nav:_t('טכנולוגיות','Tech'),h:_t('כלים וטכנולוגיות','Tools and technologies'),items:DATA.skills.map(([t,d])=>({t,tags:d.split(', ')}))},
   {key:'contact',nav:_t('קשר','Contact'),h:_t('בואו נדבר','Let\'s talk')}
 ];
 const at=k=>SEC.findIndex(s=>s.key===k);
-const links=`<div class="links">${DATA.contact.map(([t,h])=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
+const links=Icons.row(DATA.contact);
 const INUSE=[...DATA.proj,...DATA.tools,...DATA.ctrl].filter(x=>x.when===_t('בשימוש','In use')).length;
 const intro=`<h1>${DATA.name}</h1><p class="role" dir="ltr" style="text-align:${_t('right','left')}">${DATA.title}</p>
-<p class="lead">${_t('אוניברסיטת אריאל. פתוח לתפקיד הבא באזור המרכז.','Ariel University. Open to my next role in central Israel.')}</p>
-<div class="proof"><div><b>${_t('4 ש׳','4 h')}</b>${_t('עבודה ידנית פחות בשבוע','less manual work a week')}</div><div><b>${DATA.dash.length}</b>${_t('דשבורדים מהעבודה','dashboards from work')}</div><div><b>${INUSE}</b>${_t('אוטומציות וכלים בשימוש','automations and tools in use')}</div></div>
-<div class="cta"><button type="button" data-go="contact">${_t('צרו קשר','Contact me')}</button><button type="button" data-go="dash">${_t('לדשבורדים','See dashboards')}</button></div>`;
+<p class="lead">${_t('אני בונה באוניברסיטת אריאל דשבורדים, אוטומציות וסוכני AI. פתוח לתפקיד הבא באזור המרכז.','I build dashboards, automations and AI agents at Ariel University. Open to my next role in central Israel.')}</p>
+<div class="proof"><div><b>4</b>${_t('שעות עבודה ידנית פחות בשבוע','hours less manual work a week')}</div><div><b>${DATA.dash.length}</b>${_t('דשבורדים שבניתי בעבודה','dashboards I built at work')}</div><div><b>${INUSE}</b>${_t('אוטומציות וכלים בשימוש','automations and tools in use')}</div></div>
+<div class="cta"><button type="button" data-go="contact">${_t('צרו קשר','Contact me')}</button><button type="button" data-go="dash">${_t('לדשבורדים','See dashboards')}</button></div>${links}`;
 m.innerHTML=SEC.map((s,i)=>`<section><div class="box"><div class="in">${
   s.key==='intro'?intro
   :s.items?`<h2>${s.h}</h2>${s.lead?`<p class="lead">${s.lead}</p>`:''}<div class="card${s.key==='dash'?' chips':''}" data-s="${i}" aria-live="polite">${s.key==='dash'?`<div class="list">${s.items.map((it,j)=>`<button data-j="${j}">${it.t}</button>`).join('')}</div>`:''}<div class="one"></div><div class="nav2"><button data-d="-1">${_t('הקודם','Previous')}</button><button data-d="1">${_t('הבא','Next')}</button><span dir="ltr"></span><button class="all" aria-expanded="false">${_t('הכול','All')}</button></div>${s.key==='dash'?'':`<div class="list">${s.items.map((it,j)=>`<button data-j="${j}">${it.t}</button>`).join('')}</div>`}</div>`
@@ -180,191 +190,134 @@ m.querySelectorAll('.card').forEach(card=>{let x=null,y=0;
 /* ---------- העולם ---------- */
 const LITE=matchMedia('(max-width:800px), (pointer:coarse)').matches;
 const R=new THREE.WebGLRenderer({canvas:c,antialias:true,powerPreference:'high-performance'});
-let ratio=Math.min(devicePixelRatio,1.25);R.setPixelRatio(ratio);
+let ratio=Math.min(devicePixelRatio,LITE?1.5:1.75);R.setPixelRatio(ratio);
 const scene=new THREE.Scene(),N=SEC.length,GAP=26;
-const A=new THREE.Color('#aeb8c6'),B=new THREE.Color('#c6c6d2'),Cc=new THREE.Color('#eebc9c');
+const A=new THREE.Color('#05081a'),B=new THREE.Color('#0a0a26'),Cc=new THREE.Color('#1c0c2a');
 const SKIES=SEC.map((_,i)=>{const k=i/(N-1);return k<.55?A.clone().lerp(B,k/.55):B.clone().lerp(Cc,(k-.55)/.45)});
 scene.background=SKIES[0].clone();scene.fog=new THREE.Fog(SKIES[0].clone(),24,58);
-(()=>{const env=new THREE.Scene(),g=new THREE.SphereGeometry(20,24,16),col=[],p=g.attributes.position;
-  for(let i=0;i<p.count;i++){const k=(p.getY(i)/20+1)/2;col.push(.25+k*.65,.3+k*.63,.4+k*.6)}
-  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
-  env.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
-  [[10,8,4,'#fff1dd'],[-12,4,-6,'#cfe0ff']].forEach(([x,y,z,h])=>{const w=new THREE.Mesh(new THREE.PlaneGeometry(9,6),new THREE.MeshBasicMaterial({color:new THREE.Color(h).multiplyScalar(2.4),side:THREE.DoubleSide}));w.position.set(x,y,z);w.lookAt(0,0,0);env.add(w)});
-  scene.environment=new THREE.PMREMGenerator(R).fromScene(env,.04).texture;})();
 const cam=new THREE.PerspectiveCamera(46,1,.1,200);
-scene.add(new THREE.HemisphereLight(0xffffff,0x4a5468,.38));
+scene.add(new THREE.HemisphereLight(0xffffff,0x6b76b8,.55));
 const sun=new THREE.DirectionalLight(0xfff1dc,.55);sun.position.set(8,16,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;
 Object.assign(sun.shadow.camera,{left:-20,right:20,top:20,bottom:-20});sun.shadow.radius=5;scene.add(sun,sun.target);
-const gg=new THREE.PlaneGeometry(170,GAP*N+80,LITE?48:96,LITE?140:220);gg.rotateX(-Math.PI/2);
-const gp=gg.attributes.position;for(let i=0;i<gp.count;i++){const x=gp.getX(i),z=gp.getZ(i),far=Math.max(0,Math.abs(x)-10);
-  gp.setY(i,Math.sin(x*.31+z*.17)*.22+Math.cos(z*.23)*.18+far*far*.03*(1+Math.sin(z*.11+x*.2))+(Math.abs(x)>7?Math.random()*.25:0))}
-gg.computeVertexNormals();
-const ground=new THREE.Mesh(gg,new THREE.MeshStandardMaterial({color:0xb9c2d1,roughness:.92,flatShading:true,envMapIntensity:.35}));
-{ /* אותו מראה משולשים, בלי חישוב תאורה בכל פריים: זה היה עיקר העומס */
-  const flat=gg.toNonIndexed(),p=flat.attributes.position,col=new Float32Array(p.count*3),base=new THREE.Color(0xb9c2d1),
-    a=new THREE.Vector3(),b=new THREE.Vector3(),n=new THREE.Vector3(),light=new THREE.Vector3(8,16,6).normalize();
-  for(let i=0;i<p.count;i+=3){a.fromBufferAttribute(p,i+2).sub(n.fromBufferAttribute(p,i+1));b.fromBufferAttribute(p,i).sub(n);n.crossVectors(a,b).normalize();
-    const k=.55+.62*Math.max(0,n.dot(light));for(let j=0;j<3;j++){col[(i+j)*3]=base.r*k;col[(i+j)*3+1]=base.g*k;col[(i+j)*3+2]=base.b*k}}
-  flat.setAttribute('color',new THREE.BufferAttribute(col,3));ground.geometry=flat;ground.material=new THREE.MeshBasicMaterial({vertexColors:true})}
-ground.position.set(0,-.35,-GAP*(N-1)/2);ground.receiveShadow=true;scene.add(ground);
+/* מרקם החלל-זמן: רשת מקומטת וחלולה, עם שקע כבידה מתחת לכל תחנה והדפנות מתעקלות למעלה */
+function warp(x,z){
+  const far=Math.max(0,Math.abs(x)-9),near=Math.max(-(N-1),Math.min(0,Math.round(z/GAP)))*GAP,r2=x*x+(z-near)*(z-near);
+  return -.9+Math.sin(x*.21+z*.13)*.7+Math.sin(z*.19-x*.09)*.6+Math.min(15,far*far*.012*(1.2+Math.sin(z*.09+x*.16)))-13/(1+r2/12)*(near>-(N-1)*GAP?1:.35);
+}
+(()=>{const pos=[],col=[],c0=new THREE.Color(0x5c86ff),c1=new THREE.Color(0xdfe8ff),t=new THREE.Color(),
+  X=56,Z0=34,Z1=-GAP*(N-1)-60,step=LITE?2.6:2,seg=LITE?1.3:.8;
+  const put=(x,z)=>{const y=warp(x,z);pos.push(x,y,z);t.copy(c0).lerp(c1,Math.max(0,Math.min(1,(-y-1.4)/6)));col.push(t.r,t.g,t.b)};
+  for(let x=-X;x<=X;x+=step)for(let z=Z0;z>Z1;z-=seg){put(x,z);put(x,z-seg)}
+  for(let z=Z0;z>Z1;z-=step)for(let x=-X;x<X;x+=seg){put(x,z);put(x+seg,z)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  scene.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.7})));
+})();
 
-function rbox(r=.09){const s=new THREE.Shape(),h=.5-r;s.moveTo(-h,-h);s.lineTo(h,-h);s.lineTo(h,h);s.lineTo(-h,h);s.closePath();
-  const g=new THREE.ExtrudeGeometry(s,{depth:h*2,bevelThickness:r,bevelSize:r,bevelSegments:3,curveSegments:1});g.center();return g}
-const cube=rbox();
-const mat=(color,o={})=>new THREE.MeshStandardMaterial({color,roughness:.3,metalness:.08,...o});
-const ICE=mat(0xe9eef7,{envMapIntensity:.45}),DARK=mat(0x1d2536,{roughness:.2,metalness:.5}),HOT=mat(0xff6a2b,{emissive:0xff5a14,emissiveIntensity:.55});
-function mesh(geo,m,p,parent){const o=new THREE.Mesh(geo,m);o.position.set(...p);o.castShadow=o.receiveShadow=true;parent.add(o);return o}
+const cube=new THREE.BoxGeometry(1,1,1),EDGE=new THREE.EdgesGeometry(cube),LINE=0x8fa6ee;
+const flat=(color,o={})=>new THREE.MeshBasicMaterial({color,...o});
+function fade(top,bottom){const c=document.createElement('canvas');c.width=4;c.height=128;const g=c.getContext('2d'),r=g.createLinearGradient(0,0,0,128);
+  r.addColorStop(0,top);r.addColorStop(1,bottom);g.fillStyle=r;g.fillRect(0,0,4,128);return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),toneMapped:false})}
+/* סדר הפאות בקופסה: ימין, שמאל, למעלה, למטה, קדימה, אחורה */
+const box=(right,left,top,bottom,front)=>[flat(right),flat(left),flat(top),flat(bottom),front,flat(bottom)];
+const PANEL=box(0x2b3c85,0x1a2659,0x5569bd,0x10183a,fade('#26346f','#101940'));
+const WARM=box(0xa8481f,0x7a3216,0xf08a50,0x4a1e0e,fade('#c85a26','#6e2c12'));
+const WHITE=new THREE.MeshStandardMaterial({color:0xdfe6ff,roughness:.35,metalness:.15,emissive:0x1c2660}),ACCENT=new THREE.MeshStandardMaterial({color:0xff7a3c,roughness:.35,emissive:0x7a2a08});
+const stroke=(color=LINE,opacity=.75)=>new THREE.LineBasicMaterial({color,transparent:true,opacity});
+function edged(geo,fill,p,parent){if(Array.isArray(fill)&&geo!==cube)fill=flat(0x24336f);const o=mesh(geo,fill,p,parent),e=new THREE.LineSegments(geo===cube?EDGE:new THREE.EdgesGeometry(geo),stroke());
+  e.raycast=()=>{};o.add(e);o.userData.edge=e.material;return o}
+const ring=(r,parent,color=LINE,opacity=.8)=>{const o=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({length:96},(_,i)=>new THREE.Vector3(Math.cos(i/96*6.2832)*r,Math.sin(i/96*6.2832)*r,0))),stroke(color,opacity));o.raycast=()=>{};parent.add(o);return o};
+function mesh(geo,m,p,parent){const o=new THREE.Mesh(geo,m);o.position.set(...p);parent.add(o);return o}
 const stations=SEC.map((_,i)=>{const g=new THREE.Group();g.position.z=-i*GAP;scene.add(g);return g});
 const S=k=>stations[at(k)];
-const movers=[],targets=SEC.map(()=>[]),hit=[];
-/* אילו צורות מ-Blender (blender/world.py) מחליפות אילו צורות פשוטות */
-const shaped=[],as=(o,name,scale)=>(shaped.push([o,name,scale]),o);
-function target(key,j,o,top){const s=at(key),t={s,j,o,top,base:o.scale.clone()};targets[s][j]=t;o.traverse(x=>{x.userData.t=t});hit.push(o)}
+const targets=SEC.map(()=>[]),hit=[];
+function target(key,j,o,top){const s=at(key),t={s,j,o,top,base:o.scale.clone(),edges:[]};targets[s][j]=t;o.traverse(x=>{x.userData.t=t;if(x.userData.edge)t.edges.push(x.userData.edge)});hit.push(o)}
 
-/* ---------- אייקונים: לכל פרויקט צורה שאומרת מה הוא ---------- */
-function icon(name,dark){
-  const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');
-  g.fillStyle=dark?'#1d2536':'#f4f6fb';g.fillRect(0,0,256,256);
-  g.strokeStyle=dark?'#f4f6fb':'#1d2536';g.fillStyle=g.strokeStyle;g.lineWidth=13;g.lineCap=g.lineJoin='round';
-  const L=(...p)=>{g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()},
-    O=(x,y,r,a=0,b=6.29)=>{g.beginPath();g.arc(x,y,r,a,b);g.stroke()},Q=(x,y,w,h,r=10)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.stroke()},
-    D=(x,y,r)=>{g.save();g.fillStyle='#ff6a2b';g.beginPath();g.arc(x,y,r,0,6.29);g.fill();g.restore()},H=(...p)=>{g.save();g.strokeStyle='#ff6a2b';L(...p);g.restore()};
-  ({
-    chat(){Q(40,52,176,116,26);L(88,168,70,208,126,168);D(88,110,13);D(128,110,13);D(168,110,13)},
-    route(){O(128,128,88);H(92,164,112,108,166,90,146,146,92,164)},
-    search(){O(110,110,62);L(156,156,212,212);H(84,112,104,132,140,92)},
-    tag(){L(52,52,130,52,212,134,134,212,52,130,52,52);D(92,92,15)},
-    mail(){Q(36,66,184,128);L(40,74,128,142,216,74);D(204,66,22)},
-    calendar(){Q(40,56,176,160);L(40,100,216,100);L(84,36,84,70);L(172,36,172,70);D(92,140,13);D(128,140,13);D(164,176,13)},
-    userplus(){O(104,90,38);O(104,214,70,Math.PI*1.12,Math.PI*1.88);H(184,92,184,156);H(152,124,216,124)},
-    map(){L(36,64,96,42,160,66,220,44,220,192,160,214,96,190,36,212,36,64);L(96,42,96,190);L(160,66,160,214);D(128,110,15)},
-    doc(){L(64,32,150,32,196,78,196,224,64,224,64,32);L(150,32,150,78,196,78);L(92,116,168,116);L(92,152,168,152);H(92,188,136,188)},
-    people(){O(90,96,30);O(172,108,24);O(90,206,56,Math.PI*1.1,Math.PI*1.9);O(176,206,44,Math.PI*1.2,Math.PI*1.9);H(152,54,170,72,208,36)},
-    coins(){for(const y of[180,148,116]){g.beginPath();g.ellipse(108,y,62,22,0,0,6.29);g.stroke()}g.save();g.strokeStyle='#ff6a2b';O(176,90,42);g.restore()},
-    clipboard(){Q(58,52,140,172);Q(96,34,64,36,8);H(88,120,102,134,128,106);L(146,122,170,122);H(88,174,102,188,128,160);L(146,176,170,176)},
-    cap(){L(24,100,128,56,232,100,128,144,24,100);L(72,122,72,178,128,204,184,178,184,122);H(210,110,210,178)},
-    clock(){O(128,128,90);L(128,74,128,128);H(128,128,172,150)},
-    car(){L(40,166,54,112,80,84,176,84,202,112,216,166,216,190,40,190,40,166);L(54,124,202,124);D(84,194,20);D(172,194,20)},
-    diff(){Q(36,44,96,128);Q(124,86,96,128);L(60,80,108,80);L(60,112,96,112);H(148,150,198,150);H(172,126,172,174)},
-    wallet(){Q(40,72,176,132,18);L(40,104,216,104);Q(148,128,68,48,12);D(172,152,10);H(84,72,160,36,176,72)},
-    scales(){L(128,44,128,214);L(80,214,176,214);L(52,80,204,80);H(52,80,28,140,76,140,52,80);H(204,80,180,140,228,140,204,80)},
-    percent(){L(64,200,192,56);O(84,84,30);g.save();g.strokeStyle='#ff6a2b';O(172,172,30);g.restore()},
-    warn(){L(128,40,224,208,32,208,128,40);H(128,104,128,150);D(128,180,10)},
-    helmet(){O(128,156,80,Math.PI,0);L(28,162,228,162);L(48,188,208,188);H(128,76,128,130);L(96,84,96,116);L(160,84,160,116)},
-    heart(){g.beginPath();g.moveTo(128,208);g.bezierCurveTo(30,140,40,56,100,56);g.bezierCurveTo(118,56,128,72,128,84);g.bezierCurveTo(128,72,138,56,156,56);g.bezierCurveTo(216,56,226,140,128,208);g.stroke();H(78,128,108,128,120,102,140,154,152,128,180,128)},
-    wrench(){O(168,88,46,.2,4.9);L(136,122,58,200);D(60,198,13)},
-    briefcase(){Q(36,86,184,124,16);L(92,86,92,54,164,54,164,86);H(36,140,220,140);D(128,140,12)},
-    hammer(){L(70,210,150,130);g.save();g.lineWidth=40;H(120,80,190,150);g.restore();L(120,80,154,46)},
-    radar(){O(128,128,92);O(128,128,54);H(128,128,196,66);D(128,128,12);D(90,92,11)},
-    phone(){Q(72,28,112,200,24);L(110,48,146,48);Q(96,84,64,48,12);D(128,184,13)},
-    book(){L(128,66,128,212);L(128,66,88,44,36,50,36,194,88,188,128,212,168,188,220,194,220,50,168,44,128,66);H(62,96,100,100);H(156,100,194,96)}
-  })[name]();
-  const t=new THREE.CanvasTexture(cv);t.anisotropy=8;return t;
-}
-function tile(key,j,name,pos,size=1.6){
-  const g=new THREE.Group(),dark=j%3===2;g.position.set(...pos);S(key).add(g);
-  const slab=mesh(cube,j%3===1?HOT:(dark?DARK:ICE),[0,0,0],g);slab.scale.set(size,size,.42);as(slab,'tile',[size/2,size/2,1]);
-  const face=new THREE.Mesh(new THREE.PlaneGeometry(size*.8,size*.8),new THREE.MeshBasicMaterial({map:icon(name,dark),toneMapped:false}));
-  face.position.z=.235;g.add(face);
-  target(key,j,g,size/2+.3);movers.push({o:g,float:pos[1],s:j*1.3,sway:.22,amp:.09});
+/* כל פריט הוא מסך דק שמראה את הדבר עצמו (js/cards.js).
+   במחשב כולם יחד על קיר; בטלפון אחד גדול באמצע, השכנים מציצים ומדפדפים באצבע */
+const cards=[];
+function place(key,j,g,pos,w,h){cards.push({s:at(key),j,g,pos,w,h,ry:-pos[0]*.06});g.position.set(...pos)}
+function card(key,j,item,pos,w=2.4,h=1.65){
+  const g=new THREE.Group();S(key).add(g);
+  const o=edged(cube,box(0xc9cfe2,0xaab2cc,0xf2f4fb,0x8a93b0,Cards.make(key,j,item,EN,LITE)),[0,0,0],g);o.scale.set(w,h,.12);
+  target(key,j,g,h/2+.3);place(key,j,g,[pos[0],pos[1],pos[2]+pos[0]*pos[0]*.035],w,h);
 }
 /* רשת: ממלאת מימין לשמאל, מלמעלה למטה */
 const grid=(i,n,cols,dx,dy,top)=>{const r=Math.floor(i/cols),inRow=Math.min(cols,n-r*cols),c=i%cols;return[((inRow-1)/2-c)*dx,top-r*dy,(r%2)*-.3]};
 
-/* פתיחה: כיפת אבני דאטה */
-const I=S('intro');
-for(let lat=0;lat<8;lat++){const a=lat/8*1.5,rad=Math.cos(a)*4,n=Math.max(5,Math.round(rad*5.4));
-  for(let k=0;k<n;k++){const t=k/n*6.283+lat*.35,home=new THREE.Vector3(Math.cos(t)*rad,.4+Math.sin(a)*4,Math.sin(t)*rad);
-    const b=mesh(cube,(lat*7+k)%23===0?HOT:ICE,[home.x,home.y,home.z],I);b.scale.set(.92,.68,.62);b.lookAt(0,.4,0);
-    movers.push({o:b,home,away:home.clone().multiplyScalar(1.7).add(new THREE.Vector3((Math.random()-.5)*3,Math.random()*3,0)),s:Math.random()*9})}}
-/* אבני הכיפה מ-Blender (blender/intro.py), עם הצללה אפויה. אם הקובץ לא נטען נשארות האבנים הפשוטות. ?classic=1 מציג את הישנות */
-if(THREE.GLTFLoader&&!new URLSearchParams(location.search).has('classic'))new THREE.GLTFLoader().load('assets/3d/intro.glb',gl=>{
-  const skin=m=>{const x=m.clone();x.vertexColors=true;return x},ice=skin(ICE),hot=skin(HOT);
-  for(let k=movers.length-1;k>=0;k--)if(movers[k].home){I.remove(movers[k].o);movers.splice(k,1)}
-  [...gl.scene.children].forEach((b,k)=>{const home=b.position.clone();b.material=b.name.startsWith('hot')?hot:ice;b.castShadow=false;b.receiveShadow=true;I.add(b);
-    movers.push({o:b,home,away:home.clone().multiplyScalar(1.7).add(new THREE.Vector3(Math.sin(k*12.9)*1.5,(k*7%10)*.3,Math.cos(k*7.7)*1.5)),s:k*.7})});
-  const soft=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.MeshBasicMaterial({map:new THREE.TextureLoader().load('assets/3d/shadow.png'),blending:THREE.MultiplyBlending,transparent:true,depthWrite:false,toneMapped:false,fog:false}));
-  soft.rotation.x=-Math.PI/2;soft.position.y=.06;I.add(soft);dome=soft;
-});
-let dome=null;
-const core=mesh(new THREE.IcosahedronGeometry(1.4,2),mat(0xffd9b0,{emissive:0xffa860,emissiveIntensity:.9}),[0,1.5,0],I);
-const glow=new THREE.PointLight(0xffab66,2,18);glow.position.set(0,2,0);
-/* ניסיון: מדרגות, הגבוהה מימין היא התפקיד הנוכחי */
-for(let j=0;j<6;j++){const i=5-j,h=.6+i*.7,g=new THREE.Group();g.position.set(-4+i*1.6,h/2-.2,0);S('exp').add(g);
-  const col=mesh(cube,j===0?HOT:(j<3?ICE:DARK),[0,0,0],g);col.scale.set(1.45,h,3);as(col,'col'+i,[1,1,1]);target('exp',j,g,h/2+.6)}
+/* ניסיון: שלושה תפקידים למעלה, לימודים מתחתיהם */
+[...DATA.exp,...DATA.edu].forEach((it,j,all)=>card('exp',j,it,grid(j,all.length,3,2.75,2.1,4.3),2.55,1.9));
 /* דשבורדים: חמישה מסכים קדמיים והשאר מאחור. בטלפון שורה אחת, ורואים מסך אחד בכל פעם */
 const TL=new THREE.TextureLoader(),screens=[];
 DATA.dash.forEach((d,i)=>{const front=i<5,k=front?i:i-5,a=front?(2-k)*.5:(.5-k)*.6,g=new THREE.Group(),
   y=front?[2.3,2.9,3.3,2.9,2.3][k]:6,rad=front?6.6:9.5;
   g.userData.wide={p:new THREE.Vector3(Math.sin(a)*rad,y,-Math.cos(a)*rad+4.5),ry:-a*.85};S('dash').add(g);
-  const bezel=mesh(cube,DARK,[0,0,0],g);bezel.scale.set(3.2,2.05,.16);as(bezel,'screen',[1,1,1]);
+  const bezel=edged(cube,PANEL,[0,0,0],g);bezel.scale.set(3.08,1.94,.14);
   const tx=TL.load(`img/${d.id}.jpg`);tx.anisotropy=8;
-  const p=new THREE.Mesh(new THREE.PlaneGeometry(2.98,1.84),new THREE.MeshBasicMaterial({map:tx,toneMapped:false,fog:false}));p.position.z=.095;g.add(p);
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(2.98,1.84),new THREE.MeshBasicMaterial({map:tx,color:0xdde3f4,toneMapped:false,fog:false}));p.position.z=.08;g.add(p);
   screens[i]=g;target('dash',i,g,1.4)});
-/* סוכנים: ארבעה אייקונים מחוברים, וחבילות מידע עוברות ביניהם */
-const agentPos=[[2.4,4.2,0],[-1.6,5,-.6],[-2.6,1.9,.4],[1.4,1.7,.8]];
-['chat','route','search','tag'].forEach((n,j)=>tile('proj',j,n,agentPos[j],2));
-const hubP=new THREE.Vector3(0,3.2,-1.2);as(mesh(new THREE.IcosahedronGeometry(.6,1),DARK,hubP.toArray(),S('proj')),'gem',[.6,.6,.6]);
-const edges=agentPos.map(p=>[new THREE.Vector3(...p),hubP]);
-S('proj').add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(edges.flat()),new THREE.LineBasicMaterial({color:0x2a3346,transparent:true,opacity:.45})));
-const orb=new THREE.SphereGeometry(.1,10,8);
-const packets=Array.from({length:12},(_,i)=>({e:edges[i%4],o:mesh(orb,HOT,[0,0,0],S('proj')),s:i*.21}));
-/* המוח: רשת עצבית בצורת כדור */
+/* סוכנים: ארבעה מסכים */
+DATA.proj.forEach((it,j)=>card('proj',j,it,grid(j,4,2,3.15,2.25,4.3),2.95,2.03));
+const orb=new THREE.SphereGeometry(.055,8,6);
+/* המוח: מוח אמיתי מהצד, שתי אונות מקופלות, מוח קטן וגזע */
 const brain=new THREE.Group();brain.position.set(0,3.1,0);S('brain').add(brain);
-const pts=Array.from({length:120},(_,i)=>{const y=1-i/119*2,r=Math.sqrt(1-y*y),a=i*2.39996,side=Math.cos(a)*r>0?.22:-.22;
-  return new THREE.Vector3(Math.cos(a)*r*3+side,y*2.3,Math.sin(a)*r*2.3)});
-const bead=new THREE.SphereGeometry(.07,8,6),spot=new THREE.Matrix4();
-[[ICE,pts.filter((_,i)=>i%9)],[HOT,pts.filter((_,i)=>!(i%9))]].forEach(([m,list])=>{const o=new THREE.InstancedMesh(bead,m,list.length);
-  list.forEach((p,i)=>o.setMatrixAt(i,spot.setPosition(p)));o.frustumCulled=false;o.castShadow=true;brain.add(o)});
-const syn=[];pts.forEach((p,i)=>pts.forEach((q,j)=>{if(j>i&&p.distanceTo(q)<1.15)syn.push(p,q)}));
-brain.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(syn),new THREE.LineBasicMaterial({color:0x2a3346,transparent:true,opacity:.35})));
-const sparks=Array.from({length:30},(_,i)=>({k:(i*37*2)%syn.length&~1,o:mesh(orb,HOT,[0,0,0],brain),s:i*.21}));
-DATA.brain.forEach((_,i)=>{const o=mesh(cube,i<6?DARK:HOT,pts[7+i*14].clone().multiplyScalar(1.14).toArray(),brain);o.scale.setScalar(.46);as(o,'stone');target('brain',i,o,.6)});
-/* כלים, בקרות ואישי: אייקון לכל פריט */
-['mail','calendar','userplus','map','doc','people','coins','clipboard','cap'].forEach((n,j)=>tile('tools',j,n,grid(j,9,3,2.2,2,5.4)));
-['clock','car','diff','wallet','scales','percent','warn'].forEach((n,j)=>tile('ctrl',j,n,grid(j,7,4,1.95,2.2,4.4)));
-['helmet','heart','wrench','briefcase','hammer','radar','phone','book'].forEach((n,j)=>tile('apps',j,n,grid(j,8,4,1.95,2.2,4.4)));
-/* הסמכות: מדליות (שורה במחשב, 2x2 בטלפון) */
-const medals=[];
-DATA.cert.forEach((_,i)=>{const g=new THREE.Group();g.userData.i=i;S('cert').add(g);
-  as(mesh(new THREE.TorusGeometry(1,.3,16,32),i%2?DARK:ICE,[0,0,0],g),'medal');mesh(new THREE.IcosahedronGeometry(.45),HOT,[0,0,0],g);
-  target('cert',i,g,1.6);medals.push(g)});
+function lobe(n,cx,cy,cz,rx,ry,rz,fold,col,keep){
+  n=Math.round(n);const P=[],C=[],c=new THREE.Color(),a=new THREE.Color(col[0]),b=new THREE.Color(col[1]);
+  for(let i=0;i<n;i++){const u=1-(i+.5)/n*2,r=Math.sqrt(1-u*u),t=i*2.39996,x=r*Math.cos(t),y=u,z=r*Math.sin(t);
+    /* הקפלים: מציירים רק את הנקודות שעל "רכס" של גל מעוות, וכך נוצרים פיתולים */
+    const w=Math.sin(x*fold+Math.sin(y*fold*.9+z*2)*1.9)+Math.sin(y*fold*1.15+Math.sin(z*fold*.8+x*3)*1.7)+Math.sin(z*fold*.95+Math.sin(x*fold*1.1)*1.5);
+    if(Math.abs(w)>keep)continue;
+    const lift=1+(1-Math.abs(w)/keep)*.06,flatY=y<-.35?-.35+(y+.35)*.45:y;
+    P.push(cx+x*rx*lift,cy+flatY*ry*lift,cz+z*rz*lift);c.copy(a).lerp(b,(x+1)/2);C.push(c.r,c.g,c.b)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));
+  brain.add(new THREE.Points(g,new THREE.PointsMaterial({size:.095,map:beadTex,vertexColors:true,transparent:true,depthWrite:false,fog:false})));
+}
+const beadTex=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'#fff');r.addColorStop(.55,'#fff');r.addColorStop(1,'#fff0');g.fillStyle=r;g.fillRect(0,0,32,32);return new THREE.CanvasTexture(c)})();
+const Q=LITE?.4:.8;
+lobe(26000*Q,0,.3,.55,3.1,2.15,.95,8.5,['#8f7dff','#ff8fc4'],.62);
+lobe(14000*Q,0,.3,-.55,3.1,2.15,.95,8.5,['#5a62c8','#a866a8'],.5);
+lobe(6000*Q,1.75,-1.3,0,1.15,.72,1.05,15,['#ff9a6a','#ffc08a'],.55);
+{const stem=new THREE.CatmullRomCurve3([[.55,-.9,0],[.9,-1.75,0],[.8,-2.55,0]].map(p=>new THREE.Vector3(...p)));
+  brain.add(new THREE.Mesh(new THREE.TubeGeometry(stem,24,.16,12),new THREE.MeshBasicMaterial({color:0x6c62c4,transparent:true,opacity:.5})))}
+/* שמונה הנושאים יושבים על פני המוח */
+[[-2.5,.5],[-1.5,1.75],[0,2.15],[1.6,1.8],[2.7,.6],[-1.9,-.55],[-.45,.45],[1.15,.35]].forEach(([x,y],i)=>{
+  const o=mesh(new THREE.SphereGeometry(.15,16,12),i<6?WHITE:ACCENT,[x,y,1.55],brain);ring(.3,o);target('brain',i,o,.6)});
+/* כלים, בקרות ואישי */
+['tools','ctrl','apps'].forEach(k=>DATA[k].forEach((it,j)=>card(k,j,it,grid(j,DATA[k].length,3,2.55,1.85,5.1))));
+/* תעודה: נייר בהיר, מסגרת כפולה, שם הקורס, הגוף והתאריך וחותם קטן */
+function certFace(c){
+  const k=LITE?.7:1,cv=document.createElement('canvas');cv.width=880*k;cv.height=640*k;const g=cv.getContext('2d'),t=new THREE.CanvasTexture(cv);t.anisotropy=8;g.scale(k,k);
+  const wrap=(text,max)=>text.split(' ').reduce((a,w)=>{const l=a.at(-1),n=l?l+' '+w:w;if(g.measureText(n).width>max&&l)a.push(w);else a[a.length-1]=n;return a},['']);
+  const draw=()=>{g.fillStyle='#f7f5ee';g.fillRect(0,0,880,640);
+    g.strokeStyle='#1d2a5c';g.lineWidth=10;g.strokeRect(26,26,828,588);g.lineWidth=2;g.strokeRect(46,46,788,548);
+    g.textAlign='center';g.direction='ltr';g.fillStyle='#c2410c';g.font='500 34px Rubik,sans-serif';g.fillText('CERTIFICATE',440,128);
+    g.fillStyle='#111723';g.font='700 62px Rubik,sans-serif';const lines=wrap(c.t,720);lines.forEach((l,k)=>g.fillText(l,440,262-(lines.length-1)*36+k*74));
+    g.direction=EN?'ltr':'rtl';g.fillStyle='#4b5468';g.font='400 38px Rubik,sans-serif';g.fillText(c.d||'',440,426);
+    g.strokeStyle='#9aa3bd';g.lineWidth=2;g.beginPath();g.moveTo(250,478);g.lineTo(630,478);g.stroke();
+    g.fillStyle='#ff6a2b';g.beginPath();g.arc(440,540,34,0,6.29);g.fill();g.strokeStyle='#fff';g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(424,541);g.lineTo(436,553);g.lineTo(458,528);g.stroke();
+    t.needsUpdate=true};
+  draw();document.fonts&&document.fonts.ready.then(draw);
+  return new THREE.MeshBasicMaterial({map:t,color:0xf0f2fa,toneMapped:false,fog:false});
+}
+DATA.cert.forEach((c,i)=>{const g=new THREE.Group();S('cert').add(g);
+  const o=edged(cube,box(0xc9cfe2,0xaab2cc,0xf2f4fb,0x8a93b0,certFace(c)),[0,0,0],g);o.scale.set(2.85,2.07,.14);
+  target('cert',i,g,1.6);place('cert',i,g,[i%2?-1.55:1.55,4.2-(i>>1)*2.35,0],2.85,2.07)});
 /* טכנולוגיות: טבעת לווינים */
-const hub=as(mesh(new THREE.IcosahedronGeometry(1.1,0),DARK,[0,3,0],S('skills')),'gem',[1.1,1.1,1.1]);
-DATA.skills.forEach((_,i)=>{const a=i/DATA.skills.length*6.283,o=mesh(cube,i===0?HOT:ICE,[Math.cos(a)*3.6,3+Math.sin(a)*2.1,Math.sin(a)*1.4],S('skills'));
-  o.scale.setScalar(.95);as(o,'stone');target('skills',i,o,1);movers.push({o,float:o.position.y,s:i,spin:1,amp:.1})});
+SEC[at('skills')].items.forEach((it,j,all)=>card('skills',j,it,grid(j,all.length,3,2.55,1.85,5.1)));
 /* הדמות המצוירת (js/me.js) הולכת איתך מתחנה לתחנה */
 Me.init();
 /* שביל, שלג וסמן */
 /* השביל נגמר בתחנת הסיום, אצל השולחן, ולא ממשיך הלאה */
 const END=-(N-1)*GAP+8;
-const way=new THREE.CatmullRomCurve3([...Array.from({length:N*2},(_,i)=>new THREE.Vector3(Math.sin(i*1.4)*2.6,.12,6-i*GAP/2)).filter(p=>p.z>END+6),new THREE.Vector3(0,.12,END)]);
-scene.add(new THREE.Mesh(new THREE.TubeGeometry(way,500,.04,6),new THREE.MeshBasicMaterial({color:0xff8a50,transparent:true,opacity:.55})));
+const flatWay=new THREE.CatmullRomCurve3([...Array.from({length:N*2},(_,i)=>new THREE.Vector3(Math.sin(i*1.4)*2.6,0,6-i*GAP/2)).filter(p=>p.z>END+6),new THREE.Vector3(0,0,END)]);
+const way=new THREE.CatmullRomCurve3(flatWay.getSpacedPoints(N*14).map(p=>new THREE.Vector3(p.x,Math.max(-1.6,warp(p.x,p.z))+.15,p.z)));
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(way,500,.055,6),new THREE.MeshBasicMaterial({color:0xff9a5c,fog:false})));
 const runners=Array.from({length:46},(_,i)=>{const o=new THREE.Mesh(orb,new THREE.MeshBasicMaterial({color:0xff6a2b}));scene.add(o);return{o,s:i/46}});
-const SN=REDUCED?0:(LITE?220:1800),sp=new Float32Array(SN*3);
-for(let i=0;i<SN;i++){sp[i*3]=(Math.random()-.5)*44;sp[i*3+1]=Math.random()*16;sp[i*3+2]=(Math.random()-.5)*44}
-const snowG=new THREE.BufferGeometry();snowG.setAttribute('position',new THREE.BufferAttribute(sp,3));
-const dot=document.createElement('canvas');dot.width=dot.height=32;{const g=dot.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'#fff');r.addColorStop(1,'#fff0');g.fillStyle=r;g.fillRect(0,0,32,32)}
-scene.add(new THREE.Points(snowG,new THREE.PointsMaterial({size:.11,map:new THREE.CanvasTexture(dot),transparent:true,depthWrite:false,opacity:.9})));
-const snow=scene.children.at(-1);
-const beam=new THREE.Group();scene.add(beam);
-beam.add(new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,4,8),new THREE.MeshBasicMaterial({color:0xff6a2b,transparent:true,opacity:.7})));
-beam.children[0].position.y=2.1;
-const halo=new THREE.Mesh(new THREE.TorusGeometry(.35,.05,8,32),new THREE.MeshBasicMaterial({color:0xff6a2b}));halo.rotation.x=Math.PI/2;beam.add(halo);
-
-/* החלפת הצורות אחרי שהקובץ נטען. אם הוא לא נטען נשארות הצורות הפשוטות */
-if(THREE.GLTFLoader&&!new URLSearchParams(location.search).has('classic'))new THREE.GLTFLoader().load('assets/3d/world.glb',gl=>{
-  const geo={},skins=new Map();gl.scene.children.forEach(n=>geo[n.name]=n.geometry);
-  shaped.forEach(([o,name,scale])=>{if(!geo[name])return;let m=skins.get(o.material);
-    if(!m){m=o.material.clone();m.vertexColors=true;skins.set(o.material,m)}
-    o.geometry=geo[name];o.material=m;if(scale)o.scale.set(...scale)});
-});
-
+Sky.init(scene,ratio,LITE);
 /* ---------- כניסה לדשבורד: המצלמה טסה לתוך המסך ---------- */
 let fly=null;const FLY=650;
 function zoom(j){
   const id=DATA.dash[j].id;if(!id||fly)return;chime(330,.6);
-  const open=()=>{dlg.querySelector('iframe').src=`dash/dash.html${EN?'?lang=en&v=2':'?v=2'}#/${id}`;dlg.showModal();fly=null};
+  const open=()=>{dlg.querySelector('iframe').src=`dash/dash.html${EN?'?lang=en&v=3':'?v=3'}#/${id}`;dlg.showModal();fly=null};
   if(REDUCED){open();return}
   const g=screens[j],to=new THREE.Vector3(0,0,1.9),look=new THREE.Vector3();g.localToWorld(to);g.getWorldPosition(look);
   fly={t0:performance.now(),from:cam.position.clone(),to,look};setTimeout(open,FLY);
@@ -379,18 +332,20 @@ const under=(x,y)=>{ray.setFromCamera({x:x/c.clientWidth*2-1,y:-y/c.clientHeight
   const h=ray.intersectObjects(targets[here].map(t=>t.o),true)[0];return h&&h.object.userData.t};
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;px=e.clientX;py=e.clientY});
 c.onpointerdown=e=>down=[e.clientX,e.clientY];
+c.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'||!down)return;const dx=e.clientX-down[0],dy=e.clientY-down[1];
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){pick(here,sel[here]+((dx>0)!==EN?1:-1));chime()}});
 c.onclick=e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>8)return;const t=under(e.clientX,e.clientY);if(!t)return;
   if(t.s===at('dash')&&sel[t.s]===t.j){zoom(t.j);return}
   pick(t.s,t.j);chime()};
 addEventListener('keydown',e=>{if(dlg.open)return;if(e.key===_t('ArrowLeft','ArrowRight'))pick(here,sel[here]+1);if(e.key===_t('ArrowRight','ArrowLeft'))pick(here,sel[here]-1)});
 function size(){R.setSize(c.clientWidth,c.clientHeight,false);cam.aspect=c.clientWidth/c.clientHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
-let born=null,last=null,slow=16,count=0,prev=0;
+let last=null,slow=16,count=0,prev=0;
 /* המצלמה מתאימה כל תחנה לשטח הפנוי שליד הטקסט, כדי ששום דבר לא ייחתך או יוסתר.
    לכל תחנה: מרכז (x,y) וחצי רוחב וגובה של מה שצריך להיכנס. */
-const BOX={intro:[0,2.4,4.4,2.5],exp:[0,2.1,4.9,2.2],dash:[0,3.6,7.2,3.5],proj:[-.1,3,3.7,2.95],brain:[0,2.9,3.6,2.85],
-  tools:[0,3.2,3.1,3.1],ctrl:[0,2.7,3.8,2.7],apps:[0,2.7,3.8,2.7],cert:[0,2.1,5,2.1],skills:[0,2.85,4.2,2.85],contact:[0,2.9,2.4,2.9]};
-const NARROW={dash:[0,2.2,1.8,2.15],cert:[0,2.8,2.8,2.75],intro:[0,2.4,4.1,2.4]};
+const BOX={intro:[0,2.4,4.4,2.5],exp:[0,3.25,4.3,2.4],dash:[0,3.6,7.2,3.5],proj:[0,3.2,3.3,2.4],brain:[0,2.9,3.7,2.85],
+  tools:[0,3.25,4,2.9],ctrl:[0,3.25,4,2.9],apps:[0,3.25,4,2.9],cert:[0,3,3.1,2.4],skills:[0,3.25,4,2.9],contact:[0,2.9,2.4,2.9]};
+const WALL=[0,3,2.05,1.55],NARROW={dash:[0,2.2,1.8,2.15],intro:[0,2.4,4.1,2.4],exp:WALL,proj:WALL,tools:WALL,ctrl:WALL,apps:WALL,cert:WALL,skills:WALL};
 let view=null;
 function fit(wide){
   const W=c.clientWidth,H=c.clientHeight,el=ins[here],r=el.getBoundingClientRect(),head=wide?70:66;
@@ -401,9 +356,11 @@ function fit(wide){
   const floor=wide?H-70:free[3]+4,man=wide?Math.min(H*.34,300):Math.min(165,(free[3]-head)*.36);
   if(SEC[here].key!=='contact')free[3]=Math.min(free[3],floor-man*(wide?.66:.8));
   const b=(!wide&&NARROW[SEC[here].key])||BOX[SEC[here].key],tan=Math.tan(cam.fov*Math.PI/360);
-  const fw=(free[2]-free[0])/W,fh=(free[3]-free[1])/H;
+  /* desktop: the character has its own column, so the screens use the full height beside it */
+  const room=wide&&!['intro','contact','dash'].includes(SEC[here].key)?[EN?free[0]:free[0]+W*.15,free[1],EN?free[2]-W*.15:free[2],H-84]:free;
+  const fw=(room[2]-room[0])/W,fh=(room[3]-room[1])/H;
   const d=Math.max(b[2]/(tan*cam.aspect*fw),b[3]/(tan*fh))*1.06+1.5;
-  return{x:b[0],y:b[1],d,ox:W/2-(free[0]+free[2])/2,oy:H/2-(free[1]+free[3])/2,free,floor,man};
+  return{x:b[0],y:b[1],d,ox:W/2-(room[0]+room[2])/2,oy:H/2-(room[1]+room[3])/2,free,floor,man};
 }
 const clamp=x=>Math.max(0,Math.min(1,x))||0; /* ||0: חלון בגובה אפס נותן 0/0 ותוקע את המצלמה */
 function frame(t){
@@ -411,7 +368,7 @@ function frame(t){
   if(prev&&t-prev<200)slow+=(t-prev-slow)*.05;prev=t;
   if(++count>90&&slow>22&&ratio>.7){ratio=Math.max(.7,ratio-.2);R.setPixelRatio(ratio);size();count=0;slow=16}
   if(dlg.open){requestAnimationFrame(frame);return} /* דשבורד פתוח: לא מציירים מאחוריו */
-  t*=.001;if(born===null)born=t;
+  t*=.001;
   const mt=REDUCED?0:t; // זמן התנועה: קפוא למי שביקש פחות תנועה
   let s=0;secs.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<=1)s=i+clamp(-r.top/r.height);
     /* הטקסט מתעמעם ביציאה ובכניסה כדי שלא יתנגשו */
@@ -434,9 +391,13 @@ function frame(t){
   screens.forEach((g,k)=>{const w=g.userData.wide,n=k-sel[at('dash')];
     v.set(wide?w.p.x:n*(EN?3.7:-3.7),wide?w.p.y+Math.sin(mt+k*1.7)*.1:3,wide?w.p.z:(n?-1.2:0));
     g.position.lerp(v,REDUCED?1:blend(.14));g.rotation.y=wide?w.ry:0});
-  medals.forEach((g,k)=>{const col=k%2,row=k>>1;
-    g.position.set(wide?(1.5-k)*2.5*(EN?-1:1):(col?-1.4:1.4)*(EN?-1:1),(wide?2.7:4.2-row*2.7)+Math.sin(mt+k*1.3)*.12,0);g.rotation.y=Math.sin(mt*.7+k*1.3)*.5});
-  const want=fit(wide);if(!view)view={...want};
+  cards.forEach(k=>{if(!stations[k.s].visible)return;const n=k.j-sel[k.s],g=k.g;
+    if(wide){v.set(k.pos[0]*(EN&&k.s===at('cert')?-1:1),k.pos[1]+Math.sin(mt+k.j*1.3)*.05,k.pos[2]);g.visible=true}
+    else{v.set(n*(EN?3.75:-3.75),3+Math.sin(mt+k.j)*.04,n?-1.4:.2);g.visible=Math.abs(n)<=1}
+    g.position.lerp(v,REDUCED?1:blend(.16));g.rotation.y=wide?k.ry+Math.sin(mt*.7+k.j*1.3)*.05:-n*.12;
+    k.scale=wide?1:3.5/k.w});
+  const want=fit(wide);
+  if(!view)view={...want};
   const ease=REDUCED?1:blend(.12);for(const k of ['x','y','d','ox','oy'])view[k]+=(want[k]-view[k])*ease;
   scene.fog.near=view.d+7;scene.fog.far=view.d+42;
   const W=c.clientWidth,H=c.clientHeight;
@@ -446,30 +407,22 @@ function frame(t){
     cam.position.set(view.x+(REDUCED?0:mx*2)+arc*3,view.y+view.d*lift-(REDUCED?0:my*1.2)+arc*3,z+view.d);cam.lookAt(view.x,view.y,z);
     cam.setViewOffset(W,H,view.ox,view.oy,W,H)}
   /* הדמות: כל שתי תחנות היא עוברת לצד השני של השטח הפנוי (הליכה מהצד), ובשאר המעברים הולכת לעומק */
-  {const f=want.free,key=SEC[here].key,end=key==='contact',fw=f[2]-f[0],far=Math.floor((here+1)/2)%2===(EN?0:1);
-   const to=wide?{x:end?f[0]+fw*.5:f[0]+fw*(far?.86:.14),y:H-(end?84:70),h:end?H*.66:want.man}
-                :{x:end?W/2:W*(far?.83:.17),y:want.floor,h:end?(want.floor-70)*.8:want.man};
+  {const f=want.free,key=SEC[here].key,fw=f[2]-f[0],big=key==='contact'||key==='intro';
+   /* תמיד באותו צד, הרחוק מהטקסט: כך כל מעבר בין תחנות הוא הליכה קדימה ולא חצייה הצידה */
+   const side=(at,off)=>EN?1-(big?off:at):(big?off:at);
+   const to=wide?{x:f[0]+fw*side(.14,.28),y:H-(big?84:70),h:big?H*(key==='intro'?.72:.66):want.man}
+                :{x:W*side(.17,.3),y:want.floor,h:big?(want.floor-70)*.8:want.man};
    to.mid=(f[0]+f[2])/2;
-   Me.update(steps/60,t,to,{station:here,still:REDUCED,pose:{intro:'hello',dash:'point',ctrl:'mag',cert:'medal',brain:'work',contact:'desk'}[key]});}
+   Me.update(steps/60,t,to,{station:here,still:REDUCED,pose:{intro:'hello',dash:'point',ctrl:'mag',apps:'scope',cert:'medal',brain:'work',contact:'desk'}[key]});}
   sun.position.set(8,16,z+6);sun.target.position.set(0,0,z);
-  /* הכיפה מתחילה כמעט בנויה, ומתפרקת כשיוצאים */
-  const built=REDUCED?clamp(cur*2.4):Math.max(0,1-(t-born)/1.1)**2*.22+clamp(cur*2.4);
-  if(dome)dome.visible=built<.25;
-  movers.forEach(o=>{
-    if(o.home){o.o.position.lerpVectors(o.home,o.away,Math.min(1,built));o.o.position.y+=Math.sin(mt*1.3+o.s)*.035}
-    else{o.o.position.y=o.float+Math.sin(mt+o.s)*o.amp;if(o.spin){o.o.rotation.y=mt*.35+o.s;o.o.rotation.x=Math.sin(mt*.3+o.s)*.3}if(o.sway)o.o.rotation.y=Math.sin(mt*.7+o.s)*o.sway}});
-  packets.forEach(p=>p.o.position.lerpVectors(p.e[0],p.e[1],(mt*.35+p.s)%1));
-  sparks.forEach(p=>p.o.position.lerpVectors(syn[p.k],syn[p.k+1],(mt*.8+p.s)%1));
-  runners.forEach(r=>{way.getPointAt((r.s+mt*.012)%1,r.o.position);r.o.position.y=.2});
-  core.rotation.y=mt*.3;brain.rotation.y=Math.sin(mt*.25)*.6;hub.rotation.set(mt*.2,mt*.3,0);
-  snow.position.set(0,0,z);for(let k=0;k<SN;k++){let y=sp[k*3+1]-.012-(k%5)*.003;if(y<0)y=16;sp[k*3+1]=y;sp[k*3]+=Math.sin(t+k)*.003}snowG.attributes.position.needsUpdate=true;
+  runners.forEach(r=>{way.getPointAt((r.s+mt*.012)%1,r.o.position);r.o.position.y+=.08});
+  brain.rotation.y=Math.sin(mt*.25)*.28;
+  Sky.update(mt,z);
   const over=px>=0&&!fly&&under(px,py);c.style.cursor=over?'pointer':'';
-  targets.forEach(list=>list.forEach(o=>{const on=o===tg,k=on?1.14:(o===over?1.07:1);o.o.scale.x+=(o.base.x*k-o.o.scale.x)*.15;o.o.scale.y+=(o.base.y*k-o.o.scale.y)*.15;o.o.scale.z+=(o.base.z*k-o.o.scale.z)*.15}));
+  targets.forEach(list=>list.forEach(o=>{const on=o===tg,c2=cards.find(q=>q.g===o.o),k=(on?1.07:(o===over?1.04:1))*(c2&&c2.scale||1);o.edges.forEach(m=>m.color.setHex(on?0xff8a50:LINE));o.o.scale.x+=(o.base.x*k-o.o.scale.x)*.15;o.o.scale.y+=(o.base.y*k-o.o.scale.y)*.15;o.o.scale.z+=(o.base.z*k-o.o.scale.z)*.15}));
   cam.updateMatrixWorld();scene.updateMatrixWorld();
   const settled=Math.abs(cur-here)<.12;
-  beam.visible=!!tg&&settled&&!fly&&SEC[here].key!=='brain';
-  if(tg&&settled){tg.o.getWorldPosition(v);beam.position.set(v.x,v.y+tg.top,v.z);halo.rotation.z=mt;halo.scale.setScalar(1+Math.sin(mt*3)*.15)}
-  const label=over||(settled&&SEC[here].key!=='dash'&&tg);
+  const label=SEC[here].key==='brain'&&(over||(settled&&tg));
   if(label&&!fly){label.o.getWorldPosition(v);v.y+=label.top;v.project(cam);tag.textContent=SEC[label.s].items[label.j].t;
     const tx=(v.x+1)/2*c.clientWidth,ty=(1-v.y)/2*c.clientHeight-8;tag.style.left=tx+'px';tag.style.top=ty+'px';tag.style.opacity=Math.abs(v.x)<.9&&ty>90?1:0}
   else tag.style.opacity=0;

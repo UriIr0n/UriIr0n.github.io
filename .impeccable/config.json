@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-29T11:36:27.574Z",
+        "reason": "Claude: CV page uses a system font on purpose so applicant-tracking parsers and the printed PDF read it reliably (resume-architecture rule)"
+      }
+    ]
+  }
+}

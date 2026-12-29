@@ -5,7 +5,7 @@ const DATA_EN = {
   lead: 'I build agents, automations and dashboards, and decide what the code does, what the model does and what stays with a person.',
   dash: [
     P('Recruiting at a glance', 'How many positions are open, what opened and closed, and which one to handle first. Updated twice a month.', ['Power BI', 'Power Query', 'DAX'], { id: 'recruit', k: '2', kl: 'updates a month' }),
-    P('Absences by department', 'Each manager sees their own department compared with the whole organisation, and only what they are allowed to see.', ['Power BI', 'DAX'], { id: 'hogwarts', k: 'RLS', kl: 'access per manager' }),
+    P('Absences by department', 'Each manager sees their own department compared with the whole organisation, and only what they are allowed to see.', ['Power BI', 'DAX'], { id: 'hogwarts', k: '25', kl: 'departments use it' }),
     P('Registration status: period comparison', 'A report that took four hours a week by hand now updates itself.', ['Power BI', 'Python'], { id: 'claude', k: '4 h', kl: 'saved a week' }),
     P('Senior staff breakdown', 'An organisation tree you can open branch by branch: positions, gaps and how the budget changed.', ['Power BI', 'DAX'], { id: 'nasa', k: '60+', kl: 'calculated measures' }),
     P('Employee profile', 'Age, seniority and gender on one screen. Click one chart and the others filter with it.', ['Power BI', 'DAX'], { id: 'olympic', k: '3', kl: 'traits on one screen' }),
@@ -13,9 +13,9 @@ const DATA_EN = {
     P('Research budgets', 'Budget and number of studies by year, faculty and funder.', ['Power BI'], { id: 'research', when: 'In use' })
   ],
   proj: [
-    P('A chatbot that answers from procedures', 'Answers employees only from approved sources. When there is no answer, it sends them to a person. I tested that it does not invent answers or obey instructions meant to trick it.', ['Agents & LLM', 'Python', 'Security'], { when: 'In pilot' }),
+    P('A chatbot that answers from procedures', 'Answers employees only from approved sources. When there is no answer, it sends them to a person. Tested on 44 cases, including attempts to make it invent an answer or obey misleading instructions.', ['Agents & LLM', 'Python', 'Security'], { when: 'In pilot' }),
     P('The librarian: points you to the right tool', 'An employee writes what they need and the agent points to a tool, guide or procedure. Built by a team of three.', ['Agents & LLM', 'Security'], { when: 'In progress' }),
-    P('Research grant call screening', 'Reads research grant calls and produces a screening report and an executive summary. Checking proposals against fund rules is still in development.', ['Agents & LLM', 'Python'], { when: 'In use' }),
+    P('Research grant call screening', 'Checks each grant call against the profiles of 595 researchers, and produces a screening report and an executive summary. Checking proposals against fund rules is still in development.', ['Agents & LLM', 'Python'], { when: 'In use' }),
     P('An agent that checks supplier prices', 'Compares every catalogue item with the market price and flags gaps and duplicates.', ['Agents & LLM', 'Python'], { when: 'In progress' })
   ],
   brain: [
@@ -72,7 +72,7 @@ const DATA_EN = {
     P('AI Agent Fundamentals', 'Databricks, December 2026', ['Agents & LLM'], { href: 'https://credentials.databricks.com/c5d5041c-4063-4a87-8823-b6a396b6fbdc' }),
     P('Generative AI Fundamentals', 'Databricks, November 2026', ['Agents & LLM'], { href: 'https://credentials.databricks.com/d8f1cb54-2351-4e04-92b8-5b06d7be6256' }),
     P('Power BI Desktop for Business Intelligence', 'Udemy, 17 hours, July 2026', ['Power BI'], { href: 'https://ude.my/UC-8b603235-0269-4ea1-9c17-48559e9aafaf' }),
-    P('Machine Learning with Python: Foundations', '', ['Python', 'ML'])
+    P('Machine Learning with Python: Foundations', 'LinkedIn Learning, May 2025', ['Python', 'ML'])
   ],
   skills: [
     ['BI and data', 'Power BI, DAX, Power Query, Data modelling, RLS, Power BI Service, Microsoft Fabric, SQL, Excel and Power Pivot'],
@@ -86,6 +86,6 @@ const DATA_EN = {
   contact: [
     ['uriiron20@gmail.com', 'mailto:uriiron20@gmail.com'], ['052-624-6347', 'tel:0526246347'],
     ['LinkedIn', 'https://www.linkedin.com/in/uri-iron/'], ['GitHub', 'https://github.com/UriIr0n'],
-    ['Resume', 'assets/Uri-Iron-CV.pdf']
+    ['CV', 'cv/']
   ]
 };

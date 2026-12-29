@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://uriir0n.github.io/sitemap.xml

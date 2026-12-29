@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"><base href="../"><!-- נבנה מ-index.html על ידי build/pages.js. לא עורכים כאן --><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--head-->
+<title>Uri Iron | Data &amp; AI Automation Analyst</title>
+<meta name="description" content="Uri Iron, industrial engineer. Builds Power BI dashboards, Python automations and AI agents. Open the dashboards and play with them.">
+<link rel="canonical" href="https://uriir0n.github.io/en/">
+<link rel="alternate" hreflang="he" href="https://uriir0n.github.io/"><link rel="alternate" hreflang="en" href="https://uriir0n.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://uriir0n.github.io/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://uriir0n.github.io/en/"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Uri Iron | Data &amp; AI Automation Analyst"><meta property="og:description" content="Uri Iron, industrial engineer. Builds Power BI dashboards, Python automations and AI agents. Open the dashboards and play with them.">
+<meta property="og:image" content="https://uriir0n.github.io/img/og-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Uri Iron | Data &amp; AI Automation Analyst">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","inLanguage":"en","url":"https://uriir0n.github.io/en/","mainEntity":{"@type":"Person","@id":"https://uriir0n.github.io/#uri","name":"Uri Iron","alternateName":"אורי עירון","jobTitle":"Data & AI Automation Analyst","description":"Industrial engineer. Currently at Ariel University, building dashboards, automations and AI agents. Open to my next role in central Israel.","image":"https://uriir0n.github.io/assets/uri.jpg","url":"https://uriir0n.github.io/","worksFor":{"@type":"CollegeOrUniversity","name":"Ariel University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Ariel University"},"knowsAbout":["Power BI","DAX","Python","SQL","Process automation","AI agents","RAG","LLM evaluation"],"sameAs":["https://www.linkedin.com/in/uri-iron/","https://github.com/UriIr0n"]}}</script>
+<script>document.documentElement.classList.add('js')</script>
+<!--/head-->
+<meta name="theme-color" content="#05081a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111723'/><rect x='7' y='17' width='4' height='8' fill='%23ffffff'/><rect x='14' y='11' width='4' height='14' fill='%23ff6a2b'/><rect x='21' y='14' width='4' height='11' fill='%23ffffff'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--sky:#05081a}body{background:var(--sky);color:#eef2ff;font-family:Rubik,sans-serif;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;touch-action:pan-y}
+header{position:fixed;top:0;inset-inline:0;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;z-index:5;font-size:14px;pointer-events:none}
+header b{font-size:21px;font-weight:900;transition:opacity .3s}
+header div{display:flex;gap:8px;pointer-events:auto}
+header a,header button{color:#fff;background:#111723;border:0;font-weight:700;font-size:14px;text-decoration:none;padding:9px 16px}
+header button{background:none;color:#111723;border:1.5px solid #111723}
+html{scroll-snap-type:y mandatory}
+section{height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;z-index:2;pointer-events:none}
+.box{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:0 4vw}
+.in{width:min(400px,100%)}
+.in>*{pointer-events:auto}
+.in.gone>*{pointer-events:none}
+h1,h2{font-weight:900;line-height:1;text-shadow:0 0 26px #d5dce6,0 0 8px #d5dce6}
+h1{font-size:clamp(46px,6.4vw,96px)}h2{font-size:clamp(30px,3.6vw,50px)}
+.role{font-size:clamp(20px,2vw,27px);font-weight:700;line-height:1.2;margin-top:10px}
+.lead{margin-top:12px;font-size:17px;line-height:1.55;text-shadow:0 0 14px #d5dce6}
+.proof{display:flex;gap:8px;margin-top:18px}
+.proof div{flex:1;background:#f6f8fbe0;padding:10px 12px;font-size:12px;line-height:1.35}
+.proof b{display:block;font-size:26px;font-weight:900;color:#c2410c;line-height:1.1}
+.cta{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.cta button{background:#111723;color:#fff;border:0;padding:12px 22px;font-weight:700;font-size:15px}
+.cta button+button{background:#f6f8fbcc;color:#111723;border:1.5px solid #111723}
+.card{margin-top:16px;background:#f6f8fbf0;padding:18px 20px;box-shadow:0 24px 50px #2a33461f}
+.card small{color:#4b5468;font-size:13px}
+.card h3{font-size:21px;line-height:1.2;margin:4px 0 8px}
+.card p{font-size:15px;line-height:1.55}
+.card a,.card .zoom{display:inline-block;margin-top:12px;margin-inline-end:14px;font-weight:700;font-size:14px;color:#111723;background:none;border:0;border-bottom:2px solid #ff6a2b}
+.card .zoom{background:#ff6a2b;border:0;padding:10px 18px}
+.nav2{display:flex;align-items:center;gap:8px;margin-top:14px}
+.nav2 button{background:#111723;color:#fff;border:0;padding:8px 16px;font-size:14px}
+.nav2 span{font-variant-numeric:tabular-nums;font-size:13px;color:#4b5468;margin-inline:auto}
+.nav2 .all{background:none;color:#111723;border:1.5px solid #111723}
+.list{display:none;margin-top:12px;max-height:34vh;overflow:auto;border-top:1px solid #c9d0dc}
+.list.open{display:block}
+.list button{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid #d9dee8;padding:8px 2px;font-size:14px}
+.list button[aria-current=true]{font-weight:700;color:#c2410c}
+/* דשבורדים: כל השמות גלויים */
+.chips .list{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-height:none;border:0;margin:0 0 14px}
+.chips .list button{border:1px solid #c9d0dc;padding:7px 8px;font-size:12.5px;line-height:1.25}
+.chips .list button[aria-current=true]{background:#111723;color:#fff}
+.chips .all,.chips .nav2{display:none}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px}.card .tags span{border:1px solid #c9d0dc;background:#fff;padding:5px 9px;font-size:13px;line-height:1.3}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.links a{background:#111723;color:#fff;text-decoration:none;padding:11px 18px;font-weight:500;font-size:14px}
+#dots{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:2px;background:#111723e8;padding:5px;max-width:96vw;overflow-x:auto;scrollbar-width:none}
+#dots button{background:none;border:0;color:#dfe4ee;white-space:nowrap;padding:7px 13px;font-size:13px}
+#dots button[aria-current=true]{background:#ff6a2b;color:#111723;font-weight:700}
+#tag{position:fixed;z-index:3;transform:translate(-50%,-100%);background:#111723;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+/* דשבורד: חלון שנפתח מתוך המסך שנבחר, והחלל נשאר סביבו */
+dialog{margin:auto;padding:0;border:1px solid #6f86d8;border-radius:12px;overflow:hidden;width:min(1200px,86vw);max-width:none;height:84vh;height:84dvh;max-height:none;background:#0b1130;box-shadow:0 16px 50px #0009}
+dialog[open]{display:flex;flex-direction:column;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+dialog::backdrop{background:#05081a59;animation:dim .45s ease-out}
+@keyframes in{from{opacity:0;transform:scale(.14)}}@keyframes dim{from{opacity:0}}
+#dlg .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;background:#131b44;border-bottom:1px solid #2a3677;color:#eef2ff;font-size:15px}
+[dir=rtl] #dlg .bar{padding:10px 16px 10px 10px}
+#dlg .bar b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dlg button{flex:none;background:#ff6a2b;color:#111723;border:0;font-weight:700;font-size:14px;padding:9px 16px}
+dialog iframe{flex:1;width:100%;border:0;background:#0b1130;color-scheme:dark}
+@media(max-width:800px){dialog{width:calc(100vw - 12px);height:calc(100dvh - 12px)}}
+@media(max-width:800px){
+  .box{align-items:flex-end;padding:0 4vw calc(68px + env(safe-area-inset-bottom))}
+  #tag{display:none}
+  .card .tags span{padding:4px 8px;font-size:12px}
+  #dots{-webkit-mask:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);mask:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+  .card{box-shadow:0 8px 20px #2a33461f}
+  .in{width:100%}h1{font-size:46px}h2{font-size:25px}.role{font-size:18px;margin-top:4px}.lead{font-size:14px;margin-top:8px}
+  .proof{margin-top:10px;gap:5px}.proof div{padding:7px 8px;font-size:11px}.proof b{font-size:20px}
+  .cta{margin-top:10px}.cta button{padding:11px 18px}
+  h2~.lead{display:none}
+  .card{margin-top:8px;padding:12px 14px}.card h3{font-size:17px}.card p{font-size:13.5px}
+  .nav2{margin-top:10px}.nav2 button{min-height:44px}.list{max-height:24svh}.list button{padding:11px 2px}
+  .chips .list{display:flex;overflow-x:auto;margin-bottom:10px}.chips .list button{flex:0 0 auto;width:auto;padding:9px 12px}
+  body:after{content:"";position:fixed;inset:auto 0 0;height:56svh;z-index:0;pointer-events:none;background:linear-gradient(#dfe5ee00,#dfe5eecc 45%,#dfe5ee)}
+  #dots{bottom:calc(8px + env(safe-area-inset-bottom));width:96vw}#dots button{min-height:44px}
+  header b,.nav2 span{white-space:nowrap}
+  header{padding:calc(12px + env(safe-area-inset-top)) 4vw 26px;background:linear-gradient(#cfd6e2 45%,#cfd6e200)}
+  header b{font-size:18px}header a,header button{font-size:12.5px;padding:7px 11px}
+}
+@media(max-width:800px){.icons{margin-top:6px}}
+@media(max-height:620px){h1{font-size:38px}h2{font-size:21px}.card p{font-size:12.5px}.card{padding:10px 12px}.proof{display:none}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+/* חלל: הרקע כהה, והכרטיסים נשארים בהירים */
+h1,h2{text-shadow:0 0 26px var(--sky),0 0 8px var(--sky)}.lead{text-shadow:0 0 14px var(--sky)}
+.card,.proof div,dialog{color:#111723}
+header a{background:#f6f8fb;color:#111723}header button{color:#eef2ff;border-color:#8fa3d8}
+.cta button{background:#ff6a2b;color:#111723}.links a{background:#f6f8fb;color:#111723}
+#tag{background:#f6f8fb;color:#111723}#dots{background:#1b2350;border:1px solid #6f86d8}
+@media(max-width:800px){body:after{background:linear-gradient(transparent,color-mix(in srgb,var(--sky) 80%,transparent) 45%,var(--sky))}header{background:linear-gradient(var(--sky) 45%,transparent)}}
+/* תחנת הסיום */
+.reach>a{display:block;margin:0;padding:10px 0;border:0;border-bottom:1px solid #c9d0dc;font-size:20px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.reach>a:first-child{padding-top:0}.reach>a small{display:block;font-weight:400}.reach>a:hover bdi{text-decoration:underline;text-decoration-color:#ff6a2b;text-underline-offset:4px}
+.reach .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.reach .go a{margin:0;border:1.5px solid #111723;padding:10px 16px;font-size:15px;text-decoration:none}
+.reach .go .main{background:#ff6a2b;border-color:#ff6a2b}
+@media(max-width:800px){.reach>a{font-size:18px}.reach .go a{padding:11px 14px;font-size:14px}}
+/* הטקסט המלא של האתר, למנועי חיפוש ולמי שבלי JavaScript. הסקריפט מחליף אותו */
+.js .pre{display:none}
+.pre{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:90px 5vw 60px;line-height:1.6}
+.pre h2{margin:40px 0 10px}.pre li{margin:0 20px 10px}.pre a{color:#ffb08a}
+/* בלי תלת־ממד */
+.flat canvas{display:none}.flat .box{justify-content:center}.flat .in{width:min(560px,100%)}.flat .nav2 .all{display:inline-block}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><b id="brand">Uri Iron</b><div><button id="lng" type="button">עברית</button><button id="snd" type="button" aria-pressed="false">Sound</button><a id="cv" target="_blank" rel="noopener">CV</a></div></header>
+<main id="m"><!--static--><div class="pre"><h1>Uri Iron</h1>
+<p><bdi>Data &amp; AI Automation Analyst</bdi></p>
+<p>Industrial engineer. Currently at Ariel University, building dashboards, automations and AI agents. Open to my next role in central Israel.</p>
+<h2>Dashboards</h2>
+<ul><li><b>Recruiting at a glance</b><br>How many positions are open, what opened and closed, and which one to handle first. Updated twice a month. <br>2 updates a month <a href="dash/dash.html?lang=en#/recruit">Open dashboard</a></li>
+<li><b>Absences by department</b><br>Each manager sees their own department compared with the whole organisation, and only what they are allowed to see. <br>25 departments use it <a href="dash/dash.html?lang=en#/hogwarts">Open dashboard</a></li>
+<li><b>Registration status: period comparison</b><br>A report that took four hours a week by hand now updates itself. <br>4 h saved a week <a href="dash/dash.html?lang=en#/claude">Open dashboard</a></li>
+<li><b>Senior staff breakdown</b><br>An organisation tree you can open branch by branch: positions, gaps and how the budget changed. <br>60+ calculated measures <a href="dash/dash.html?lang=en#/nasa">Open dashboard</a></li>
+<li><b>Employee profile</b><br>Age, seniority and gender on one screen. Click one chart and the others filter with it. <br>3 traits on one screen <a href="dash/dash.html?lang=en#/olympic">Open dashboard</a></li>
+<li><b>Publication output</b> (In use)<br>Five years of publications by institution, faculty and department, with journal ranking. <a href="dash/dash.html?lang=en#/pubs">Open dashboard</a></li>
+<li><b>Research budgets</b> (In use)<br>Budget and number of studies by year, faculty and funder. <a href="dash/dash.html?lang=en#/research">Open dashboard</a></li></ul>
+<h2>Agents and chatbots</h2>
+<ul><li><b>A chatbot that answers from procedures</b> (In pilot)<br>Answers employees only from approved sources. When there is no answer, it sends them to a person. Tested on 44 cases, including attempts to make it invent an answer or obey misleading instructions.</li>
+<li><b>The librarian: points you to the right tool</b> (In progress)<br>An employee writes what they need and the agent points to a tool, guide or procedure. Built by a team of three.</li>
+<li><b>Research grant call screening</b> (In use)<br>Checks each grant call against the profiles of 595 researchers, and produces a screening report and an executive summary. Checking proposals against fund rules is still in development.</li>
+<li><b>An agent that checks supplier prices</b> (In progress)<br>Compares every catalogue item with the market price and flags gaps and duplicates.</li></ul>
+<h2>How I work with AI</h2>
+<ul><li><b>The brain: rules and memory</b> (Used daily)<br>Layers of instructions and memory, so Claude knows the project, my preferences and past decisions without being told again.</li>
+<li><b>Learns from mistakes</b> (Used daily)<br>Every mistake is written down with the habit that prevents it. A mistake that repeats becomes a rule.</li>
+<li><b>Ready instructions for repeat work</b> (Used daily)<br>Work that repeats, such as research, resumes, reviews or summaries, is written once as a skill and done that way from then on.</li>
+<li><b>Automatic gatekeepers</b> (Used daily)<br>They block code saved from the wrong account, and data files about to enter it.</li>
+<li><b>Helper agents and review</b> (Used daily)<br>Large jobs are split between several agents, each with a model that fits the task, and checked before delivery.</li>
+<li><b>Upkeep and backup</b> (Used daily)<br>Daily backup and a weekly report on old tools and notes. Nothing is deleted without approval.</li>
+<li><b>expert-framing</b> (Open to all)<br>An add-on that makes Claude choose a professional angle before answering. Published with a blind test. <a href="https://github.com/UriIr0n/expert-framing">Link</a></li>
+<li><b>passdown</b> (Open to all)<br>Saves what happened in a conversation, so the next one picks up at the same point. <a href="https://github.com/UriIr0n/claude-skills-shared">Link</a></li></ul>
+<h2>Tools and automations</h2>
+<ul><li><b>A report that updates from email</b> (In use)<br>A scheduled task picks up a weekly report from email and updates the dashboard. Four hours less manual work a week.</li>
+<li><b>Yearly events board</b> (In use)<br>Replaced an Excel file: a calendar, preparation reminders and a plan file you can send.</li>
+<li><b>Refer a friend</b> (In use)<br>Puts referrals from email into a tracking table and opens a draft reply.</li>
+<li><b>Systems map</b> (In use)<br>A card for each system: what it does, for whom, where it lives and how to run it.</li>
+<li><b>Fixing digital forms</b> (On request)<br>A department sends a PDF form that gets stuck, and receives a working form with a guide.</li>
+<li><b>Updating who reviews whom</b> (On request)<br>Splits the list by department, drafts the emails, merges the replies and checks for errors.</li>
+<li><b>Clearing pension fund debts</b> (On request)<br>Finds debts that were already settled and marks them, so nobody handles them again.</li>
+<li><b>Industry readiness survey</b> (Finished)<br>An anonymous questionnaire for graduates and a password-protected findings dashboard.</li>
+<li><b>Employee training system</b> (Prototype)<br>Course catalogue, sign-up with limited seats, attendance and feedback. Runs on invented data.</li>
+<li><b>App for safety inspections</b> (For a client)<br>Works offline, syncs between phones and produces a PDF report. Built for a client.</li></ul>
+<h2>Checks and controls</h2>
+<ul><li><b>Attendance control</b> (In use)<br>Takes the report of attendance corrections and produces a monthly file of exceptions.</li>
+<li><b>Lecturer report control</b> (In use)<br>Compares travel reports with the teaching schedule and flags exceptions.</li>
+<li><b>Weekly payroll comparison</b> (In use)<br>Updates the working file from the new report and marks what changed.</li>
+<li><b>Lecturer travel refunds</b> (In use)<br>Calculates every quarter who is eligible for a refund and how much.</li>
+<li><b>Matching claims to payments</b> (In use)<br>Cross-checks reserve duty claims against what was paid. The AI only sees masked data.</li>
+<li><b>Study subsidy control</b> (On request)<br>Checks payments against limits, from a file with hundreds of sheets.</li>
+<li><b>Irregular positions tracking</b> (In use)<br>Finds duplicate positions and job percentages that do not match the position.</li></ul>
+<h2>Personal projects</h2>
+<ul><li><b>Regesh: day centre management</b> (Personal)<br>Instructors log activity from their phone and the manager sees reports.</li>
+<li><b>Automation that proposes its own fix</b> (Personal)<br>When something breaks, an agent prepares a fix and waits for approval.</li>
+<li><b>Agents for job search</b> (Personal)<br>They scan openings, check the fit and review the resume. A person does the applying.</li>
+<li><b>An agent that builds its own tools</b> (Prototype)<br>Writes a missing tool, tests it in an isolated space and waits for approval.</li>
+<li><b>Trending projects radar</b> (Personal)<br>Every morning it collects popular GitHub projects, compares them with my profile and suggests what to adopt. Adopting waits for approval.</li>
+<li><b>Memory for a WhatsApp assistant (Muse)</b> (Personal)<br>A private repository from which Meta's assistant reads my background and working rules.</li>
+<li><b>Training radar</b> (Personal)<br>Checks automatically for new courses and certificates and sends a summary.</li></ul>
+<h2>Certificates</h2>
+<ul><li><b>AI Agent Fundamentals</b><br>Databricks, December 2026 <a href="https://credentials.databricks.com/c5d5041c-4063-4a87-8823-b6a396b6fbdc">Link</a></li>
+<li><b>Generative AI Fundamentals</b><br>Databricks, November 2026 <a href="https://credentials.databricks.com/d8f1cb54-2351-4e04-92b8-5b06d7be6256">Link</a></li>
+<li><b>Power BI Desktop for Business Intelligence</b><br>Udemy, 17 hours, July 2026 <a href="https://ude.my/UC-8b603235-0269-4ea1-9c17-48559e9aafaf">Link</a></li>
+<li><b>Machine Learning with Python: Foundations</b><br>LinkedIn Learning, May 2025</li></ul>
+<h2>Tools and technologies</h2>
+<ul><li><b>BI and data</b>: Power BI, DAX, Power Query, Data modelling, RLS, Power BI Service, Microsoft Fabric, SQL, Excel and Power Pivot</li>
+<li><b>Automation</b>: Python, pandas, Task Scheduler, Power Automate, Apps Script, GitHub Actions, PythonAnywhere</li>
+<li><b>AI and agents</b>: RAG, Evals, Prompt injection defence, Claude Code, MCP, Gemini, NotebookLM</li>
+<li><b>Apps</b>: React, FastAPI, Supabase, Cloudflare Workers, PWA</li>
+<li><b>Machine learning</b>: scikit-learn, NumPy, SciPy, OpenCV, Matplotlib, Seaborn, C#</li>
+<li><b>With people</b>: Gathering requirements from managers, Presenting to management, User training, PowerPoint and Word</li>
+<li><b>Languages</b>: Hebrew (native), English (high level)</li></ul>
+<h2>Contact</h2>
+<p><a href="mailto:uriiron20@gmail.com">uriiron20@gmail.com</a> · <a href="tel:0526246347">052-624-6347</a> · <a href="https://www.linkedin.com/in/uri-iron/">LinkedIn</a> · <a href="https://github.com/UriIr0n">GitHub</a> · <a href="cv/">CV</a> · <a href="./">עברית</a></p></div><!--/static--></main>
+<div id="tag"></div>
+<nav id="dots" aria-label="תחנות"></nav>
+<dialog id="dlg" aria-labelledby="dlgt"><div class="bar"><b id="dlgt"></b><button type="button">✕ סגירה</button></div><iframe title="דשבורד אינטראקטיבי"></iframe></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<div id="visitor-count" hidden></div>
+<script src="js/icons.js?v=1"></script>
+<script src="content.js?v=5"></script>
+<script src="content.en.js?v=5"></script>
+<script>
+/* ---------- שפה: העמוד en/ נבנה מהקובץ הזה (build/pages.js) ---------- */
+const EN=document.documentElement.lang==='en',_t=(he,en)=>EN?en:he;
+if(EN){Object.assign(DATA,DATA_EN);
+  brand.textContent=DATA.name;snd.textContent='Sound';cv.textContent='CV';dots.setAttribute('aria-label','Stations');
+  dlg.querySelector('button').textContent='✕ Close';dlg.querySelector('iframe').title='Interactive dashboard'}
+lng.textContent=EN?'עברית':'English';
+lng.onclick=()=>{location.href=EN?'./':'en/'};
+
+/* ---------- תוכן: סדר התחנות ---------- */
+const SEC=[
+  {key:'intro',nav:_t('פתיחה','Start')},
+  {key:'dash',nav:_t('דשבורדים','Dashboards'),h:_t('דשבורדים','Dashboards'),lead:_t('פותחים מסך, לוחצים על גרף והכול מסתנן. הנתונים בדיוניים.','Open a screen, click a chart and everything filters. All data is invented.'),items:DATA.dash},
+  {key:'proj',nav:_t('סוכנים','Agents'),h:_t('סוכנים וצ\'אטבוטים','Agents and chatbots'),items:DATA.proj},
+  {key:'brain',nav:_t('עבודה עם AI','Working with AI'),h:_t('איך אני עובד עם\u00a0AI','How I work with AI'),lead:_t('המערכת שבניתי סביב Claude, עוזר ה-AI שאני עובד איתו: מה הוא זוכר, מה אסור לו ומי בודק אותו.','What I built around Claude, the AI assistant I work with: what it remembers, what it may not do and who checks it.'),items:DATA.brain},
+  {key:'tools',nav:_t('כלים','Tools'),h:_t('כלים ואוטומציות','Tools and automations'),items:DATA.tools},
+  {key:'ctrl',nav:_t('בקרות','Controls'),h:_t('בדיקות ובקרות','Checks and controls'),lead:_t('כלים שמשווים בין קבצים ומסמנים מה לא מסתדר.','Tools that compare files and flag what does not add up.'),items:DATA.ctrl},
+  {key:'apps',nav:_t('אישי','Personal'),h:_t('פרויקטים אישיים','Personal projects'),items:DATA.apps},
+  {key:'cert',nav:_t('הסמכות','Certificates'),h:_t('הסמכות','Certificates'),items:DATA.cert},
+  {key:'skills',nav:_t('טכנולוגיות','Tech'),h:_t('כלים וטכנולוגיות','Tools and technologies'),items:DATA.skills.map(([t,d])=>({t,tags:d.split(', ')}))},
+  {key:'contact',nav:_t('קשר','Contact'),h:_t('בואו נדבר','Let\'s talk')}
+];
+const at=k=>SEC.findIndex(s=>s.key===k);
+const links=Icons.row(DATA.contact);
+/* תחנת הסיום: הפרטים כתובים במלואם, כדי שאפשר יהיה להעתיק אותם */
+const [mail,tel,li,gh,cvl]=DATA.contact;
+const reach=`<div class="card reach"><a href="${mail[1]}"><small>${_t('מייל','Email')}</small><bdi>${mail[0]}</bdi></a><a href="${tel[1]}"><small>${_t('טלפון','Phone')}</small><bdi>${tel[0]}</bdi></a>
+<div class="go"><a class="main" href="${cvl[1]}">${cvl[0]}</a><a href="${li[1]}" target="_blank" rel="noopener">${li[0]}</a><a href="${gh[1]}" target="_blank" rel="noopener">${gh[0]}</a></div></div>`;
+const INUSE=[...DATA.proj,...DATA.tools,...DATA.ctrl].filter(x=>x.when===_t('בשימוש','In use')).length;
+const intro=`<h1>${DATA.name}</h1><p class="role" dir="ltr" style="text-align:${_t('right','left')}">${DATA.title}</p>
+<p class="lead">${_t('מהנדס תעשייה וניהול. כיום באוניברסיטת אריאל, בונה דשבורדים, אוטומציות וסוכני AI. פתוח לתפקיד הבא באזור המרכז.','Industrial engineer. Currently at Ariel University, building dashboards, automations and AI agents. Open to my next role in central Israel.')}</p>
+<div class="proof"><div><b>4</b>${_t('שעות עבודה ידנית פחות בשבוע','hours less manual work a week')}</div><div><b>25</b>${_t('מחלקות עובדות עם דשבורד ההיעדרויות','departments use the absence dashboard')}</div><div><b>${INUSE}</b>${_t('אוטומציות וכלים בשימוש','automations and tools in use')}</div></div>
+<div class="cta"><button type="button" data-go="contact">${_t('צרו קשר','Contact me')}</button><button type="button" data-go="dash">${_t('לדשבורדים','See dashboards')}</button></div>${links}`;
+m.innerHTML=SEC.map((s,i)=>`<section><div class="box"><div class="in">${
+  s.key==='intro'?intro
+  :s.items?`<h2>${s.h}</h2>${s.lead?`<p class="lead">${s.lead}</p>`:''}<div class="card${s.key==='dash'?' chips':''}" data-s="${i}" aria-live="polite">${s.key==='dash'?`<div class="list">${s.items.map((it,j)=>`<button data-j="${j}">${it.t}</button>`).join('')}</div>`:''}<div class="one"></div><div class="nav2"><button data-d="-1">${_t('הקודם','Previous')}</button><button data-d="1">${_t('הבא','Next')}</button><span dir="ltr"></span><button class="all" aria-expanded="false">${_t('הכול','All')}</button></div>${s.key==='dash'?'':`<div class="list">${s.items.map((it,j)=>`<button data-j="${j}">${it.t}</button>`).join('')}</div>`}</div>`
+  :`<h2>${s.h}</h2><p class="lead">${_t('אני פתוח לתפקיד הבא, באזור המרכז.','I am open to my next role in central Israel.')}</p>${reach}`}</div></div></section>`).join('');
+cv.href=DATA.contact.at(-1)[1];
+const secs=[...document.querySelectorAll('section')],ins=secs.map(e=>e.querySelector('.in'));
+const sel=SEC.map(()=>0);
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const go=i=>scrollTo({top:secs[i].offsetTop+4,behavior:REDUCED||innerWidth<=800?'auto':'smooth'});
+
+/* ---------- צליל עדין, כבוי עד שמדליקים ---------- */
+let ac=null,sound=false;
+function chime(f=520,len=.18){if(!sound)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;
+  o.type='sine';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*1.5,n+len);
+  g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.06,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+len);
+  o.connect(g).connect(ac.destination);o.start(n);o.stop(n+len)}
+snd.onclick=()=>{sound=!sound;if(sound){ac=ac||new AudioContext();ac.resume();chime(660,.3)}snd.textContent=sound?_t('צליל פועל','Sound on'):_t('צליל','Sound');snd.setAttribute('aria-pressed',sound)};
+
+function pick(i,j){
+  const s=SEC[i];if(!s.items)return;const n=s.items.length;j=((j%n)+n)%n;sel[i]=j;
+  const it=s.items[j],card=m.querySelector(`.card[data-s="${i}"]`),dash=s.key==='dash';
+  card.querySelector('.one').innerHTML=`${it.when||it.kl?`<small>${it.when||it.k+' '+it.kl}</small>`:''}<h3>${it.t}</h3>${it.d?`<p>${it.d}</p>`:''}${s.key==='skills'?`<div class="tags">${it.tags.map(x=>`<span><bdi>${x}</bdi></span>`).join('')}</div>`:''}${dash?`<button class="zoom">${_t('להיכנס לדשבורד','Open dashboard')}</button>`:''}${it.href?`<a href="${it.href}" target="_blank" rel="noopener">${_t('לפתוח','Open')}</a>`:''}`;
+  card.querySelector('.nav2 span').textContent=`${j+1} / ${n}`;
+  card.querySelectorAll('.list button').forEach((b,k)=>b.setAttribute('aria-current',k===j));
+}
+SEC.forEach((_,i)=>pick(i,0));
+m.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go){go(at(b.dataset.go));return}
+  const card=b.closest('.card'),i=+card.dataset.s;
+  if(b.dataset.d){pick(i,sel[i]+ +b.dataset.d);chime()}
+  else if(b.dataset.j){pick(i,+b.dataset.j);chime()}
+  else if(b.classList.contains('zoom'))zoom(sel[i]);
+  else if(b.classList.contains('all'))b.setAttribute('aria-expanded',card.querySelector('.list').classList.toggle('open'));
+};
+dots.innerHTML=SEC.map((s,i)=>`<button data-i="${i}">${s.nav}</button>`).join('');
+dots.onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){chime(440);go(+i)}};
+m.querySelectorAll('.card[data-s]').forEach(card=>{let x=null,y=0;
+  card.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+  card.addEventListener('touchend',e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y,i=+card.dataset.s;
+    if(!card.classList.contains('chips')&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))pick(i,sel[i]+((dx>0)!==EN?1:-1));x=null},{passive:true})});
+
+/* קישורים ישנים מהאתר הקודם (#/recruit וכו') */
+function openHash(){const h=location.hash.replace(/^#\/?/,'').split(/[:#]/)[0];if(!h)return;
+  const j=DATA.dash.findIndex(d=>d.id===h),sec={projects:'dash',systems:'proj',tools:'tools',contact:'contact'}[h];
+  if(j>=0){go(at('dash'));pick(at('dash'),j);zoom(j)}else if(sec)go(at(sec))}
+
+/* בלי תלת־ממד (מחשב ארגוני חסום, דפדפן ישן): אותו תוכן כדף רגיל */
+const GL=(()=>{try{return !!(window.THREE&&document.createElement('canvas').getContext('webgl'))}catch(e){return false}})();
+if(GL)['js/me.js?v=8','js/sky.js?v=2','js/cards.js?v=4','js/world.js?v=1'].forEach(src=>{const s=document.createElement('script');s.src=src;s.async=false;document.body.append(s)});
+else{document.documentElement.classList.add('flat');window.zoom=j=>{location.href=`dash/dash.html${EN?'?lang=en&v=4':'?v=4'}#/${DATA.dash[j].id}`};openHash()}
+</script>
+<script src="js/visitors.js"></script>
+</body>
+</html>

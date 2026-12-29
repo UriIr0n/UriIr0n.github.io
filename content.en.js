@@ -14,7 +14,7 @@ const DATA_EN = {
   ],
   proj: [
     P('A chatbot that answers from procedures', 'Answers employees only from approved sources. When there is no answer, it sends them to a person. Tested on 44 cases, including attempts to make it invent an answer or obey misleading instructions.', ['Agents & LLM', 'Python', 'Security'], { when: 'In pilot' }),
-    P('The librarian: points you to the right tool', 'An employee writes what they need and the agent points to a tool, guide or procedure. Built by a team of three.', ['Agents & LLM', 'Security'], { when: 'In progress' }),
+    P('The librarian: points you to the right tool', 'An employee writes what they need and the agent points to a tool, guide or procedure. Built by a team of three.', ['Agents & LLM', 'Security'], { when: 'In pilot' }),
     P('Research grant call screening', 'Checks each grant call against the profiles of 595 researchers, and produces a screening report and an executive summary. Checking proposals against fund rules is still in development.', ['Agents & LLM', 'Python'], { when: 'In use' }),
     P('An agent that checks supplier prices', 'Compares every catalogue item with the market price and flags gaps and duplicates.', ['Agents & LLM', 'Python'], { when: 'In progress' })
   ],
@@ -60,8 +60,7 @@ const DATA_EN = {
   ],
   exp: [
     P('Data & AI Automation Analyst', 'Ariel University. Dashboards, automations, a chatbot, presentations to management and daily work with the HR system.', ['Power BI', 'Python', 'Agents & LLM'], { when: 'December 2025 to today' }),
-    P('Research assistant, Data Science department', 'Language processing project on education data: text processing, features and model evaluation.', ['Python', 'ML'], { when: '2025' }),
-    P('Sales team lead, Danny Bowman', 'Led a team at an academic study website.', ['Management'], { when: 'August 2023 to December 2025' })
+    P('Research assistant, Data Science department', 'Language processing project on education data: text processing, features and model evaluation.', ['Python', 'ML'], { when: '2025' })
   ],
   edu: [
     P('B.Sc. Industrial Engineering and Management', 'Ariel University. Grade average 87, 100 in Python.', ['Python', 'SQL'], { when: '2022 to 2026' }),

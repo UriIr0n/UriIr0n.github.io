@@ -12,14 +12,14 @@ const TEXT = {
   he: {
     url: SITE, og: 'img/og.jpg?v=2', locale: 'he_IL', title: 'אורי עירון | Data & AI Automation Analyst',
     desc: 'אורי עירון, מהנדס תעשייה וניהול. בונה דשבורדים ב-Power BI, אוטומציות ב-Python וסוכני AI. אפשר להיכנס לדשבורדים ולשחק איתם.',
-    intro: 'מהנדס תעשייה וניהול. כיום באוניברסיטת אריאל, בונה דשבורדים, אוטומציות וסוכני AI. פתוח לתפקיד הבא באזור המרכז.',
+    intro: 'מהנדס תעשייה וניהול. כיום עובד באוניברסיטת אריאל ובונה דשבורדים, אוטומציות וסוכני AI. פתוח לתפקיד הבא באזור המרכז.',
     h: { dash: 'דשבורדים', proj: 'סוכנים וצ\'אטבוטים', brain: 'איך אני עובד עם AI', tools: 'כלים ואוטומציות', ctrl: 'בדיקות ובקרות', apps: 'פרויקטים אישיים', cert: 'הסמכות', skills: 'כלים וטכנולוגיות', contact: 'יצירת קשר' },
     other: ['en/', 'English']
   },
   en: {
     url: SITE + 'en/', og: 'img/og-en.jpg', locale: 'en_US', title: 'Uri Iron | Data & AI Automation Analyst',
     desc: 'Uri Iron, industrial engineer. Builds Power BI dashboards, Python automations and AI agents. Open the dashboards and play with them.',
-    intro: 'Industrial engineer. Currently at Ariel University, building dashboards, automations and AI agents. Open to my next role in central Israel.',
+    intro: 'Industrial engineer. Currently working at Ariel University, building dashboards, automations and AI agents. Open to my next role in central Israel.',
     h: { dash: 'Dashboards', proj: 'Agents and chatbots', brain: 'How I work with AI', tools: 'Tools and automations', ctrl: 'Checks and controls', apps: 'Personal projects', cert: 'Certificates', skills: 'Tools and technologies', contact: 'Contact' },
     other: ['./', 'עברית']
   }

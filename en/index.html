@@ -11,7 +11,7 @@
 <meta property="og:title" content="Uri Iron | Data &amp; AI Automation Analyst"><meta property="og:description" content="Uri Iron, industrial engineer. Builds Power BI dashboards, Python automations and AI agents. Open the dashboards and play with them.">
 <meta property="og:image" content="https://uriir0n.github.io/img/og-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Uri Iron | Data &amp; AI Automation Analyst">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","inLanguage":"en","url":"https://uriir0n.github.io/en/","mainEntity":{"@type":"Person","@id":"https://uriir0n.github.io/#uri","name":"Uri Iron","alternateName":"אורי עירון","jobTitle":"Data & AI Automation Analyst","description":"Industrial engineer. Currently at Ariel University, building dashboards, automations and AI agents. Open to my next role in central Israel.","image":"https://uriir0n.github.io/assets/uri.jpg","url":"https://uriir0n.github.io/","worksFor":{"@type":"CollegeOrUniversity","name":"Ariel University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Ariel University"},"knowsAbout":["Power BI","DAX","Python","SQL","Process automation","AI agents","RAG","LLM evaluation"],"sameAs":["https://www.linkedin.com/in/uri-iron/","https://github.com/UriIr0n"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","inLanguage":"en","url":"https://uriir0n.github.io/en/","mainEntity":{"@type":"Person","@id":"https://uriir0n.github.io/#uri","name":"Uri Iron","alternateName":"אורי עירון","jobTitle":"Data & AI Automation Analyst","description":"Industrial engineer. Currently working at Ariel University, building dashboards, automations and AI agents. Open to my next role in central Israel.","image":"https://uriir0n.github.io/assets/uri.jpg","url":"https://uriir0n.github.io/","worksFor":{"@type":"CollegeOrUniversity","name":"Ariel University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Ariel University"},"knowsAbout":["Power BI","DAX","Python","SQL","Process automation","AI agents","RAG","LLM evaluation"],"sameAs":["https://www.linkedin.com/in/uri-iron/","https://github.com/UriIr0n"]}}</script>
 <script>document.documentElement.classList.add('js')</script>
 <!--/head-->
 <meta name="theme-color" content="#05081a">
@@ -129,7 +129,7 @@ header a{background:#f6f8fb;color:#111723}header button{color:#eef2ff;border-col
 <header><b id="brand">Uri Iron</b><div><button id="lng" type="button">עברית</button><button id="snd" type="button" aria-pressed="false">Sound</button><a id="cv" target="_blank" rel="noopener">CV</a></div></header>
 <main id="m"><!--static--><div class="pre"><h1>Uri Iron</h1>
 <p><bdi>Data &amp; AI Automation Analyst</bdi></p>
-<p>Industrial engineer. Currently at Ariel University, building dashboards, automations and AI agents. Open to my next role in central Israel.</p>
+<p>Industrial engineer. Currently working at Ariel University, building dashboards, automations and AI agents. Open to my next role in central Israel.</p>
 <h2>Dashboards</h2>
 <ul><li><b>Recruiting at a glance</b><br>How many positions are open, what opened and closed, and which one to handle first. Updated twice a month. <br>2 updates a month <a href="dash/dash.html?lang=en#/recruit">Open dashboard</a></li>
 <li><b>Absences by department</b><br>Each manager sees their own department compared with the whole organisation, and only what they are allowed to see. <br>25 departments use it <a href="dash/dash.html?lang=en#/hogwarts">Open dashboard</a></li>
@@ -232,7 +232,7 @@ const reach=`<div class="card reach"><a href="${mail[1]}"><small>${_t('מייל'
 <div class="go"><a class="main" href="${cvl[1]}">${cvl[0]}</a><a href="${li[1]}" target="_blank" rel="noopener">${li[0]}</a><a href="${gh[1]}" target="_blank" rel="noopener">${gh[0]}</a></div></div>`;
 const INUSE=[...DATA.proj,...DATA.tools,...DATA.ctrl].filter(x=>x.when===_t('בשימוש','In use')).length;
 const intro=`<h1>${DATA.name}</h1><p class="role" dir="ltr" style="text-align:${_t('right','left')}">${DATA.title}</p>
-<p class="lead">${_t('מהנדס תעשייה וניהול. כיום באוניברסיטת אריאל, בונה דשבורדים, אוטומציות וסוכני AI. פתוח לתפקיד הבא באזור המרכז.','Industrial engineer. Currently at Ariel University, building dashboards, automations and AI agents. Open to my next role in central Israel.')}</p>
+<p class="lead">${_t('מהנדס תעשייה וניהול. כיום עובד באוניברסיטת אריאל ובונה דשבורדים, אוטומציות וסוכני AI. פתוח לתפקיד הבא באזור המרכז.','Industrial engineer. Currently working at Ariel University, building dashboards, automations and AI agents. Open to my next role in central Israel.')}</p>
 <div class="proof"><div><b>4</b>${_t('שעות עבודה ידנית פחות בשבוע','hours less manual work a week')}</div><div><b>25</b>${_t('מחלקות עובדות עם דשבורד ההיעדרויות','departments use the absence dashboard')}</div><div><b>${INUSE}</b>${_t('אוטומציות וכלים בשימוש','automations and tools in use')}</div></div>
 <div class="cta"><button type="button" data-go="contact">${_t('צרו קשר','Contact me')}</button><button type="button" data-go="dash">${_t('לדשבורדים','See dashboards')}</button></div>${links}`;
 m.innerHTML=SEC.map((s,i)=>`<section><div class="box"><div class="in">${

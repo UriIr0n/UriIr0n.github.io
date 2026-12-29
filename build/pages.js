@@ -41,7 +41,7 @@ function head(lang) {
   return `<!--head-->
 <title>${esc(t.title)}</title>
 <meta name="description" content="${esc(t.desc)}">
-<link rel="canonical" href="${t.url}">
+<link rel="canonical" href="${t.url}">${lang === 'he' ? '\n<meta name="google-site-verification" content="q5uzx4tB1QHLvZosuQ-l5AkOVsVhvy0rX0VZpCA41Xs">' : ''}
 <link rel="alternate" hreflang="he" href="${SITE}"><link rel="alternate" hreflang="en" href="${SITE}en/"><link rel="alternate" hreflang="x-default" href="${SITE}">
 <meta property="og:type" content="website"><meta property="og:url" content="${t.url}"><meta property="og:locale" content="${t.locale}">
 <meta property="og:title" content="${esc(t.title)}"><meta property="og:description" content="${esc(t.desc)}">

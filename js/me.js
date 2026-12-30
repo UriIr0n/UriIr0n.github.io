@@ -22,9 +22,15 @@ const Me = (() => {
 #me .desk b{position:absolute;inset:0;background:inherit}
 #me .desk b:nth-child(1){clip-path:polygon(29.2% 42.4%,34% 40.5%,40.9% 41.8%,42.2% 44.1%,39.7% 47.1%,34% 47.4%,29.5% 45.8%)}
 #me .desk b:nth-child(2){clip-path:polygon(40.2% 45%,45.4% 42.1%,52.8% 42.1%,57.2% 45%,55.2% 47.4%,46.3% 49%,41.4% 48.2%)}
-#me .desk s{position:absolute;left:24%;top:20.8%;width:20%;height:16%;border-radius:50%;background:radial-gradient(#ffb04d88,#ffb04d00 65%)}`;
+#me .desk s{position:absolute;left:24%;top:20.8%;width:20%;height:16%;border-radius:50%;background:radial-gradient(#ffb04d88,#ffb04d00 65%)}
+/* בועת הדיבור: מזמינה ללחוץ על הדשבורדים */
+#say{position:fixed;left:0;top:0;z-index:2;padding:12px 22px;font-size:17px;background:linear-gradient(#ffa25c,#ff6a2b);color:#111723;border:0;border-radius:999px;font-family:inherit;font-weight:700;line-height:1.2;white-space:nowrap;text-align:center;cursor:pointer;box-shadow:0 0 0 2px #ffffffcc inset,0 6px 16px #0006;animation:say 1.8s ease-in-out infinite}
+#say[hidden],body:has(dialog[open]) #say{display:none}
+#say:after{content:"";position:absolute;top:calc(100% - 1px);left:var(--tail,50%);margin-left:-9px;border:9px solid transparent;border-top-color:#ff6a2b;border-bottom:0}
+@keyframes say{50%{translate:0 -7px}}
+@media(prefers-reduced-motion:reduce){#say{animation:none}}`;
 
-  let el, body, hand, keys, orb, sitting = false, scoping = false, x = null, y = 0, h = 0, dist = 0, turning = 0, dir = 1, walking = false, goal = 0, speed = 0,
+  let say, onSay, el, body, hand, keys, orb, sitting = false, scoping = false, x = null, y = 0, h = 0, dist = 0, turning = 0, dir = 1, walking = false, goal = 0, speed = 0,
     step = null, depth = 0, deep = 0, idle = 0;
 
   function init() {
@@ -32,6 +38,9 @@ const Me = (() => {
     el = document.createElement('div'); el.id = 'me'; el.setAttribute('aria-hidden', 'true');
     el.innerHTML = '<i></i><i></i><div class="desk"><b></b><b></b><s></s></div><div class="scope"></div>';
     document.body.appendChild(el);
+    say = document.createElement('button'); say.id = 'say'; say.type = 'button'; say.hidden = true;
+    say.onclick = () => onSay && onSay();
+    document.body.appendChild(say);
     [body, hand] = el.children;
     const desk = el.querySelector('.desk'); keys = [...desk.querySelectorAll('b')]; orb = desk.querySelector('s');
     new Image().src = 'assets/me-desk.webp';
@@ -43,7 +52,7 @@ const Me = (() => {
 
   /* to: {x: מרכז, y: קו הרגליים, h: גובה, mid: מרכז התצוגה של התחנה} בפיקסלים. dt ו-t בשניות.
      station: מספר התחנה. pose: 'point' | 'mag' | 'medal' | 'desk' (מנופף ואז יושב) | 'work' (יושב) | 'hello' | null */
-  function update(dt, t, to, { station, pose, still }) {
+  function update(dt, t, to, { station, pose, still, invite, open }) {
     if (x === null || still) { x = to.x; y = to.y; h = to.h; }
     if (step === null) step = station;
     if (station !== step) { // תחנה חדשה: אם המקום על המסך כמעט לא משתנה, הולכים לעומק
@@ -104,6 +113,15 @@ const Me = (() => {
     const tall = h * size, w = tall * (sit ? 614 / 753 : scope ? 660 / 949 : RATIO), breathe = walking || still ? 1 : 1 + Math.sin(t * 2) * .004;
     el.style.width = `${w}px`; el.style.height = `${tall}px`;
     el.style.transform = `translate(${x - w / 2}px,${y - tall}px) scale(${flip},${breathe})`;
+    onSay = open;
+    const talk = !!invite && !walking && depth <= 0;
+    say.hidden = !talk;
+    if (talk) {
+      if (say.textContent !== invite) say.textContent = invite;
+      const bw = say.offsetWidth, left = Math.max(8, Math.min(innerWidth - bw - 8, x - bw / 2));
+      say.style.transform = `translate(${left}px,${Math.max(70, y - tall - say.offsetHeight - 8)}px)`;
+      say.style.setProperty('--tail', `${Math.max(18, Math.min(bw - 18, x - left))}px`);
+    }
   }
 
   return { init, update };

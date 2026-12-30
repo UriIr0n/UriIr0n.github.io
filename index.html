@@ -215,7 +215,7 @@ lng.onclick=()=>{location.href=EN?'./':'en/'};
 /* ---------- תוכן: סדר התחנות ---------- */
 const SEC=[
   {key:'intro',nav:_t('פתיחה','Start')},
-  {key:'dash',nav:_t('דשבורדים','Dashboards'),h:_t('דשבורדים','Dashboards'),lead:_t('פותחים מסך, לוחצים על גרף והכול מסתנן. הנתונים בדיוניים.','Open a screen, click a chart and everything filters. All data is invented.'),items:DATA.dash},
+  {key:'dash',nav:_t('דשבורדים','Dashboards'),h:_t('דשבורדים','Dashboards'),lead:_t('כל דשבורד כאן פתוח לכם. נכנסים, לוחצים על גרף והכול מסתנן. הנתונים בדיוניים.','Every dashboard here is open to you. Step in, click a chart and everything filters. All data is invented.'),items:DATA.dash},
   {key:'proj',nav:_t('סוכנים','Agents'),h:_t('סוכנים וצ\'אטבוטים','Agents and chatbots'),items:DATA.proj},
   {key:'brain',nav:_t('עבודה עם AI','Working with AI'),h:_t('איך אני עובד עם\u00a0AI','How I work with AI'),lead:_t('המערכת שבניתי סביב Claude, עוזר ה-AI שאני עובד איתו: מה הוא זוכר, מה אסור לו ומי בודק אותו.','What I built around Claude, the AI assistant I work with: what it remembers, what it may not do and who checks it.'),items:DATA.brain},
   {key:'tools',nav:_t('כלים','Tools'),h:_t('כלים ואוטומציות','Tools and automations'),items:DATA.tools},
@@ -257,7 +257,7 @@ snd.onclick=()=>{sound=!sound;if(sound){ac=ac||new AudioContext();ac.resume();ch
 function pick(i,j){
   const s=SEC[i];if(!s.items)return;const n=s.items.length;j=((j%n)+n)%n;sel[i]=j;
   const it=s.items[j],card=m.querySelector(`.card[data-s="${i}"]`),dash=s.key==='dash';
-  card.querySelector('.one').innerHTML=`${it.when||it.kl?`<small>${it.when||it.k+' '+it.kl}</small>`:''}<h3>${it.t}</h3>${it.d?`<p>${it.d}</p>`:''}${s.key==='skills'?`<div class="tags">${it.tags.map(x=>`<span><bdi>${x}</bdi></span>`).join('')}</div>`:''}${dash?`<button class="zoom">${_t('להיכנס לדשבורד','Open dashboard')}</button>`:''}${it.href?`<a href="${it.href}" target="_blank" rel="noopener">${_t('לפתוח','Open')}</a>`:''}`;
+  card.querySelector('.one').innerHTML=`${it.when||it.kl?`<small>${it.when||it.k+' '+it.kl}</small>`:''}<h3>${it.t}</h3>${it.d?`<p>${it.d}</p>`:''}${s.key==='skills'?`<div class="tags">${it.tags.map(x=>`<span><bdi>${x}</bdi></span>`).join('')}</div>`:''}${dash?`<button class="zoom">${_t('להיכנס ולנסות','Step in and try it')}</button>`:''}${it.href?`<a href="${it.href}" target="_blank" rel="noopener">${_t('לפתוח','Open')}</a>`:''}`;
   card.querySelector('.nav2 span').textContent=`${j+1} / ${n}`;
   card.querySelectorAll('.list button').forEach((b,k)=>b.setAttribute('aria-current',k===j));
 }
@@ -285,8 +285,8 @@ function openHash(){const h=location.hash.replace(/^#\/?/,'').split(/[:#]/)[0];i
 
 /* בלי תלת־ממד (מחשב ארגוני חסום, דפדפן ישן): אותו תוכן כדף רגיל */
 const GL=(()=>{try{return !!(window.THREE&&document.createElement('canvas').getContext('webgl'))}catch(e){return false}})();
-if(GL)['js/me.js?v=8','js/sky.js?v=2','js/cards.js?v=4','js/world.js?v=1'].forEach(src=>{const s=document.createElement('script');s.src=src;s.async=false;document.body.append(s)});
-else{document.documentElement.classList.add('flat');window.zoom=j=>{location.href=`dash/dash.html${EN?'?lang=en&v=4':'?v=4'}#/${DATA.dash[j].id}`};openHash()}
+if(GL)['js/me.js?v=11','js/sky.js?v=2','js/cards.js?v=4','js/world.js?v=5'].forEach(src=>{const s=document.createElement('script');s.src=src;s.async=false;document.body.append(s)});
+else{document.documentElement.classList.add('flat');window.zoom=j=>{location.href=`dash/dash.html${EN?'?lang=en&v=8':'?v=8'}#/${DATA.dash[j].id}`};openHash()}
 </script>
 <script src="js/visitors.js"></script>
 </body>

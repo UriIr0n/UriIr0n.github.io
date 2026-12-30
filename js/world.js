@@ -127,7 +127,7 @@ Sky.init(scene,ratio,LITE);
 function zoom(j){
   const d=DATA.dash[j];if(!d.id||dlg.open)return;chime(330,.6);
   const p=screens[j].getWorldPosition(new THREE.Vector3()).project(cam),x=(p.x+1)/2*innerWidth,y=(1-p.y)/2*innerHeight;
-  dlgt.textContent=d.t;dlg.querySelector('iframe').src=`dash/dash.html${EN?'?lang=en&v=4':'?v=4'}#/${d.id}`;dlg.showModal();
+  dlgt.textContent=d.t;dlg.querySelector('iframe').src=`dash/dash.html${EN?'?lang=en&v=8':'?v=8'}#/${d.id}`;dlg.showModal();
   const w=dlg.offsetWidth,h=dlg.offsetHeight;
   dlg.style.transformOrigin=`${x-(innerWidth-w)/2}px ${y-(innerHeight-h)/2}px`;
 }
@@ -146,8 +146,7 @@ c.onpointerdown=e=>down=[e.clientX,e.clientY];
 c.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'||!down)return;const dx=e.clientX-down[0],dy=e.clientY-down[1];
   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){pick(here,sel[here]+((dx>0)!==EN?1:-1));chime()}});
 c.onclick=e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>8)return;const t=under(e.clientX,e.clientY);if(!t)return;
-  if(t.s===at('dash')&&sel[t.s]===t.j){zoom(t.j);return}
-  pick(t.s,t.j);chime()};
+  pick(t.s,t.j);if(t.s===at('dash'))zoom(t.j);else chime()};
 addEventListener('keydown',e=>{if(dlg.open)return;if(e.key===_t('ArrowLeft','ArrowRight'))pick(here,sel[here]+1);if(e.key===_t('ArrowRight','ArrowLeft'))pick(here,sel[here]-1)});
 function size(){R.setSize(c.clientWidth,c.clientHeight,false);cam.aspect=c.clientWidth/c.clientHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
@@ -222,7 +221,7 @@ function frame(t){
    const to=wide?{x:f[0]+fw*side(.14,.28),y:H-(big?84:70),h:big?H*(key==='intro'?.72:.66):want.man}
                 :{x:W*side(.17,.3),y:want.floor,h:big?(want.floor-70)*.8:want.man};
    to.mid=(f[0]+f[2])/2;
-   Me.update(steps/60,t,to,{station:here,still:REDUCED,pose:{intro:'hello',dash:'point',ctrl:'mag',apps:'scope',cert:'medal',brain:'work',contact:'desk'}[key]});}
+   Me.update(steps/60,t,to,{station:here,still:REDUCED,invite:key==='dash'&&!dlg.open?_t('לחצו ותנסו!','Click and try!'):'',open:()=>zoom(sel[here]),pose:{intro:'hello',dash:'point',ctrl:'mag',apps:'scope',cert:'medal',brain:'work',contact:'desk'}[key]});}
   sun.position.set(8,16,z+6);sun.target.position.set(0,0,z);
   runners.forEach(r=>{way.getPointAt((r.s+mt*.012)%1,r.o.position);r.o.position.y+=.08});
   brain.rotation.y=Math.sin(mt*.25)*.28;

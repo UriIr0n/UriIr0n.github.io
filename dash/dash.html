@@ -17,6 +17,19 @@ body{padding:0 0 60px}.page .dash-wrap{padding-top:16px}
 .page .dash-view select{min-height:44px}
 @media(max-width:700px){.tree .drill{width:36px;height:36px}}
 .drill{width:26px;height:26px;border:1.5px solid var(--hairline-2);background:var(--surface-2);color:var(--ink);font:inherit;cursor:pointer;line-height:1}
+.real{display:flex;align-items:flex-end;gap:14px;background:#fff6ec;color:#111723;border:3px solid #ff6a2b;border-radius:16px;padding:14px 18px 0;margin-bottom:14px}
+.real>div:last-child{flex:1;min-width:0;padding-bottom:14px;align-self:center}
+.real h2{font-size:19px;line-height:1.3;margin:0 0 8px;color:#111723}
+.real ol{margin:0;padding-inline-start:22px;font-size:15px;line-height:1.55}
+.real li::marker{color:#c2410c;font-weight:900}
+.real-side{flex:none;order:2;display:flex;flex-direction:column;align-items:center;width:150px;padding-top:12px}
+.real-say{position:relative;margin-bottom:13px;padding:10px 16px;font-size:14px;background:linear-gradient(#ffa25c,#ff6a2b);color:#111723;border:0;border-radius:999px;font-family:inherit;font-weight:700;line-height:1.2;white-space:nowrap;text-align:center;cursor:pointer;box-shadow:0 0 0 2px #ffffffcc inset,0 4px 10px #0003;animation:say 1.8s ease-in-out infinite}
+.real-say:after{content:"";position:absolute;top:calc(100% - 1px);left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#ff6a2b;border-bottom:0}
+@keyframes say{50%{translate:0 -5px}}
+@media(prefers-reduced-motion:reduce){.real-say{animation:none}}
+.real-me{width:96px;aspect-ratio:420/690;background:url(../assets/me.webp) 25% 100%/500% 400% no-repeat}
+[dir=ltr] .real-me{transform:scaleX(-1)}
+@media(max-width:600px){.real{gap:6px;padding:12px 12px 0}.real-side{width:92px}.real-say{font-size:11px;padding:8px 9px}.real-me{width:54px}.real h2{font-size:16px}.real ol{font-size:13.5px;padding-inline-start:18px}}
 </style>
 </head>
 <body>
@@ -27,7 +40,7 @@ body{padding:0 0 60px}.page .dash-wrap{padding-top:16px}
 <div class="page" id="page-olympic" style="--accent:#a83c2d"></div>
 <div class="page" id="page-pubs" style="--accent:#046f7d"></div>
 <div class="page" id="page-research" style="--accent:#a83c2d"></div>
-<script src="js/lang.js?v=2"></script><script src="js/charts.js?v=3"></script><script src="js/shell.js?v=2"></script><script src="js/data.js?v=2"></script>
+<script src="js/lang.js?v=2"></script><script src="js/charts.js?v=3"></script><script src="js/shell.js?v=7"></script><script src="js/data.js?v=2"></script>
 <script src="js/dash-recruit.js?v=3"></script><script src="js/dash-hogwarts.js?v=2"></script><script src="js/dash-claude.js?v=2"></script>
 <script src="js/dash-nasa.js?v=2"></script><script src="js/dash-olympic.js?v=2"></script><script src="js/dash-research.js?v=2"></script>
 <script>
